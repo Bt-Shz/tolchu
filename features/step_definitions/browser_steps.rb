@@ -136,3 +136,26 @@ end
 Then("the market {string} should hint {string}") do |question, hint|
   within(card_for(question)) { expect(page).to have_css(".bet-pad__hint.is-visible", text: hint) }
 end
+
+MENU_TAB = 'button[aria-label="Open menu"]'.freeze
+
+Then("the menu tab at the bottom should be at least {int} pixels wide and {int} pixels tall") do |width, height|
+  pill = find(MENU_TAB).evaluate_script(<<~JS)
+    (() => { const style = getComputedStyle(this, "::before"); return [ parseFloat(style.width), parseFloat(style.height) ] })()
+  JS
+  expect(pill[0]).to be >= width
+  expect(pill[1]).to be >= height
+end
+
+Then("the menu tab should not cover any control on {string}") do |question|
+  tab = find(MENU_TAB).evaluate_script("this.getBoundingClientRect().toJSON()")
+  controls = card_for(question).all("button, a, input", minimum: 1).map { |control| control.evaluate_script("this.getBoundingClientRect().toJSON()") }
+  covered = controls.select do |box|
+    box["width"].positive? && box["left"] < tab["right"] && box["right"] > tab["left"] && box["top"] < tab["bottom"] && box["bottom"] > tab["top"]
+  end
+  expect(covered).to be_empty
+end
+
+Then("the menu should offer {string}") do |link|
+  expect(page).to have_css("dialog.account-sheet__panel[open] a", text: link)
+end
