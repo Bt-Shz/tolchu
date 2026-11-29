@@ -45,6 +45,12 @@ RSpec.describe "Markets" do
 
       expect(response.body).to include(%(id="session-strip"), "session-tile--pending", "Will he land the kickflip?: Pending")
 
+      card = Nokogiri::HTML5.fragment(response.body).at_css("#session-strip .session-card")
+      expect(card["class"]).to eq("session-card session-card--pending")
+      expect(card.key?("hidden")).to be(true)
+      expect(card.at_css(".session-card__status").text).to eq("Pending")
+      expect(card.at_css(".session-card__question").text).to eq("Will he land the kickflip?")
+      expect(card.at_css(".session-card__pick").text.squish).to match(/\AYour pick: (Lands it|Bails) · ◎ \d+\z/)
       expect(response.body).to include(%(href="/?focus=#{market.id}"))
     end
 

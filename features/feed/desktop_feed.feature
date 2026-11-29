@@ -63,6 +63,16 @@ Feature: Watch the feed on a computer
     And I step to the next clip
     Then the second clip should fill the feed
 
+  @desktop
+  Scenario: Hovering a session marker shows which clip it goes back to
+    Given I am signed in as "fan"
+    When I open the feed and keep it open
+    And I flick the bet button toward "Lands it" on "Will he land the kickflip?"
+    Then the card for "Will he land the kickflip?" should show my pending bet of 10 credits on "Lands it"
+    And the session marker should keep its clip's details out of sight
+    When I hover the session marker
+    Then a card under the session bar should say "Pending", "Will he land the kickflip?" and "Your pick: Lands it · ◎ 10"
+
   Scenario: On a phone the feed keeps its pull-up menu and has no dock
     Given I am signed in as "fan"
     When I open the feed and keep it open

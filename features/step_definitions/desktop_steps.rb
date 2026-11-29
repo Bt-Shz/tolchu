@@ -115,6 +115,24 @@ Then("the dock should be hidden") do
   expect(page).to have_css('button[aria-label="Open menu"]', visible: :visible)
 end
 
+Then("the session marker should keep its clip's details out of sight") do
+  expect(page).to have_css("#session-strip a.session-tile--pending")
+  expect(page).to have_no_css("#session-strip .session-card", visible: :visible)
+end
+
+When("I hover the session marker") do
+  find("#session-strip a.session-tile").hover
+end
+
+Then("a card under the session bar should say {string}, {string} and {string}") do |status, question, pick|
+  card = find("#session-strip .session-card", visible: :visible)
+  expect(card.find(".session-card__status").text).to eq(status)
+  expect(card.find(".session-card__question").text).to eq(question)
+  expect(card.find(".session-card__pick").text).to eq(pick)
+  expect(box(card)["top"]).to be > box(find("#session-strip a.session-tile"))["bottom"]
+  expect(box(card)["right"]).to be <= evaluate_script("window.innerWidth")
+end
+
 DOCK_BAR = '.desk-dock-zone button[aria-label="Show menu"]'.freeze
 
 Then("the dock should be tucked away under a bar at the bottom") do

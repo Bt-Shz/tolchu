@@ -186,7 +186,8 @@
   }
   .desk-dock__item[aria-expanded="true"]::after { display: none; }
 
-  /* This session's bets move off the clip to the top right. */
+  /* This session's bets move off the clip to the top right. Hovering or focusing a tile drops a card
+     under the bar that says which clip it goes back to. */
   body.is-feed .session-bar {
     position: fixed; top: 26px; right: var(--edge); left: auto; gap: 12px;
     color: var(--text); font-size: 0.9rem; text-shadow: none;
@@ -195,6 +196,30 @@
   body.is-feed .session-tile { height: 8px; }
   body.is-feed .session-tile--refunded { background: var(--faint); }
   body.is-feed .session-tile[aria-current] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--text); }
+  body.is-feed .session-bar__segments li:hover .session-tile,
+  body.is-feed .session-bar__segments li:focus-within .session-tile { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--text); }
+  body.is-feed .session-card {
+    position: absolute; z-index: 8; top: calc(100% + 14px); right: 0; width: min(300px, calc(100vw - 2 * var(--edge)));
+    padding: 12px 14px 11px; border: 1px solid var(--border); border-radius: 12px;
+    background: var(--surface); box-shadow: var(--shadow); color: var(--text); text-align: left; pointer-events: none;
+  }
+  body.is-feed .session-bar__segments li:hover .session-card,
+  body.is-feed .session-bar__segments li:focus-within .session-card { display: grid; gap: 3px; }
+  .session-card__status { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 700; color: var(--pending); }
+  .session-card__status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--state-pending); }
+  .session-card--won .session-card__status { color: var(--win); }
+  .session-card--won .session-card__status::before { background: var(--state-won); }
+  .session-card--lost .session-card__status { color: var(--loss); }
+  .session-card--lost .session-card__status::before { background: var(--state-lost); }
+  .session-card--refunded .session-card__status { color: var(--muted); }
+  .session-card--refunded .session-card__status::before { background: var(--faint); }
+  .session-card__question {
+    font-size: 0.98rem; font-weight: 650; line-height: 1.25; letter-spacing: -0.01em;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere;
+  }
+  .session-card__pick { font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .session-card__pick strong { color: var(--text); font-weight: 600; }
+  .session-card__hint { margin-top: 7px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 0.75rem; color: var(--muted); }
   body.is-feed .session-bar__arrow { color: var(--muted); text-shadow: none; }
   body.is-feed .session-bar__net { color: var(--text); }
   body.is-feed .session-bar__net.amount--up { color: var(--win); }
