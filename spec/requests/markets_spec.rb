@@ -44,6 +44,13 @@ RSpec.describe "Markets" do
       get root_path
 
       expect(response.body).to include(%(id="session-strip"), "session-tile--pending", "Will he land the kickflip?: Pending")
+
+      card = Nokogiri::HTML5.fragment(response.body).at_css("#session-strip .session-card")
+      expect(card["class"]).to eq("session-card session-card--pending")
+      expect(card.key?("hidden")).to be(true)
+      expect(card.at_css(".session-card__status").text).to eq("Pending")
+      expect(card.at_css(".session-card__question").text).to eq("Will he land the kickflip?")
+      expect(card.at_css(".session-card__pick").text.squish).to match(/\AYour pick: (Lands it|Bails) · ◎ \d+\z/)
       expect(response.body).to include(%(href="/?focus=#{market.id}"))
     end
 
@@ -82,6 +89,49 @@ RSpec.describe "Markets" do
       expect(response.body).to include("account-sheet__handle")
       expect(Nokogiri::HTML5.fragment(response.body).at_css("#wallet-balance").text).to eq("1,000")
       expect(response.body).to include(%(href="/wallet"), %(href="/studio/markets"), %(href="/how-it-works"), "Sign out")
+    end
+
+    it "gives desktop a wordmark, an icon dock and a clip stepper" do
+      sign_in_as create(:user)
+      get root_path
+
+      page = Nokogiri::HTML5.fragment(response.body)
+      expect(page.at_css("a.desk-mark")["aria-label"]).to eq("Tolchu")
+      expect(page.css("nav.desk-dock .desk-dock__item").map { |item| item["aria-label"] })
+        .to eq([ "Feed", "Wallet", "Post a clip", "Studio", "Account" ])
+      expect(page.css("nav.desk-dock a").map { |link| link["href"] }).to eq([ "/", "/wallet", "/studio/markets/new", "/studio/markets" ])
+      expect(page.css(".feed-step button").map { |button| button["aria-label"] }).to eq([ "Previous clip", "Next clip" ])
+      expect(page.at_css(".desk-dock-zone > button.desk-dock__handle")["aria-label"]).to eq("Show menu")
+      expect(page.at_css(".desk-dock-zone > nav.desk-dock")).to be_present
+    end
+
+    it "keeps the dock to the feed and the explainer for guests" do
+      get root_path
+
+      page = Nokogiri::HTML5.fragment(response.body)
+      expect(page.css("nav.desk-dock .desk-dock__item").map { |item| item["aria-label"] }).to eq([ "Feed", "How it works" ])
+    end
+
+    it "marks the menu links the dock already covers, leaving the rest for the account button" do
+      sign_in_as create(:user)
+      get root_path
+
+      links = Nokogiri::HTML5.fragment(response.body).css(".account-sheet__links li")
+      expect(links.select { |item| item["class"] == "account-sheet__docked" }.map { |item| item.text.strip })
+        .to eq([ "Feed", "Wallet", "Post a clip", "Studio" ])
+      expect(links.reject { |item| item["class"] }.map { |item| item.text.strip }).to eq([ "How it works", "Sign out" ])
+    end
+
+    it "flags questions longer than 70 characters so desktop can set them smaller" do
+      long = "Does the kid on the scooter clear all nine stairs or bail halfway down?"
+      create(:market, creator:, question: long, outcome_labels: [ "Clears", "Bails" ])
+      get root_path
+
+      titles = Nokogiri::HTML5.fragment(response.body).css("h2.clip-card__question")
+      expect(long.length).to eq(71)
+      expect(titles.find { |title| title.text == long }["class"]).to include("clip-card__question--long")
+      expect(titles.find { |title| title.text == "Will he land the kickflip?" }["class"]).to eq("clip-card__question")
+      expect(titles.map { |title| title.at_css("a")["title"] }).to include(long, "Will he land the kickflip?")
     end
 
     it "offers guests sign in, sign up and the explainer in the menu" do

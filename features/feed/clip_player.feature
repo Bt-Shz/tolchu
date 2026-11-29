@@ -86,3 +86,11 @@ Feature: Watch a clip and bet in a real browser
     And I press Enter on the bet button for "Will he land the kickflip?" without picking an outcome
     Then the market "Will he land the kickflip?" should hint "Pick an outcome first"
     And "fan" should have 1,000 credits
+
+  Scenario: The pull-up menu tab is big enough to notice and stays clear of the bet pad
+    Given I am signed in as "fan"
+    When I open the feed and keep it open
+    Then the menu tab at the bottom should be at least 72 pixels wide and 6 pixels tall
+    And the menu tab should not cover any control on "Will he land the kickflip?"
+    When I open the account menu
+    Then the menu should offer "Wallet"

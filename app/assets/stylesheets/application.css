@@ -413,12 +413,15 @@ main { padding-bottom: 1.5rem; }
 body.is-feed main { padding-bottom: 0; }
 .account-sheet__handle {
   position: fixed; z-index: 6; left: 50%; bottom: 1px; transform: translateX(-50%);
-  width: 56px; height: 14px; padding: 0; border: 0; background: none; cursor: pointer;
+  width: 120px; height: 17px; padding: 0 0 3px; border: 0; background: none; cursor: pointer;
+  display: flex; align-items: flex-end; justify-content: center;
 }
 .account-sheet__handle::before, .account-sheet__grip::before {
   content: ""; display: block; width: 36px; height: 4px; margin: 0 auto; border-radius: 999px;
   background: var(--faint); opacity: 0.6; transition: opacity 0.15s ease;
 }
+/* The tab sits in the card's 11px bottom gutter, and its tap area stops short of the bet pad's controls. */
+.account-sheet__handle::before { width: 72px; height: 6px; margin: 0; background: var(--muted); opacity: 0.85; }
 .account-sheet__handle:hover::before, .account-sheet__handle:focus-visible::before { opacity: 1; }
 .account-sheet__panel {
   position: fixed; inset: 0; margin: auto auto 0; width: 100%; max-width: 480px; max-height: 80dvh; padding: 0;

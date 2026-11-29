@@ -10,9 +10,16 @@
         <% bets.each_with_index do |bet, index| %>
           <li data-session-bar-target="segment" <%= "hidden" if index < bets.size - visible %>>
             <%= link_to "", root_path(focus: bet.market_id), class: "session-tile session-tile--#{bet.status}",
-                  title: "#{bet.market.question}: #{bet_status_label(bet)}",
                   aria: { label: "#{bet.market.question}: #{bet_status_label(bet)}",
                           current: ("true" if params[:focus].to_s == bet.market_id.to_s) } %>
+            <%# Desktop shows this under the bar while the tile is hovered or focused (see desktop.css). The link's
+                label already says the same to assistive tech, so the card itself stays hidden from it. %>
+            <span class="session-card session-card--<%= bet.status %>" hidden>
+              <span class="session-card__status"><%= bet_status_label(bet) %></span>
+              <span class="session-card__question"><%= bet.market.question %></span>
+              <span class="session-card__pick">Your pick: <strong><%= bet.outcome.label %></strong> · <span aria-hidden="true">◎</span> <%= bet.stake.to_fs(:delimited) %></span>
+              <span class="session-card__hint">Click to go back to this clip</span>
+            </span>
           </li>
         <% end %>
       </ol>

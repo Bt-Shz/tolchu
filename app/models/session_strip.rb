@@ -10,7 +10,7 @@ class SessionStrip
   end
 
   def bets
-    @bets ||= scope.includes(:market).order(created_at: :desc, id: :desc).limit(TILE_LIMIT).to_a
+    @bets ||= scope.includes(:market, :outcome).order(created_at: :desc, id: :desc).limit(TILE_LIMIT).to_a
   end
 
   def net
