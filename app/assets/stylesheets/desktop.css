@@ -1,0 +1,214 @@
+/* Desktop feed, 900px and wider. Below that the phone layout in application.css is untouched.
+   The clip sits bare in the middle with the bet pad joined to it, and everything that overlays it on a phone
+   (question, creator, pool, session, balance, menu) moves into the space around it. */
+
+.desk-mark, .desk-dock-zone, .feed-step { display: none; }
+
+@media (min-width: 900px) {
+  body.is-feed {
+    --edge: clamp(20px, 2.8vw, 40px);
+    --left-min: clamp(260px, 25vw, 380px);   /* guaranteed width of the text column */
+    --right-min: clamp(120px, 12vw, 200px);  /* room for the clip stepper */
+    --pad-h: 166px;
+    --dock-space: 40px;                      /* room for the dock's bar; the dock itself rises over the pad */
+    /* The most room a clip may take, and its centre line. The centre line is the same for every clip, so the dock
+       and the text column never shift from one clip to the next. */
+    --max-w: calc(100vw - var(--left-min) - var(--right-min));
+    --avail-h: calc(100dvh - 24px - var(--dock-space) - var(--pad-h));
+    --cx: calc((100vw + var(--left-min) - var(--right-min)) / 2);
+  }
+
+  body.is-feed .feed-shell { max-width: none; }
+  body.is-feed .feed { scrollbar-width: none; }
+  body.is-feed .feed::-webkit-scrollbar { display: none; }
+
+  /* Each clip is a full-width row. The frame is as wide as the phone layout ever gets (480px, the card's cap in
+     application.css) and as tall as the window allows, up to the 9:16 of a phone video. On a short window it stays
+     portrait, no wider than 4:5. The video fills it and is cropped the way the phone crops it. */
+  body.is-feed .clip-card {
+    --clip-w: min(var(--max-w), 480px, calc(var(--avail-h) * 4 / 5));
+    --clip-h: min(var(--avail-h), calc(var(--clip-w) * 16 / 9));
+    --lift: max(0px, calc((var(--avail-h) - var(--clip-h)) / 2));   /* centres a short clip above the dock */
+    --drop: calc(var(--pad-h) + var(--dock-space) - 24px + var(--lift)); /* clip's bottom edge to 24px off the window's */
+    max-width: none; margin: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+    padding: calc(24px + var(--lift)) 0 calc(var(--dock-space) + var(--lift));
+    display: grid; gap: 0;
+    grid-template-columns: calc(var(--cx) - var(--clip-w) / 2) var(--clip-w) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto auto auto auto;
+  }
+  body.is-feed .clip-card__media, body.is-feed .clip-card__caption { display: contents; }
+  body.is-feed .clip-card__media::before, body.is-feed .clip-card__media::after { display: none; }
+  body.is-feed .clip-card__video {
+    position: static; grid-column: 2; grid-row: 1 / 5; align-self: end;
+    width: var(--clip-w); height: var(--clip-h); border-radius: 14px 14px 0 0; background: var(--media);
+  }
+  body.is-feed .clip-card__controls {
+    position: static; grid-column: 2; grid-row: 1 / 5; align-self: end; justify-self: end; margin: 0 12px 12px 0;
+  }
+
+  /* Clip and bet pad are one unit: same width, same edges, one outline. The pad's 8px border is its inner padding
+     (its tiles are absolutely positioned), so it stands 166px tall to keep the 150px the phone pad has. */
+  body.is-feed .bet-pad {
+    height: var(--pad-h); border: 8px solid var(--surface); border-radius: 0 0 14px 14px; background: var(--surface);
+  }
+  body.is-feed .clip-card > .bet-pad, body.is-feed .clip-card > .bet-pad-slot {
+    grid-column: 2; grid-row: 5; width: var(--clip-w); margin: 0;
+  }
+  body.is-feed .clip-card--review::after {
+    content: ""; grid-column: 2; grid-row: 1 / 6; align-self: end; height: calc(var(--clip-h) + var(--pad-h));
+    border-radius: 14px; box-shadow: 0 0 0 3px var(--state); pointer-events: none;
+  }
+  body.is-feed .bet-pad__hint { grid-column: 2; grid-row: 1 / 5; bottom: 12px; }
+  body.is-feed .clip-card > [data-countdown-target="retry"] {
+    grid-column: 2; grid-row: 1; align-self: start; justify-self: center; margin-top: 12px;
+  }
+  /* A long pick shortens itself instead of pushing the odds out of its pill. */
+  body.is-feed .bet-pill { min-width: 0; }
+  body.is-feed .bet-pill__pick { flex: 0 1 auto; min-width: 5.5ch; }
+  body.is-feed .bet-pill > * { padding-inline: 9px; }
+  body.is-feed .bet-pill-row { padding: 0 4px; }
+  body.is-feed .bet-pill-row .bet-pill { max-width: calc(100% - 40px); }
+
+  /* Title block: creator, question and pool at the window's bottom left for every clip, whatever its height.
+     Its width is the text column's guaranteed width, so it is the same for every clip and never runs under one. */
+  body.is-feed .clip-card__byline, body.is-feed .clip-card__question, body.is-feed .clip-card__pool {
+    position: static; grid-column: 1; justify-self: start; margin: 0 0 0 var(--edge);
+    max-width: min(27rem, calc(var(--left-min) - var(--edge) - 20px));
+    transform: translateY(var(--drop)); text-align: left; text-shadow: none;
+  }
+  body.is-feed .clip-card__byline {
+    grid-row: 2; font-size: 0.95rem; font-weight: 600; color: var(--muted);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  body.is-feed .clip-card__question {
+    grid-row: 3; margin-top: 10px; padding-bottom: 0.08em;
+    font-size: clamp(1.5rem, 2.6vw, 2.9rem); font-weight: 750; line-height: 1.06; letter-spacing: -0.03em;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden;
+    overflow-wrap: anywhere; text-wrap: pretty;
+  }
+  /* Titles past 70 characters (the limit is 140) step down a size so the whole question still fits. */
+  body.is-feed .clip-card__question--long {
+    font-size: clamp(1.15rem, 1.7vw, 1.6rem); line-height: 1.15; letter-spacing: -0.02em; -webkit-line-clamp: 7;
+  }
+  body.is-feed .clip-card__question a { color: var(--text); text-shadow: none; }
+  body.is-feed .clip-card__pool {
+    grid-row: 4; margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border);
+    font-size: 0.95rem; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+  body.is-feed .clip-card__pool strong { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
+
+  /* Wordmark, top left. */
+  body.is-feed .desk-mark {
+    position: fixed; z-index: 7; top: 22px; left: var(--edge); display: inline-flex; align-items: baseline;
+    color: var(--text); font-size: 1.45rem; font-weight: 800; letter-spacing: -0.035em; line-height: 1;
+  }
+  .desk-mark:hover { text-decoration: none; }
+  .desk-mark__o { flex: none; width: 0.66em; height: 0.66em; margin: 0 0.035em 0 0.02em; }
+  .desk-mark__track { color: var(--border); }
+  .desk-mark__time { color: var(--state-pending); }
+
+  /* The pull-up menu's handle gives way to the dock. Its panel stays on screen as the balance under the wordmark,
+     and its remaining links become the popover the dock's account button opens. */
+  body.is-feed .account-sheet__handle, body.is-feed .account-sheet__grip, body.is-feed .account-sheet__docked { display: none; }
+  body.is-feed .account-sheet__panel {
+    display: block; position: fixed; z-index: 6; inset: 0 auto auto 0; margin: 0; width: auto; max-height: none;
+    padding: 72px 0 0 var(--edge); border-radius: 0; background: none; box-shadow: none; animation: none;
+    overflow: visible; outline: none;
+  }
+  body.is-feed .account-sheet__body { padding: 0; }
+  body.is-feed .account-sheet__balance { margin: 0; font-size: 1.5rem; row-gap: 2px; }
+  body.is-feed .account-sheet__caption { flex-basis: 100%; font-size: 0.8rem; }
+  body.is-feed .account-sheet__links { display: none; }
+  body.is-feed.is-menu-open .account-sheet__links {
+    display: block; position: fixed; z-index: 8; left: calc(var(--cx) + 125px); bottom: 108px; transform: translateX(-100%);
+    min-width: 180px; padding: 6px; border: 1px solid var(--border); border-radius: 12px;
+    background: var(--surface); box-shadow: var(--shadow);
+  }
+  body.is-feed .account-sheet__links li + li { border-top: 0; }
+  body.is-feed .account-sheet__links a, body.is-feed .account-sheet__signout {
+    padding: 8px 10px; border-radius: 8px; font-size: 0.92rem; color: var(--text);
+  }
+  body.is-feed .account-sheet__links a:hover, body.is-feed .account-sheet__signout:hover { background: var(--surface-2); color: var(--text); }
+
+  /* Icon dock. A home-indicator bar sits under the clip; hovering it (or focusing or clicking it) raises the dock,
+     which stays up while the pointer is on it and tucks away again shortly after the pointer leaves. The dock never
+     travels through the bar's own click area, so a click on the bar cannot land on an icon mid-rise. */
+  body.is-feed .desk-dock-zone {
+    position: fixed; z-index: 7; left: var(--cx); bottom: 0; transform: translateX(-50%);
+    width: 320px; height: 36px; display: block;
+  }
+  body.is-feed .desk-dock-zone:hover, body.is-feed .desk-dock-zone:focus-within,
+  body.is-feed .desk-dock-zone.is-open, body.is-feed.is-menu-open .desk-dock-zone { height: 116px; }
+  .desk-dock__handle {
+    position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+    width: 220px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer;
+  }
+  .desk-dock__handle::before {
+    content: ""; position: absolute; left: 50%; bottom: 9px; width: 148px; height: 6px; margin-left: -74px;
+    border-radius: 999px; background: var(--text); opacity: 0.55;
+    transition: opacity 0.18s ease, width 0.18s ease, margin-left 0.18s ease;
+  }
+  .desk-dock__handle:hover::before, .desk-dock__handle:focus-visible::before { opacity: 0.9; width: 164px; margin-left: -82px; }
+  .desk-dock {
+    position: absolute; left: 50%; bottom: 34px; display: flex; align-items: center; gap: 4px;
+    padding: 6px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); box-shadow: var(--shadow);
+    opacity: 0; visibility: hidden; transform: translate(-50%, 8px) scale(0.96); transform-origin: 50% 100%;
+    transition: opacity 0.16s ease 0.22s, transform 0.2s ease 0.22s, visibility 0s linear 0.42s;
+  }
+  .desk-dock-zone:hover .desk-dock, .desk-dock-zone:focus-within .desk-dock,
+  .desk-dock-zone.is-open .desk-dock, body.is-menu-open .desk-dock {
+    opacity: 1; visibility: visible; transform: translate(-50%, 0) scale(1);
+    transition: opacity 0.16s ease, transform 0.2s ease-out, visibility 0s;
+  }
+  .desk-dock-zone:hover .desk-dock__handle::before, .desk-dock-zone:focus-within .desk-dock__handle::before,
+  .desk-dock-zone.is-open .desk-dock__handle::before, body.is-menu-open .desk-dock__handle::before { opacity: 0.25; }
+  .desk-dock__item {
+    position: relative; width: 44px; height: 44px; padding: 0; display: grid; place-items: center;
+    border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer;
+    transition: transform 0.14s ease, background 0.14s ease, color 0.14s ease;
+  }
+  /* The icon under the pointer lifts and grows a little. */
+  .desk-dock__item:hover, .desk-dock__item:focus-visible { transform: translateY(-5px) scale(1.14); }
+  .desk-dock__item:active { transform: translateY(-2px) scale(1.04); }
+  @media (prefers-reduced-motion: reduce) {
+    .desk-dock, .desk-dock__item, .desk-dock__handle::before { transition: none; }
+    .desk-dock__item:hover, .desk-dock__item:focus-visible, .desk-dock__item:active { transform: none; }
+  }
+  .desk-dock__item:hover, .desk-dock__item[aria-current], .desk-dock__item[aria-expanded="true"] {
+    color: var(--text); background: var(--surface-2); text-decoration: none;
+  }
+  .desk-dock__item--post, .desk-dock__item--post:hover { color: var(--accent-ink); background: var(--accent); }
+  .desk-dock__item--post:hover { filter: brightness(1.08); }
+  .desk-dock__item:hover::after {
+    content: attr(data-label); position: absolute; bottom: calc(100% + 12px); left: 50%; transform: translateX(-50%);
+    padding: 4px 9px; border-radius: 6px; background: var(--text); color: var(--bg);
+    font-size: 0.75rem; font-weight: 600; white-space: nowrap; pointer-events: none;
+  }
+  .desk-dock__item[aria-expanded="true"]::after { display: none; }
+
+  /* This session's bets move off the clip to the top right. */
+  body.is-feed .session-bar {
+    position: fixed; top: 26px; right: var(--edge); left: auto; gap: 12px;
+    color: var(--text); font-size: 0.9rem; text-shadow: none;
+  }
+  body.is-feed .session-bar__segments li { width: 28px; }
+  body.is-feed .session-tile { height: 8px; }
+  body.is-feed .session-tile--refunded { background: var(--faint); }
+  body.is-feed .session-tile[aria-current] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--text); }
+  body.is-feed .session-bar__arrow { color: var(--muted); text-shadow: none; }
+  body.is-feed .session-bar__net { color: var(--text); }
+  body.is-feed .session-bar__net.amount--up { color: var(--win); }
+  body.is-feed .session-bar__net.amount--down { color: var(--loss); }
+  body.is-feed a.session-bar__net { padding: 0.45rem 0.95rem; border: 1px solid var(--border); border-radius: 999px; font-weight: 600; }
+  body.is-feed a.session-bar__net:hover { background: var(--surface); }
+
+  /* Clip stepper, right edge. */
+  body.is-feed .feed-step {
+    position: fixed; z-index: 5; right: var(--edge); top: 50%; transform: translateY(-50%); display: grid; gap: 12px;
+  }
+  .feed-step__btn {
+    width: 44px; height: 44px; padding: 0; display: grid; place-items: center; cursor: pointer;
+    border: 1px solid var(--border); border-radius: 50%; background: var(--surface); color: var(--text);
+  }
+  .feed-step__btn:hover { background: var(--surface-2); }
+}

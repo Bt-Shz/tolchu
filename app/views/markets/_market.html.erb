@@ -18,7 +18,7 @@
            data-clip-target="video"
            data-action="timeupdate->clip#enforceFreeze seeking->clip#enforceFreeze ended->clip#ended"
            aria-label="Clip for: <%= market.question %>"></video>
-    <h2 class="clip-card__question"><%= link_to market.question, market_path(market) %></h2>
+    <h2 class="clip-card__question<%= " clip-card__question--long" if market.question.length > 70 %>"><%= link_to market.question, market_path(market), title: market.question %></h2>
     <div class="clip-card__caption">
       <p class="clip-card__byline">@<%= market.creator.username %> asks</p>
       <p class="clip-card__pool">

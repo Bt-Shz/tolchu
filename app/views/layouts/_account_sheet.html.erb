@@ -9,17 +9,17 @@
           <span class="account-sheet__caption">credits · @<%= Current.user.username %></span>
         </p>
         <ul class="account-sheet__links" role="list">
-          <li><%= link_to "Feed", root_path %></li>
-          <li><%= link_to "Wallet", wallet_path %></li>
-          <li><%= link_to "Post a clip", new_studio_market_path %></li>
-          <li><%= link_to "Studio", studio_markets_path %></li>
+          <li class="account-sheet__docked"><%= link_to "Feed", root_path %></li>
+          <li class="account-sheet__docked"><%= link_to "Wallet", wallet_path %></li>
+          <li class="account-sheet__docked"><%= link_to "Post a clip", new_studio_market_path %></li>
+          <li class="account-sheet__docked"><%= link_to "Studio", studio_markets_path %></li>
           <li><%= link_to "How it works", how_it_works_path %></li>
           <li><%= button_to "Sign out", session_path, method: :delete, class: "account-sheet__signout" %></li>
         </ul>
       <% else %>
         <ul class="account-sheet__links" role="list">
-          <li><%= link_to "Feed", root_path %></li>
-          <li><%= link_to "Sign in", new_session_path %></li>
+          <li class="account-sheet__docked"><%= link_to "Feed", root_path %></li>
+          <li class="account-sheet__docked"><%= link_to "Sign in", new_session_path %></li>
           <li><%= link_to "Sign up", new_registration_path %></li>
           <li><%= link_to "How it works", how_it_works_path %></li>
         </ul>
