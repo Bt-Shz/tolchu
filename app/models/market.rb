@@ -1,3 +1,5 @@
+require "uri"
+
 class Market < ApplicationRecord
   MIN_OUTCOMES = 2
   MAX_OUTCOMES = 4
@@ -27,8 +29,9 @@ class Market < ApplicationRecord
 
   validates :question, presence: true, length: { maximum: 140 }
   validates :description, length: { maximum: 500 }
-  validates :video_url, presence: true, length: { maximum: 500 },
-                        format: { with: %r{\A(https?://|/)\S+\z}i, message: "must be an http(s) link to a video file" }
+  validates :video_url, presence: true, length: { maximum: 500 }
+  validate :video_url_must_be_supported
+  validate :video_url_must_be_unused, if: -> { video_url.present? && (new_record? || will_save_change_to_video_url?) }
   validates :freeze_at, numericality: { greater_than_or_equal_to: 0, less_than: 600 }
   validates :locks_at, presence: true
   validates :betting_window_minutes, inclusion: { in: BETTING_WINDOWS.values, message: "isn't one of the offered windows" },
@@ -84,6 +87,43 @@ class Market < ApplicationRecord
   end
 
   private
+    def video_url_must_be_unused
+      return if errors[:video_url].any?
+
+      # Save wraps validation in a transaction. Serialize matching URLs so concurrent
+      # publishers cannot both pass the check, including across different app processes.
+      self.class.uncached do
+        connection = self.class.connection
+        connection.execute("SELECT pg_advisory_xact_lock(hashtextextended(#{connection.quote(video_url)}, 0))")
+        if self.class.where(video_url:).where.not(id:).exists?
+          errors.add(:video_url, "has already been published. Use a different clip")
+        end
+      end
+    end
+
+    def video_url_must_be_supported
+      return if video_url.blank?
+
+      url = video_url.to_s
+      unless url.match?(/[\\\s[:cntrl:]]/)
+        uri = URI.parse(url)
+        return if uri.is_a?(URI::HTTPS) && uri.host.present? && uri.userinfo.nil? && supported_clip_host?(uri.host)
+        return if url.start_with?("/") && !url.start_with?("//") && uri.host.nil? && uri.path.length > 1
+      end
+
+      errors.add(:video_url, "must be an HTTPS link or a root-relative path to a video file")
+    rescue URI::InvalidURIError
+      errors.add(:video_url, "must be an HTTPS link or a root-relative path to a video file")
+    end
+
+    def supported_clip_host?(host)
+      return true if host.start_with?("[") # URI validates bracketed IPv6 literals.
+
+      host != "." && host.length <= 253 && host.delete_suffix(".").split(".", -1).all? do |label|
+        label.match?(/\A[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\z/i)
+      end
+    end
+
     def apply_betting_window
       self.locks_at = Time.current + betting_window_minutes.minutes if betting_window_minutes.present?
     end

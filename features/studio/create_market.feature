@@ -31,6 +31,17 @@ Feature: Post a market from a clip
     And I press "Publish market"
     Then I should see "Outcomes must have between 2 and 4 options (you have 1)"
 
+  Scenario: Another creator cannot reuse a published clip URL
+    Given another creator already published clip URL "https://cdn.example.com/used.mp4"
+    When I fill in the market form with:
+      | Question  | My copied clip?                       |
+      | Clip URL  | https://cdn.example.com/used.mp4       |
+      | Outcome 1 | Yes                                   |
+      | Outcome 2 | No                                    |
+    And I select "Outcome 1" from "What actually happens?"
+    And I press "Publish market"
+    Then I should see "Clip URL has already been published. Use a different clip"
+
   Scenario: A market needs a playable clip link
     When I fill in the market form with:
       | Question  | Will she stick the landing? |
@@ -38,7 +49,17 @@ Feature: Post a market from a clip
       | Outcome 1 | Sticks it                   |
       | Outcome 2 | Wipes out                   |
     And I press "Publish market"
-    Then I should see "Clip URL must be an http(s) link to a video file"
+    Then I should see "Clip URL must be an HTTPS link or a root-relative path to a video file"
+
+  Scenario: A clip needs a secure link
+    When I fill in the market form with:
+      | Question  | Will she stick the landing?     |
+      | Clip URL  | http://cdn.example.com/flip.mp4 |
+      | Outcome 1 | Sticks it                       |
+      | Outcome 2 | Wipes out                       |
+    And I select "Outcome 1" from "What actually happens?"
+    And I press "Publish market"
+    Then I should see "Clip URL must be an HTTPS link or a root-relative path to a video file"
 
   Scenario: Outcomes have to be different from each other
     When I fill in the market form with:

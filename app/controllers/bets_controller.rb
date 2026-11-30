@@ -64,6 +64,6 @@ class BetsController < ApplicationController
     end
 
     def return_path
-      return_context == "feed" ? root_path(anchor: helpers.dom_id(@market)) : market_path(@market)
+      return_context == "feed" ? root_path(focus: @market.id, anchor: helpers.dom_id(@market)) : market_path(@market)
     end
 end

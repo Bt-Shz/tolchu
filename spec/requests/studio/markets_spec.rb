@@ -128,7 +128,7 @@ RSpec.describe "Studio markets" do
 
         expect { post studio_markets_path, params: }.not_to change(Market, :count)
         expect(response).to have_http_status(:unprocessable_entity)
-        expect(response.body).to include("Clip URL must be an http(s) link to a video file",
+        expect(response.body).to include("Clip URL must be an HTTPS link or a root-relative path to a video file",
                                           "Outcomes must have between 2 and 4 options (you have 1)")
         expect(response.body.scan("market[outcomes_attributes]").size).to be >= 4
       end

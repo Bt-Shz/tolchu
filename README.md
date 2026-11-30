@@ -56,7 +56,7 @@ Demo accounts (password for all: `password123`):
 - Countdown recovery: returning from a background tab preserves unfinished stakes, selected outcomes, and open prediction editors while refreshing the pool and server deadline.
 - Clip feed: one card per screen, live markets closing soonest first, then markets awaiting a result, then recent
   results. Each clip freezes before the action (at its halfway mark if the creator set no freeze point) and reveals
-  the ending once settled.
+  the ending once settled. Each exact clip URL appears once; **Load more clips** continues in pages of 12.
 - Bet pad: flick to bet, tap or hold to set the stake, live multipliers and payout estimates, a draining lock ring,
   and review screens framed green, red or yellow with a pill showing your pick, stake and multiplier
 - Betting: one prediction per market (changeable until the lock), 1–100 credit stake cap, atomic wallet debit,
@@ -100,6 +100,15 @@ Studio requests settle up to 10 of the signed-in creator's markets. Clip pages a
 their requested market. Run `bin/rails markets:lock_expired` to sweep all due markets in batches of 100;
 it continues past failures, reports their market IDs, and exits unsuccessfully if any remain unsettled.
 `bin/rails db:reset` reloads fresh demo data (stop `bin/dev` first). Run it after pulling a new migration too.
+
+New clip URLs must use HTTPS with a valid host, or a single-slash root-relative path such as
+`/test-clips/clip.mp4`. Signed HTTPS query strings are supported. Each exact URL can be published only once
+across all creators, including after settlement or cancellation. Existing duplicate markets keep their history;
+a focused prediction remains reachable while its clip appears only once in the feed. Different URLs or query
+strings count as different clips; video contents are not compared.
+
+Feed continuation links expire after one hour. Lifecycle changes can move clips between phases while you
+browse; reload the feed for fresh ordering.
 
 To try the gestures, use Chrome's device mode (Ctrl+Shift+M) or a phone on the same Wi-Fi:
 `bin/rails server -b 0.0.0.0`, then open `http://<your-laptop-ip>:3000`.
