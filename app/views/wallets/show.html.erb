@@ -5,7 +5,7 @@
     <div class="wallet-hero__top">
       <div>
         <p class="muted">@<%= @user.username %> · Balance</p>
-        <p class="wallet-hero__balance"><%= @user.balance.to_fs(:delimited) %> <span class="wallet-hero__unit">credits</span></p>
+        <p class="wallet-hero__balance"><span data-wallet-hero-amount><%= wallet_snapshot.fetch(:amount).to_fs(:delimited) %></span> <span class="wallet-hero__unit">credits</span></p>
       </div>
     </div>
     <dl class="wallet-stats">

@@ -71,7 +71,7 @@ Demo accounts (password for all: `password123`):
   scaled by the pool's *contest score*
 - Creator studio: post a market with a sealed answer, lock betting early, declare results for older markets,
   cancel and refund
-- Wallet: balance, pending/won/lost/refunded predictions, and an append-only ledger of every credit movement
+- Wallet: balance, pending/won/lost/refunded predictions, and an append-only ledger of every credit movement. Wallet snapshots keep menu balances, the Wallet page and stake limits synchronized across delayed replies and cached navigation; invalid stake drafts survive wallet changes and pad reconnects.
 - How-it-works explainer for first-time bettors
 
 ## Running locally

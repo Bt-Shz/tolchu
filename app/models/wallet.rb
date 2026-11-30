@@ -17,6 +17,11 @@ class Wallet
     post!(-positive!(amount), kind:, market:, bet:)
   end
 
+  def snapshot
+    # Wallet writes hold this same lock until both the balance and ledger entry commit.
+    user.with_lock { { amount: user.balance, revision: user.ledger_entries.maximum(:id) || 0 } }
+  end
+
   private
     def post!(delta, kind:, market:, bet:)
       User.transaction(requires_new: true) do

@@ -13,8 +13,11 @@ export default class extends Controller {
 
   connect() {
     this.mode = 1
-    this.maximum = this.maxValue
+    this.maximum = Number(this.inputTarget.max)
     this.budgetDisabled = new Set(this.maximum < this.minValue ? this.budgetButtons : [])
+    if (!this.element.classList.contains("is-enhanced") && this.inputTarget.value === this.inputTarget.defaultValue) {
+      this.inputTarget.dataset.betPadNormalizedStake = this.inputTarget.value
+    }
     const wallet = document.getElementById("wallet-balance")
     const balance = Number(wallet?.dataset.walletBalanceAmountValue)
     if (Number.isInteger(balance) && balance >= 0) this.maximum = Math.min(100, balance + this.refundableStakeValue)
@@ -37,19 +40,22 @@ export default class extends Controller {
   }
 
   normalizeStake() {
-    this.inputTarget.max = this.maximum
-    this.stake = Number.isFinite(this.stake) ? Math.trunc(this.stake) : this.minValue
+    const input = this.inputTarget
+    // Keep raw edits separate from bounded defaults, including the zero-credit placeholder.
+    const normalize = input.validity.valid || input.value === input.dataset.betPadNormalizedStake
+    input.max = this.maximum
+    if (normalize) {
+      this.stake = Number.isFinite(this.stake) ? Math.trunc(this.stake) : this.minValue
+      input.dataset.betPadNormalizedStake = input.value
+    }
   }
 
   updateBalance({ detail: { balance } }) {
     if (!Number.isInteger(balance) || balance < 0) return
     const maximum = Math.min(100, balance + this.refundableStakeValue)
     if (maximum === this.maximum) return
-    // A wallet update must not turn an invalid entry into a different valid bet.
-    const normalize = this.maximum < this.minValue || this.inputTarget.validity.valid
     this.maximum = maximum
-    this.inputTarget.max = maximum
-    if (normalize || maximum < this.minValue) this.normalizeStake()
+    this.normalizeStake()
     this.render()
   }
 
@@ -221,7 +227,8 @@ export default class extends Controller {
     this.render()
   }
 
-  render() {
+  render(event) {
+    if (event?.type === "input") delete this.inputTarget.dataset.betPadNormalizedStake
     const stake = this.stake
     const label = Number.isFinite(stake) ? stake : "—"
     this.stakeLabelTarget.textContent = label
