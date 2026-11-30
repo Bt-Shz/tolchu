@@ -19,7 +19,7 @@ class Wallet
 
   private
     def post!(delta, kind:, market:, bet:)
-      User.transaction do
+      User.transaction(requires_new: true) do
         user.lock!
         new_balance = user.balance + delta
         raise InsufficientCredits, "Balance of #{user.balance} can't cover #{-delta}" if new_balance.negative?

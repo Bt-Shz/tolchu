@@ -55,4 +55,23 @@ RSpec.describe Wallet do
 
     expect(user.reload.balance).to eq(100 + user.ledger_entries.sum(:amount))
   end
+
+  context "inside a caller's transaction", :concurrency do
+    %i[credit! debit!].each do |operation|
+      it "rolls back #{operation} when the caller catches a rejected ledger entry" do
+        original_balance = user.balance
+        unrelated = nil
+
+        User.transaction do
+          expect { wallet.public_send(operation, 10, kind: :invalid) }
+            .to raise_error(ActiveRecord::RecordInvalid)
+          unrelated = create(:user, username: "outer_work")
+        end
+
+        expect(User.exists?(unrelated.id)).to be(true)
+        expect(user.reload.balance).to eq(original_balance)
+        expect(user.ledger_entries).to be_empty
+      end
+    end
+  end
 end
