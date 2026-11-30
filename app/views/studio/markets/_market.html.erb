@@ -50,7 +50,7 @@
     <dl class="settlement">
       <div><dt>Result</dt><dd><%= market.winning_outcome.label %><%= " (no contest, refunded)" if market.refunded? %></dd></div>
       <div><dt>House fee</dt><dd><%= credits(market.house_take) %></dd></div>
-      <div><dt>Your reward</dt><dd><%= credits(market.creator_reward) %></dd></div>
+      <div><dt>Your reward</dt><dd><%= credits(@creator_rewards.fetch(market.id, 0)) %></dd></div>
       <div><dt>Contest score</dt><dd><%= percent(market.contest_score) %></dd></div>
     </dl>
   <% when :cancelled %>
