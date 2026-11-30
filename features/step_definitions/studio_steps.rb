@@ -2,6 +2,10 @@ When("I fill in the market form with:") do |table|
   table.rows_hash.each { |field, value| fill_in field, with: value }
 end
 
+Given("another creator already published clip URL {string}") do |url|
+  create(:market, creator: find_or_create_user("OriginalClipCreator"), video_url: url)
+end
+
 When("I lock betting on {string} from my studio") do |question|
   visit studio_markets_path
   within(studio_card_for(question)) { click_button "Lock betting now" }

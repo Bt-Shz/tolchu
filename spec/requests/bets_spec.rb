@@ -22,7 +22,7 @@ RSpec.describe "Bets" do
     it "places the bet and returns to the card on the feed" do
       place
 
-      expect(response).to redirect_to(root_path(anchor: "market_#{market.id}"))
+      expect(response).to redirect_to(root_path(focus: market.id, anchor: "market_#{market.id}"))
       expect(flash.keys).not_to include("bet_error")
       expect(fan.reload.balance).to eq(950)
     end
@@ -35,7 +35,7 @@ RSpec.describe "Bets" do
     it "redirects back with the reason when the bet is rejected" do
       place(stake: 500)
 
-      expect(response).to redirect_to(root_path(anchor: "market_#{market.id}"))
+      expect(response).to redirect_to(root_path(focus: market.id, anchor: "market_#{market.id}"))
       expect(flash[:bet_error]).to eq("Stake must be less than or equal to 100")
       expect(flash[:bet_error_market_id]).to eq(market.id)
       expect(fan.reload.balance).to eq(1_000)
@@ -137,7 +137,7 @@ RSpec.describe "Bets" do
 
       place
 
-      expect(response).to redirect_to(root_path(anchor: "market_#{market.id}"))
+      expect(response).to redirect_to(root_path(focus: market.id, anchor: "market_#{market.id}"))
       expect(flash[:alert]).to eq(too_fast)
     end
 

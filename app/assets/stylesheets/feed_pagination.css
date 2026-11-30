@@ -1,0 +1,2 @@
+/* Nested continuation frames keep cards in the feed's scroll-snap layout. */
+.feed-page { display: contents; }

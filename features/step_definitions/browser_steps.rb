@@ -3,8 +3,9 @@
 TEST_CLIP = "/test-clips/clip.mp4".freeze # 3 seconds long, see spec/fixtures/files
 
 Given("{string} posted a playable clip {string} with outcomes {string} and {string} that freezes at {float} second(s)") do |creator, question, first, second, freeze_at|
-  post_market(creator: find_or_create_user(creator), question:, outcomes: [ first, second ])
-    .update_columns(video_url: TEST_CLIP, freeze_at:)
+  market = post_market(creator: find_or_create_user(creator), question:, outcomes: [ first, second ])
+  # Browser test markets represent distinct clips using one reusable video fixture.
+  market.update_columns(video_url: "#{TEST_CLIP}?clip=#{market.id}", freeze_at:)
 end
 
 Given("the clip for {string} has no freeze point") do |question|
