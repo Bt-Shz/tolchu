@@ -1,15 +1,15 @@
 :root {
-  --bg: #141619;
-  --surface: #21252a;
-  --surface-2: #191c20;
-  --border: rgb(242 244 235 / 0.14);
-  --text: #f2f4eb;
-  --muted: #adb3a6;
-  --faint: #838b7b;
-  --accent: #d4df8a;
+  --bg: #12171b;
+  --surface: #20292f;
+  --surface-2: #181f24;
+  --border: rgb(237 243 244 / 0.14);
+  --text: #edf3f4;
+  --muted: #a8b8bf;
+  --faint: #7d909a;
+  --accent: #89d5de;
   --accent-2: var(--accent);
   --accent-ink: var(--bg);
-  --accent-soft: #303425;
+  --accent-soft: #233b42;
   --accent-soft-ink: var(--accent);
   --minus: var(--loss);
   --minus-soft: color-mix(in srgb, var(--loss) 16%, var(--surface));
