@@ -44,6 +44,7 @@ class Market < ApplicationRecord
   before_validation :apply_betting_window, on: :create
   before_validation :assign_outcome_positions
   before_validation :seal_answer, on: :create
+  after_update_commit :broadcast_lifecycle_update, if: -> { saved_change_to_status? || saved_change_to_locks_at? }
 
   scope :accepting_bets, ->(now = Time.current) { open.where(arel_table[:locks_at].gt(now)) }
   scope :awaiting_result, ->(now = Time.current) { locked.or(open.where(arel_table[:locks_at].lteq(now))) }
@@ -99,6 +100,10 @@ class Market < ApplicationRecord
           errors.add(:video_url, "has already been published. Use a different clip")
         end
       end
+    end
+
+    def broadcast_lifecycle_update
+      MarketUpdatesChannel.broadcast(id)
     end
 
     def video_url_must_be_supported

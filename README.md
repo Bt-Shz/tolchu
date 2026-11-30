@@ -54,6 +54,7 @@ Demo accounts (password for all: `password123`):
 
 - Accounts: sign up (1,000 starting credits), sign in/out, protected pages
 - Countdown recovery: returning from a background tab preserves unfinished stakes, selected outcomes, and open prediction editors while refreshing the pool and server deadline.
+- Live market updates: committed pool and lifecycle changes send public invalidations over Cable; each viewer fetches their own controls and wallet, with reconnect recovery and a retry after failed refreshes. Prediction placements and changes share a per-user rate limit with per-card feedback.
 - Clip feed: one card per screen, live markets closing soonest first, then markets awaiting a result, then recent
   results. Each clip freezes before the action (at its halfway mark if the creator set no freeze point) and reveals
   the ending once settled. Each exact clip URL appears once; **Load more clips** continues in pages of 12.
