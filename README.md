@@ -113,6 +113,9 @@ open coverage/index.html # merged coverage from both suites
 bin/ci                   # everything CI runs: RuboCop, Brakeman, bundler-audit, importmap audit, RSpec, Cucumber
 ```
 
+`bin/bundler-audit` refreshes its advisory database before checking dependencies and requires network access.
+For an explicit offline check, use `bin/bundler-audit check --no-update`; cached advisories may miss newer vulnerabilities.
+
 CI fails when merged line coverage drops below 90%. `bin/coverage-check` runs the same check locally after both
 suites; set `MIN_LINE_COVERAGE` to try another threshold.
 
