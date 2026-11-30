@@ -52,6 +52,7 @@ Demo accounts (password for all: `password123`):
 ## Features in this iteration
 
 - Accounts: sign up (1,000 starting credits), sign in/out, protected pages
+- Countdown recovery: returning from a background tab preserves unfinished stakes, selected outcomes, and open prediction editors while refreshing the pool and server deadline.
 - Clip feed: one card per screen, live markets closing soonest first, then markets awaiting a result, then recent
   results. Each clip freezes before the action (at its halfway mark if the creator set no freeze point) and reveals
   the ending once settled.

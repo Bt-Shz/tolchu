@@ -53,6 +53,84 @@ Feature: Recover the countdown without reloading the feed
     And the countdown should have requested the card 1 time
     And the page should not have reloaded
 
+  Scenario Outline: Returning to an open market preserves an unfinished prediction
+    When I watch the countdown for "Will the countdown recover?"
+    And I draft stake "<stake>" on "Yes" for "Will the countdown recover?"
+    And I background the countdown tab
+    And I resume the countdown tab
+    Then the countdown should have completed an open recovery
+    And my draft stake "<stake>" on "Yes" for "Will the countdown recover?" should retain keyboard focus
+    And the countdown for "Will the countdown recover?" should still allow betting
+
+    Examples:
+      | stake |
+      | 37    |
+      | 0     |
+      |       |
+
+  Scenario: Background recovery preserves an open prediction editor and refreshes its pool
+    Given I have a prediction on "Will the countdown recover?"
+    When I watch the countdown for "Will the countdown recover?"
+    And I open my prediction editor for "Will the countdown recover?"
+    And I draft stake "0" on "No" for "Will the countdown recover?"
+    And another fan adds 60 credits on "No" for "Will the countdown recover?"
+    And I background the countdown tab
+    And I resume the countdown tab
+    Then the countdown should have completed an open recovery
+    And my draft stake "0" on "No" for "Will the countdown recover?" should retain keyboard focus
+    And the recovered pool for "Will the countdown recover?" should contain 70 credits
+    When I draft stake "10" on "No" for "Will the countdown recover?"
+    Then "Yes" on "Will the countdown recover?" should show "wins 67" at "×6.70"
+
+  Scenario: Successful background recoveries do not exhaust the retry limit
+    When I watch the countdown for "Will the countdown recover?"
+    And I draft stake "37" on "Yes" for "Will the countdown recover?"
+    And I background and resume the countdown tab 4 times
+    Then my draft stake "37" on "Yes" for "Will the countdown recover?" should retain keyboard focus
+    And the countdown should have requested the card 4 times
+
+  Scenario: Background recovery updates controls after a session ends elsewhere
+    When I watch the countdown for "Will the countdown recover?"
+    And my countdown session ends in another tab
+    And I background the countdown tab
+    And I resume the countdown tab
+    Then the countdown card for "Will the countdown recover?" should offer sign in
+
+  Scenario: Background recovery shows a prediction saved in another tab
+    When I watch the countdown for "Will the countdown recover?"
+    And I draft stake "37" on "No" for "Will the countdown recover?"
+    And I have a prediction on "Will the countdown recover?"
+    And I background the countdown tab
+    And I resume the countdown tab
+    Then the card for "Will the countdown recover?" should show my pending bet of 10 credits on "Yes"
+
+  Scenario: A delayed open reply cannot reopen betting after the local deadline
+    When I watch "Will the countdown recover?" with a delayed open recovery
+    And the countdown for "Will the countdown recover?" will lock in 3 seconds
+    And I background the countdown tab
+    And I resume the countdown tab
+    Then the recovered countdown for "Will the countdown recover?" should show the locked card
+    And countdown recovery should never have reopened the closed pad
+
+  @desktop @countdown_viewport
+  Scenario Outline: Recovery keeps keyboard drafts at <width>x<height>
+    When the countdown viewport is <width> pixels wide and <height> pixels tall
+    And I watch the countdown for "Will the countdown recover?"
+    And I draft stake "0" on "Yes" for "Will the countdown recover?"
+    And I background the countdown tab
+    And I resume the countdown tab
+    Then the countdown should have completed an open recovery
+    And my draft stake "0" on "Yes" for "Will the countdown recover?" should retain keyboard focus
+
+    Examples:
+      | width | height |
+      | 390   | 640    |
+      | 768   | 1024   |
+      | 899   | 700    |
+      | 900   | 700    |
+      | 1280  | 800    |
+      | 1000  | 480    |
+
   Scenario: Returning to a Turbo cached card checks the server deadline
     When I watch the countdown for "Will the countdown recover?"
     And I leave the feed through Turbo navigation

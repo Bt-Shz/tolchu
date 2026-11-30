@@ -3,7 +3,7 @@ import { Turbo } from "@hotwired/turbo-rails"
 
 export default class extends Controller {
   static targets = ["label", "submit", "clock", "ring", "retry"]
-  static values = { locksAt: String, opensAt: String, serverNow: String, live: Boolean, refreshUrl: String }
+  static values = { locksAt: String, opensAt: String, serverNow: String, live: Boolean, refreshUrl: String, viewer: String, bet: String }
 
   connect() {
     if (!this.liveValue) return
@@ -106,7 +106,13 @@ export default class extends Controller {
       })
       if (!response.ok) throw new Error("Card refresh failed")
       const stream = await response.text()
-      if (this.connected && this.refreshAbort === abort && !abort.signal.aborted) Turbo.renderStreamMessage(stream)
+      if (this.connected && this.refreshAbort === abort && !abort.signal.aborted) {
+        this.render(stream)
+        this.refreshAttempts = 0
+        if (this.hasRetryTarget) this.retryTarget.hidden = true
+        const hint = this.element.querySelector(".bet-pad__hint")
+        if (hint?.textContent === "Couldn't update this market.") hint.classList.remove("is-visible")
+      }
     } catch {
       if (this.refreshAbort !== abort) return
       failed = true
@@ -118,6 +124,45 @@ export default class extends Controller {
       if (this.refreshAttempts < 3) this.scheduleRefresh(this.refreshAttempts * 1000)
       else this.showRetry()
     }
+  }
+
+  render(html) {
+    const template = document.createElement("template")
+    template.innerHTML = html
+    const stream = template.content.querySelector(`turbo-stream[target="${this.element.id}"]`)
+    const incoming = stream?.querySelector("template")?.content.querySelector("article")
+    if (!incoming) throw new Error("Missing market card")
+    const stillOpen = incoming.dataset.countdownLiveValue === "true"
+    // A reply generated before the deadline must not re-enable a locally closed pad.
+    if (this.locked && stillOpen) throw new Error("Stale open market")
+    if (stillOpen && incoming.dataset.countdownLocksAtValue === this.locksAtValue &&
+        (incoming.dataset.countdownViewerValue || "") === this.viewerValue &&
+        (incoming.dataset.countdownBetValue || "") === this.betValue) {
+      // Keep the live controls, editor, playback and focus while refreshing server data.
+      const pool = this.element.querySelector(".clip-card__pool")
+      pool.innerHTML = incoming.querySelector(".clip-card__pool").innerHTML
+      for (const selector of [".outcome__share", ".bet-pill__odds", ".outcome__odds"]) {
+        const current = this.element.querySelectorAll(selector)
+        incoming.querySelectorAll(selector).forEach((node, index) => {
+          if (current[index]) current[index].textContent = node.textContent
+        })
+      }
+      const form = this.element.querySelector("form.bet-pad--live")
+      const nextForm = incoming.querySelector("form.bet-pad--live")
+      if (form && nextForm) {
+        const pad = this.application.getControllerForElementAndIdentifier(form, "bet-pad")
+        if (pad) {
+          pad.poolsValue = JSON.parse(nextForm.dataset.betPadPoolsValue)
+          pad.totalPoolValue = Number(nextForm.dataset.betPadTotalPoolValue)
+          pad.render()
+        }
+      }
+      this.serverTime = new Date(incoming.dataset.countdownServerNowValue).getTime()
+      this.startedAt = performance.now()
+      this.tick()
+      stream.remove()
+    }
+    Turbo.renderStreamMessage(template.innerHTML)
   }
 
   showRetry() {

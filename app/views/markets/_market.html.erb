@@ -9,6 +9,8 @@
         clip_revealed_value: phase == :resolved,
         countdown_locks_at_value: market.locks_at.iso8601(3),
         countdown_live_value: phase == :open,
+        countdown_viewer_value: Current.user&.id,
+        countdown_bet_value: viewer_bet && [ viewer_bet.id, viewer_bet.stake, viewer_bet.outcome_id, viewer_bet.status, viewer_bet.payout ].join(":"),
         countdown_opens_at_value: market.created_at.iso8601,
         countdown_server_now_value: server_now.iso8601(3),
         countdown_refresh_url_value: card_market_path(market, context:)
