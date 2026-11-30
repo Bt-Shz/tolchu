@@ -362,6 +362,7 @@ a.session-bar__net:hover { text-decoration: none; }
 .bet-pad__fallback input[type="number"] { width: 5.5rem; padding: 0.35rem 0.5rem; }
 
 .clip-card { position: relative; }
+.live-update-retry { position: absolute; z-index: 4; bottom: 280px; left: 50%; transform: translateX(-50%); }
 .bet-pad__hint {
   position: absolute; z-index: 3; left: 50%; bottom: calc(150px + 22px); transform: translateX(-50%); margin: 0;
   max-width: calc(100% - 2rem); padding: 0.3rem 0.8rem; border-radius: 999px;
