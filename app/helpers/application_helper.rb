@@ -66,7 +66,7 @@ module ApplicationHelper
 
   def bet_multiplier(bet)
     case bet.status.to_sym
-    when :won then Rational(bet.payout, bet.stake)
+    when :won, :lost then Rational(bet.payout, bet.stake)
     when :refunded then 1
     else bet.market.projected_multiplier(bet.outcome)
     end

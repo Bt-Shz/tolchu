@@ -83,6 +83,12 @@ RSpec.describe ApplicationHelper do
       expect(helper.bet_multiplier(bet)).to eq(Rational(95, 40))
     end
 
+    it "shows zero payout per credit for a lost bet" do
+      bet.assign_attributes(status: :lost, payout: 0)
+      expect(helper.bet_multiplier(bet)).to eq(0)
+      expect(helper.multiplier(helper.bet_multiplier(bet))).to eq("×0.00")
+    end
+
     it "shows ×1.00 for a refunded bet, which gets exactly its stake back" do
       bet.assign_attributes(status: :refunded, payout: 40)
       expect(helper.multiplier(helper.bet_multiplier(bet))).to eq("×1.00")
