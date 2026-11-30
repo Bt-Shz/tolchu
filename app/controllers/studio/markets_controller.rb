@@ -5,7 +5,7 @@ module Studio
     before_action :set_market, only: %i[ lock resolve cancel ]
 
     def index
-      Markets::SettleSealed.call
+      Markets::SettleSealed.call(scope: Current.user.created_markets)
       @markets = Current.user.created_markets.includes(:outcomes, :winning_outcome).order(created_at: :desc, id: :desc)
                         .sort_by.with_index { |market, index| [ PHASE_ORDER.fetch(market.phase), index ] }
     end
