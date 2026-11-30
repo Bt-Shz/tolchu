@@ -9,10 +9,10 @@
       </div>
     </div>
     <dl class="wallet-stats">
-      <div><dt>Pending</dt><dd><%= @bets.count(&:pending?) %></dd></div>
-      <div><dt>Won</dt><dd><%= @bets.count(&:won?) %></dd></div>
-      <div><dt>Lost</dt><dd><%= @bets.count(&:lost?) %></dd></div>
-      <div><dt>Net</dt><dd><%= signed_credits(@settled_bets.sum(&:net)) %></dd></div>
+      <div><dt>Pending</dt><dd><%= @bet_counts.fetch("pending", 0) %></dd></div>
+      <div><dt>Won</dt><dd><%= @bet_counts.fetch("won", 0) %></dd></div>
+      <div><dt>Lost</dt><dd><%= @bet_counts.fetch("lost", 0) %></dd></div>
+      <div><dt>Net</dt><dd><%= signed_credits(@prediction_net) %></dd></div>
     </dl>
   </header>
   <button type="button" class="wallet-topup" aria-label="Add Tolchu Points" title="Add Tolchu Points">+ <span aria-hidden="true">◎</span></button>
@@ -32,7 +32,13 @@
         <% end %>
       </ul>
     <% else %>
-      <p class="muted">No predictions yet. <%= link_to "Find a clip to call", root_path %>.</p>
+      <p class="muted"><%= @bets_page == 1 ? "No predictions yet." : "No predictions on this page." %> <%= link_to "Find a clip to call", root_path %>.</p>
+    <% end %>
+    <% if @bets_page > 1 || @more_bets %>
+      <nav aria-label="Prediction history pages">
+        <%= link_to "Newer predictions", wallet_path(bets_page: @bets_page - 1, activity_page: @activity_page, anchor: "predictions-heading"), class: "btn btn--ghost" if @bets_page > 1 %>
+        <%= link_to "Older predictions", wallet_path(bets_page: @bets_page + 1, activity_page: @activity_page, anchor: "predictions-heading"), class: "btn btn--ghost" if @more_bets %>
+      </nav>
     <% end %>
   </section>
 
@@ -53,5 +59,11 @@
         <% end %>
       </tbody>
     </table>
+    <% if @activity_page > 1 || @more_entries %>
+      <nav aria-label="Activity history pages">
+        <%= link_to "Newer activity", wallet_path(bets_page: @bets_page, activity_page: @activity_page - 1, anchor: "activity-heading"), class: "btn btn--ghost" if @activity_page > 1 %>
+        <%= link_to "Older activity", wallet_path(bets_page: @bets_page, activity_page: @activity_page + 1, anchor: "activity-heading"), class: "btn btn--ghost" if @more_entries %>
+      </nav>
+    <% end %>
   </section>
 </div>

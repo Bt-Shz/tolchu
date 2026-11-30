@@ -70,8 +70,9 @@ Demo accounts (password for all: `password123`):
   rounded down, full refunds with no fee when there's no contest, creator reward of up to 50% of the rake
   scaled by the pool's *contest score*
 - Creator studio: post a market with a sealed answer, lock betting early, declare results for older markets,
-  cancel and refund
+  cancel and refund, and see ledger-backed lifetime and per-market creator earnings. Markets page 25 at a time.
 - Wallet: balance, pending/won/lost/refunded predictions, and an append-only ledger of every credit movement. Wallet snapshots keep menu balances, the Wallet page and stake limits synchronized across delayed replies and cached navigation; invalid stake drafts survive wallet changes and pad reconnects.
+- Wallet history pages contain 25 predictions and 50 ledger entries; prediction counts and net results cover all history.
 - How-it-works explainer for first-time bettors
 
 ## Running locally
