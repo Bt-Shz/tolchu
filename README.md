@@ -42,6 +42,7 @@ Demo accounts (password for all: `password123`):
 4. **Watch it settle.** The card shows a countdown and a pill with your pick, stake and multiplier. Tap the pencil
    to change your bet before the lock. When the countdown hits zero the card turns green or red with your result,
    and a segment appears in the session bar at the top (tap one to jump back to that clip).
+   The settled pill's multiplier shows the actual payout per credit: ×0.00 for a lost prediction.
 5. **Everything else** is in the menu behind the small grey handle at the bottom of the screen: balance, Wallet,
    Post a clip, Studio, How it works, Sign out.
 6. **Post your own market** from **Studio → New market** with any direct `.mp4` link, a freeze point in seconds,

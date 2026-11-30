@@ -49,12 +49,16 @@ Then("the market {string} should show my {word} bet of {credits} credits on {str
   within(card_for(question)) do
     pill = find(".bet-pill--#{status}")
     expect(pill).to have_css(".bet-pill__pick", exact_text: outcome)
-    expect(pill).to have_css(".bet-pill__stake", text: "#{helpers.number_with_delimiter(stake)} credits")
+    expect(pill.find(".bet-pill__stake").text(:all).squish).to include("#{helpers.number_with_delimiter(stake)} credits")
   end
 end
 
 Then("the market {string} should say {string}") do |question, text|
   within(card_for(question)) { expect(page).to have_content(text) }
+end
+
+Then("the market {string} should show my payout multiplier as {string}") do |question, multiple|
+  expect(card_for(question)).to have_css(".bet-pill__odds", exact_text: multiple)
 end
 
 Then("the market {string} should have {credits} credits in the pool from {int} prediction(s)") do |question, amount, count|
