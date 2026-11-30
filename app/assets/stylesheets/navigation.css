@@ -1,0 +1,4 @@
+.app-brand__time { color: var(--accent); }
+.app-nav__item[aria-current="page"] { color: var(--text); background: var(--surface); font-weight: 700; }
+.app-nav__item[aria-current="page"]:hover { color: var(--text); }
+.app-menu-handle { color: var(--muted); }
