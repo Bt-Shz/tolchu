@@ -19,6 +19,35 @@ Feature: Recover a prediction pad and spend only available credits
     And the balance in my menu should have updated to 0 credits
     And exactly 1 prediction request should have been sent for "First pad?"
 
+  Scenario: Plus and minus adjust a new stake immediately within the wallet limit
+    Given my balance is 3 credits
+    When I open the recovery feed
+    And I press "Increase stake" 2 times on "First pad?"
+    Then the bet button on "First pad?" should show a stake of 3
+    When I press "Decrease stake" 4 times on "First pad?"
+    Then the bet button on "First pad?" should show a stake of 1
+    When I press "Increase stake" 1 times on "First pad?"
+    Then the bet button on "First pad?" should show a stake of 2
+    And exactly 0 prediction requests should have been sent for "First pad?"
+    When I pick "Yes" on "First pad?" and press Enter on the bet button
+    Then the card for "First pad?" should show my pending bet of 2 credits on "Yes"
+    And "padfan" should have 1 credits
+
+  Scenario: Plus and minus adjust an edited prediction before saving
+    Given my balance is 30 credits
+    And I have predicted "Yes" with 20 credits on "First pad?"
+    When I open the recovery feed
+    And I open my prediction editor for "First pad?"
+    And I press "Increase stake" 2 times on "First pad?"
+    Then the bet button on "First pad?" should show a stake of 22
+    When I press "Decrease stake" 1 times on "First pad?"
+    Then the bet button on "First pad?" should show a stake of 21
+    And exactly 0 prediction requests should have been sent for "First pad?"
+    And "padfan" should have 10 credits
+    When I pick "No" on "First pad?" and press Enter on the bet button
+    Then the card for "First pad?" should show my pending bet of 21 credits on "No"
+    And "padfan" should have 9 credits
+
   Scenario: An empty wallet cannot place a prediction
     Given my balance is 0 credits
     When I open the recovery feed

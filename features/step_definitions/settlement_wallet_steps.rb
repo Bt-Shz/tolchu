@@ -7,5 +7,5 @@ Then("the sealed clip {string} should settle on screen") do |question|
 end
 
 When("I open the account menu") do
-  find('button[aria-label="Open menu"]').click
+  find('button[aria-label="Open account menu"]').click
 end
