@@ -46,7 +46,7 @@ Demo accounts (password for all: `password123`):
 5. **Everything else** is in the menu behind the small grey handle at the bottom of the screen: balance, Wallet,
    Post a clip, Studio, How it works, Sign out.
 6. **Post your own market** from **Studio → New market** with any direct `.mp4` link, a freeze point in seconds,
-   2–4 outcomes, and the outcome that actually happens. That answer is sealed and settles the market the moment
+   2–4 outcomes, and the outcome that actually happens. That answer is sealed for settlement after
    betting locks. Older markets without a sealed answer (like *"Does #67 finish at the rim?"*) are settled by hand
    from Studio.
 
@@ -62,7 +62,7 @@ Demo accounts (password for all: `password123`):
 - Betting: one prediction per market (changeable until the lock), 1–100 credit stake cap, atomic wallet debit,
   hard server-side lock (bets are refused the instant a market locks, even from a stale page), creators can't bet
   on their own clips
-- Sealed results: creators seal the real answer when posting, and the market settles itself at the lock
+- Sealed results: creators seal the real answer when posting; bounded page requests or the scheduled sweep settle it after betting closes
 - Session bar: one segment per bet since sign-in (four at a time, with looping arrows), the session's net result,
   and a small spark burst when it goes up
 - Pull-up menu on every page in place of a nav bar
@@ -95,7 +95,10 @@ bin/setup --skip-server   # installs gems, creates the databases, and loads the 
 bin/dev                   # http://localhost:3000
 ```
 
-The demo's live markets lock 10–30 minutes after seeding and settle themselves on their sealed answers.
+The demo's live markets lock 10–30 minutes after seeding. Feed requests settle up to 10 due sealed markets;
+Studio requests settle up to 10 of the signed-in creator's markets. Clip pages and card refreshes settle only
+their requested market. Run `bin/rails markets:lock_expired` to sweep all due markets in batches of 100;
+it continues past failures, reports their market IDs, and exits unsuccessfully if any remain unsettled.
 `bin/rails db:reset` reloads fresh demo data (stop `bin/dev` first). Run it after pulling a new migration too.
 
 To try the gestures, use Chrome's device mode (Ctrl+Shift+M) or a phone on the same Wi-Fi:

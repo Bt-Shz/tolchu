@@ -25,6 +25,7 @@ class MarketsController < ApplicationController
 
   private
     def settle_sealed_markets
-      Markets::SettleSealed.call
+      scope = action_name == "index" ? Market.all : Market.where(id: params[:id])
+      Markets::SettleSealed.call(scope:)
     end
 end
