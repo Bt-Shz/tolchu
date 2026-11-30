@@ -48,4 +48,3 @@ Feature: Continue the clip feed
       | before | after |
       | 20     | 37    |
       | 80     | 0     |
-

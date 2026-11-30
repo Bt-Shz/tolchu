@@ -137,7 +137,7 @@ RSpec.describe "Bets" do
 
       place
 
-      expect(response).to redirect_to(root_path(anchor: "market_#{market.id}"))
+      expect(response).to redirect_to(root_path(focus: market.id, anchor: "market_#{market.id}"))
       expect(flash[:alert]).to eq(too_fast)
     end
 
