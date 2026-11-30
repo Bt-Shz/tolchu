@@ -51,6 +51,21 @@ RSpec.describe "HTML prediction returns on a continued feed" do
     expect(fan.bets).to be_empty
   end
 
+  it "keeps rate-limit feedback visible for a clip beyond page one" do
+    store = ActiveSupport::Cache::MemoryStore.new
+    allow(Rails.cache).to receive(:increment) { |*args, **options| store.increment(*args, **options) }
+    20.times do
+      post market_bets_path(market), params: { outcome_id: market.outcomes.first.id, stake: 101, context: "feed" }
+    end
+    expect(Betting::PlaceBet).not_to receive(:call)
+
+    post market_bets_path(market), params: { outcome_id: market.outcomes.first.id, stake: 10, context: "feed" }
+
+    expect_focused_return
+    expect(document.at_css("#bet_hint_market_#{market.id}").text).to include("placing bets too fast")
+    expect(fan.bets).to be_empty
+  end
+
   it "focuses the affected prediction when another market uses the same clip" do
     earlier = Market.where.not(id: market.id).first
     # Existing duplicate markets must remain navigable after publication is restricted.

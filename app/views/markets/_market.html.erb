@@ -4,7 +4,12 @@
 <%= tag.article id: dom_id(market),
       class: [ "clip-card", "clip-card--#{phase}", ("clip-card--review clip-card--#{viewer_bet.status}" if viewer_bet) ],
       data: {
-        controller: "clip countdown",
+        controller: "clip countdown live-market",
+        live_market_id_value: market.id,
+        live_market_phase_value: phase,
+        live_market_revision_value: MarketUpdatesChannel.revision(market, phase:),
+        live_market_bet_value: viewer_bet && [viewer_bet.id, viewer_bet.stake, viewer_bet.outcome_id, viewer_bet.status, viewer_bet.payout].join(":"),
+        live_market_url_value: card_market_path(market, context:),
         clip_freeze_at_value: market.freeze_at.to_f,
         clip_revealed_value: phase == :resolved,
         countdown_locks_at_value: market.locks_at.iso8601(3),
@@ -37,5 +42,8 @@
   <%= render "markets/bet_hint", market:, message: (flash[:bet_error] if flash[:bet_error_market_id] == market.id) %>
   <div data-countdown-target="retry" hidden>
     <button type="button" class="btn btn--small" data-action="countdown#retry">Retry update</button>
+  </div>
+  <div class="live-update-retry" data-live-market-target="retry" hidden>
+    <button type="button" class="btn btn--small" data-action="live-market#retry">Retry live update</button>
   </div>
 <% end %>
