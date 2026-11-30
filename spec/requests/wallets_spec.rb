@@ -29,7 +29,7 @@ RSpec.describe "Wallet" do
 
       get wallet_path
 
-      expect(response.body).to include(%(<p class="wallet-hero__balance">1,050 <span class="wallet-hero__unit">credits</span>))
+      expect(Nokogiri::HTML5(response.body).at_css(".wallet-hero__balance").text).to eq("1,050 credits")
       expect(response.body).to include("Won +90", "Pending")
       expect(response.body).to include("Welcome bonus", "Prediction on “Will the free throw go in?”", "Won “Will the free throw go in?”")
       expect(response.body).to include("−100", "+190", "+1,000")
