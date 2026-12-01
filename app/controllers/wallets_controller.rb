@@ -1,16 +1,13 @@
 class WalletsController < ApplicationController
   ACTIVITY_LIMIT = 50
-  PREDICTIONS_LIMIT = 25
 
   def show
     @user = Current.user
-    @bets_page = page_number(:bets_page)
     @activity_page = page_number(:activity_page)
-    @bets = @user.bets.includes(:outcome, market: :winning_outcome).order(created_at: :desc, id: :desc)
-                 .limit(PREDICTIONS_LIMIT + 1).offset((@bets_page - 1) * PREDICTIONS_LIMIT).to_a
-    @more_bets = @bets.size > PREDICTIONS_LIMIT
-    @bets = @bets.first(PREDICTIONS_LIMIT)
-    @entries = @user.ledger_entries.includes(:market).order(created_at: :desc, id: :desc)
+    ledger = @user.ledger_entries
+    latest_predictions = ledger.where.not(bet_id: nil).group(:bet_id).select("MAX(id)")
+    @entries = ledger.where(bet_id: nil).or(ledger.where(id: latest_predictions))
+                    .includes(:market, bet: :outcome).order(created_at: :desc, id: :desc)
                     .limit(ACTIVITY_LIMIT + 1).offset((@activity_page - 1) * ACTIVITY_LIMIT).to_a
     @more_entries = @entries.size > ACTIVITY_LIMIT
     @entries = @entries.first(ACTIVITY_LIMIT)

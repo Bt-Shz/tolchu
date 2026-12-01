@@ -24,7 +24,7 @@ RSpec.describe "Wallet" do
       expect(document.at_css(".account-sheet__handle")).to be_nil
     end
 
-    it "shows the balance, predictions, results, and every credit movement" do
+    it "shows the balance and a single receipt per prediction with icon-labeled amounts" do
       place_bet(user: fan, market:, outcome: "Swish", stake: 100)
       place_bet(user: create(:user), market:, outcome: "Brick", stake: 100)
       place_bet(user: fan, market: other_market, outcome: "Bails", stake: 40)
@@ -34,9 +34,15 @@ RSpec.describe "Wallet" do
       get wallet_path
 
       expect(Nokogiri::HTML5(response.body).at_css(".wallet-hero__balance").text).to eq("1,050 credits")
-      expect(response.body).to include("Won +90", "Pending")
-      expect(response.body).to include("Welcome bonus", "Prediction on “Will the free throw go in?”", "Won “Will the free throw go in?”")
-      expect(response.body).to include("−100", "+190", "+1,000")
+      document = Nokogiri::HTML5(response.body)
+      expect(document.css(".ledger__status").map(&:text)).to include("Won", "Pending")
+      expect(document.css(".ledger__net").text).to include("+90")
+      expect(response.body).to include("Welcome bonus", "+1,000")
+      expect(document.css(".ledger__entry").size).to eq(3)
+      receipt = document.at_css(".ledger__entry--won")
+      expect(receipt.at_css(".ledger__call").text).to include("100 credits staked")
+      expect(receipt.at_css(".ledger__return").text).to include("190 credits")
+      expect(document.css("details, summary")).to be_empty
     end
 
     it "shows lost and refunded predictions" do
@@ -49,7 +55,10 @@ RSpec.describe "Wallet" do
 
       get wallet_path
 
-      expect(response.body).to include("Lost −30", "Refunded", "Refund for “Will he land the kickflip?”")
+      document = Nokogiri::HTML5(response.body)
+      expect(document.css(".ledger__status").map(&:text)).to include("Lost", "Refunded")
+      expect(document.css(".ledger__net").text).to include("−30")
+      expect(document.at_css(".ledger__entry--refunded .ledger__return").text).to include("20 credits", "Stake refunded")
     end
 
     it "nudges new users toward the feed" do
