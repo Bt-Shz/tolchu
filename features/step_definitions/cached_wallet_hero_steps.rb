@@ -41,6 +41,7 @@ When("I sign in as the next wallet hero viewer") do
   step "I open the account menu"
   click_button "Sign out"
   expect(page).to have_current_path(root_path)
+  expect(page).to have_no_css(".app-nav .app-balance", visible: :all)
   step "I open the account menu"
   within('dialog[open]') { click_link "Sign in" }
   expect(page).to have_current_path(new_session_path)
