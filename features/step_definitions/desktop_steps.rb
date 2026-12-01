@@ -59,11 +59,15 @@ end
 Then("the question {string} should sit beside its clip above the prediction panel") do |question|
   card = framed_card(question)
   clip = box(card.find("video"))
+  heading = box(card.find(".clip-card__heading"))
+  byline = box(card.find(".clip-card__byline"))
   title = box(card.find(".clip-card__question"))
   pad = box(card.find(".bet-pad", match: :first))
   expect(title["left"]).to be > clip["right"]
   inset = evaluate_script("Math.min(28, Math.max(12, innerHeight * 0.03))")
-  expect(title["top"]).to be_within(1).of(clip["top"] + inset)
+  expect(heading["top"]).to be_within(1).of(clip["top"] + inset)
+  expect(byline["top"]).to be_within(1).of(heading["top"])
+  expect(byline["bottom"]).to be <= title["top"]
   expect(title["bottom"]).to be < pad["top"]
 end
 
@@ -148,6 +152,11 @@ When("I follow {string} in the app navigation") do |label|
   expect(page).to have_current_path(destination)
 end
 
+When("I open Wallet through the navigation balance") do
+  find(".app-nav .app-balance").click
+  expect(page).to have_current_path(wallet_path)
+end
+
 When("I press Escape") do
   page.send_keys :escape
 end
@@ -213,7 +222,7 @@ Then("a card under the session bar should say {string}, {string} and {string}") 
   expect(box(card)["right"]).to be <= evaluate_script("window.innerWidth")
 end
 
-Then("the app navigation should show {string}, {string} and {string} in a left rail") do |*labels|
+Then("the app navigation should show {string} and {string} in a left rail") do |*labels|
   nav = find(".app-nav")
   expect(nav.all("a.app-nav__item").map(&:text)).to eq(labels)
   bounds = box(nav)
@@ -221,4 +230,5 @@ Then("the app navigation should show {string}, {string} and {string} in a left r
   expect(bounds["height"]).to be_within(1).of(evaluate_script("window.innerHeight"))
   expect(bounds["width"]).to be < 240
   nav.all("a.app-nav__item").each { |link| expect(link).to have_css("svg") }
+  expect(nav).to have_css("a.app-balance[href='#{wallet_path}']", visible: :visible)
 end

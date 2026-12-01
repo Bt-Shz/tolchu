@@ -105,11 +105,11 @@ end
 
 When("I sign in as another wallet viewer") do
   user = find_or_create_user("nextwalletfan")
-  find('button[aria-label="Open account menu"]').click
+  step "I open the account menu"
   click_button "Sign out"
   expect(page).to have_current_path(root_path)
   expect(page).to have_link("Sign in", visible: :all)
-  find('button[aria-label="Open account menu"]').click
+  step "I open the account menu"
   within('dialog[open]') { click_link "Sign in" }
   expect(page).to have_current_path(new_session_path)
   submit_sign_in(user.email_address, TolchuWorld::DEFAULT_PASSWORD)
