@@ -9,7 +9,7 @@
       <%= ui_icon(:watch) %><span>Watch</span>
     <% end %>
     <% if Current.user %>
-      <%= link_to wallet_path, class: "app-nav__item", aria: { current: ("page" if controller_path == "wallets") } do %>
+      <%= link_to wallet_path, class: "app-nav__item app-nav__item--wallet", aria: { current: ("page" if controller_path == "wallets") } do %>
         <%= ui_icon(:wallet) %><span>Wallet</span>
       <% end %>
       <%= link_to studio_markets_path, class: "app-nav__item", aria: { current: ("page" if controller_path.start_with?("studio/")) } do %>

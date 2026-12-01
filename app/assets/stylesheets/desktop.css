@@ -48,6 +48,7 @@
     min-height: 0; overflow-y: auto; text-align: left;
   }
   body.is-feed .clip-card__caption { position: static; color: var(--muted); text-shadow: none; font-size: 0.9rem; }
+  body.is-feed .clip-card__heading { position: static; }
   body.is-feed .clip-card__question {
     position: static; display: block; margin: 0 0 20px; text-align: left;
     font-size: clamp(1.35rem, 2.2vw, 2.2rem); font-weight: 700; line-height: 1.18;
@@ -55,7 +56,10 @@
   }
   body.is-feed .clip-card__question--long { font-size: clamp(1.15rem, 1.7vw, 1.6rem); }
   body.is-feed .clip-card__question a { color: var(--text); text-shadow: none; }
-  body.is-feed .clip-card__byline { margin-bottom: 8px; }
+  body.is-feed .clip-card__byline {
+    position: static; margin-bottom: 8px; font-size: 0.9rem;
+    text-align: left; color: var(--muted); text-shadow: none;
+  }
   body.is-feed .clip-card__pool strong { color: var(--text); }
   body.is-feed .clip-card > .bet-pad, body.is-feed .clip-card > .bet-pad-slot {
     position: fixed; right: var(--panel-right); bottom: calc(24px + var(--panel-inset));

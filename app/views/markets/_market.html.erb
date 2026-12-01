@@ -37,9 +37,11 @@
       </span>
     </button>
     <div class="clip-card__details">
-      <h2 class="clip-card__question<%= " clip-card__question--long" if market.question.length > 70 %>"><%= link_to market.question, market_path(market), title: market.question %></h2>
-      <div class="clip-card__caption">
+      <header class="clip-card__heading">
         <p class="clip-card__byline">@<%= market.creator.username %> asks</p>
+        <h2 class="clip-card__question<%= " clip-card__question--long" if market.question.length > 70 %>"><%= link_to market.question, market_path(market), title: market.question %></h2>
+      </header>
+      <div class="clip-card__caption">
         <p class="clip-card__pool">
           <strong><%= credits(market.total_pool) %></strong> in the pool · <%= pluralize(market.bets_count, "prediction") %>
         </p>

@@ -13,9 +13,13 @@ module IconsHelper
     "chevron-down": '<path d="m6 9 6 6 6-6"/>',
     play: '<path d="m8 5 11 7-11 7z"/>',
     pause: '<path d="M8 5v14M16 5v14"/>',
+    fullscreen: '<path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"/>',
+    "exit-fullscreen": '<path d="M3 8h5V3M21 8h-5V3M16 21v-5h5M8 21v-5H3"/>',
     replay: '<path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/>',
     "sound-on": '<path d="m11 4-6 5H2v6h3l6 5zM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/>',
-    "sound-off": '<path d="m11 4-6 5H2v6h3l6 5zM16 9l6 6M16 15l6-6"/>'
+    "sound-off": '<path d="m11 4-6 5H2v6h3l6 5zM16 9l6 6M16 15l6-6"/>',
+    lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    film: '<rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>'
   }.freeze
 
   def ui_icon(name, **attributes)
