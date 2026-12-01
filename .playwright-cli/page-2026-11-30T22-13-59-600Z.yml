@@ -1,0 +1,211 @@
+- generic [active] [ref=e1]:
+  - generic:
+    - link "Skip to content" [ref=e2] [cursor=pointer]:
+      - /url: "#main"
+    - navigation "Main" [ref=e3]:
+      - link "Watch" [ref=e10] [cursor=pointer]:
+        - /url: /
+      - link "How it works" [ref=e15] [cursor=pointer]:
+        - /url: /how-it-works
+      - link "Sign in" [ref=e20] [cursor=pointer]:
+        - /url: /session/new
+      - button "Open account menu" [ref=e25] [cursor=pointer]:
+        - generic [ref=e29]: Account
+  - main [ref=e30]:
+    - generic [ref=e31]:
+      - complementary "This session":
+        - link "Sign in" [ref=e32] [cursor=pointer]:
+          - /url: /session/new
+      - generic [ref=e41]:
+        - article [ref=e42]:
+          - generic [ref=e43]:
+            - 'generic "Clip for: Does #67 finish at the rim?" [ref=e44]'
+            - button "Replay clip" [ref=e144] [cursor=pointer]
+            - generic [ref=e49]:
+              - heading [level=2] [ref=e50]:
+                - 'link "Does #67 finish at the rim?" [ref=e51] [cursor=pointer]':
+                  - /url: /markets/5
+              - generic [ref=e52]:
+                - paragraph [ref=e53]: "@CourtVision asks"
+                - paragraph [ref=e54]:
+                  - strong [ref=e55]: 100 credits
+                  - text: in the pool · 3 predictions
+            - button "Unmute clip" [ref=e57] [cursor=pointer]
+          - generic [ref=e60]:
+            - list [ref=e61]:
+              - listitem [ref=e62]:
+                - generic [ref=e63]: Scores
+                - generic "Share of the prediction pool" [ref=e65]: 50%
+              - listitem [ref=e66]:
+                - generic [ref=e67]: Misses
+                - generic "Share of the prediction pool" [ref=e69]: 10%
+              - listitem [ref=e70]:
+                - generic [ref=e71]: Gets blocked
+                - generic "Share of the prediction pool" [ref=e73]: 40%
+            - generic [ref=e74]: Locked
+        - article [ref=e75]:
+          - generic [ref=e76]:
+            - 'generic "Clip for: Keepy-uppy: what happens to the ball?" [ref=e77]'
+            - button "Play clip" [ref=e78] [cursor=pointer]
+            - generic [ref=e148]:
+              - heading [level=2] [ref=e149]:
+                - 'link "Keepy-uppy: what happens to the ball?" [ref=e150] [cursor=pointer]':
+                  - /url: /markets/4
+              - generic [ref=e151]:
+                - paragraph [ref=e152]: "@StuntLab asks"
+                - paragraph [ref=e153]:
+                  - strong [ref=e154]: 50 credits
+                  - text: in the pool · 2 predictions
+            - button "Unmute clip" [ref=e83] [cursor=pointer]
+          - generic [ref=e155]:
+            - list [ref=e156]:
+              - listitem [ref=e157]:
+                - generic [ref=e158]: Balances it on his head
+                - generic [ref=e159]:
+                  - generic [ref=e160]: Winner
+                  - generic "Share of the prediction pool" [ref=e163]: · 0%
+              - listitem [ref=e164]:
+                - generic [ref=e165]: Drops it
+                - generic "Share of the prediction pool" [ref=e167]: 60%
+              - listitem [ref=e168]:
+                - generic [ref=e169]: Keeps juggling
+                - generic "Share of the prediction pool" [ref=e171]: 40%
+            - generic [ref=e172]: Settled
+        - article [ref=e86]:
+          - generic [ref=e87]:
+            - 'generic "Clip for: Does he land the board flip?" [ref=e88]'
+            - button "Play clip" [ref=e89] [cursor=pointer]
+            - generic [ref=e173]:
+              - heading [level=2] [ref=e174]:
+                - link "Does he land the board flip?" [ref=e175] [cursor=pointer]:
+                  - /url: /markets/3
+              - generic [ref=e176]:
+                - paragraph [ref=e177]: "@StuntLab asks"
+                - paragraph [ref=e178]:
+                  - strong [ref=e179]: 65 credits
+                  - text: in the pool · 2 predictions
+            - button "Unmute clip" [ref=e94] [cursor=pointer]
+          - generic [ref=e180]:
+            - list [ref=e181]:
+              - listitem [ref=e182]:
+                - generic [ref=e183]: Lands it
+                - generic [ref=e184]:
+                  - generic [ref=e185]: Winner
+                  - generic "Share of the prediction pool" [ref=e188]: · 69%
+              - listitem [ref=e189]:
+                - generic [ref=e190]: Bails
+                - generic "Share of the prediction pool" [ref=e192]: 31%
+            - generic [ref=e193]: Settled
+        - article [ref=e97]:
+          - generic [ref=e98]:
+            - 'generic "Clip for: Will he stick the standing backflip?" [ref=e99]'
+            - button "Play clip" [ref=e100] [cursor=pointer]
+            - generic [ref=e194]:
+              - heading [level=2] [ref=e195]:
+                - link "Will he stick the standing backflip?" [ref=e196] [cursor=pointer]:
+                  - /url: /markets/2
+              - generic [ref=e197]:
+                - paragraph [ref=e198]: "@StuntLab asks"
+                - paragraph [ref=e199]:
+                  - strong [ref=e200]: 100 credits
+                  - text: in the pool · 3 predictions
+            - button "Unmute clip" [ref=e105] [cursor=pointer]
+          - generic [ref=e201]:
+            - list [ref=e202]:
+              - listitem [ref=e203]:
+                - generic [ref=e204]: Sticks the landing
+                - generic [ref=e205]:
+                  - generic [ref=e206]: Winner
+                  - generic "Share of the prediction pool" [ref=e209]: · 35%
+              - listitem [ref=e210]:
+                - generic [ref=e211]: Eats dirt
+                - generic "Share of the prediction pool" [ref=e213]: 65%
+            - generic [ref=e214]: Settled
+        - article [ref=e108]:
+          - generic [ref=e109]:
+            - 'generic "Clip for: Will #67''s pull-up jumper drop?" [ref=e110]'
+            - button "Play clip" [ref=e111] [cursor=pointer]
+            - generic [ref=e215]:
+              - heading [level=2] [ref=e216]:
+                - 'link "Will #67''s pull-up jumper drop?" [ref=e217] [cursor=pointer]':
+                  - /url: /markets/1
+              - generic [ref=e218]:
+                - paragraph [ref=e219]: "@CourtVision asks"
+                - paragraph [ref=e220]:
+                  - strong [ref=e221]: 175 credits
+                  - text: in the pool · 5 predictions
+            - button "Unmute clip" [ref=e116] [cursor=pointer]
+          - generic [ref=e222]:
+            - list [ref=e223]:
+              - listitem [ref=e224]:
+                - generic [ref=e225]: Buckets
+                - generic [ref=e226]:
+                  - generic [ref=e227]: Winner
+                  - generic "Share of the prediction pool" [ref=e230]: · 51%
+              - listitem [ref=e231]:
+                - generic [ref=e232]: Brick
+                - generic "Share of the prediction pool" [ref=e234]: 34%
+              - listitem [ref=e235]:
+                - generic [ref=e236]: Blocked
+                - generic "Share of the prediction pool" [ref=e238]: 14%
+            - generic [ref=e239]: Settled
+        - article [ref=e119]:
+          - generic [ref=e120]:
+            - 'generic "Clip for: Clean round or knocked rail?" [ref=e121]'
+            - button "Play clip" [ref=e122] [cursor=pointer]
+            - generic [ref=e240]:
+              - heading [level=2] [ref=e241]:
+                - link "Clean round or knocked rail?" [ref=e242] [cursor=pointer]:
+                  - /url: /markets/7
+              - generic [ref=e243]:
+                - paragraph [ref=e244]: "@StuntLab asks"
+                - paragraph [ref=e245]:
+                  - strong [ref=e246]: 100 credits
+                  - text: in the pool · 3 predictions
+            - button "Unmute clip" [ref=e127] [cursor=pointer]
+          - generic [ref=e247]:
+            - list [ref=e248]:
+              - listitem [ref=e249]:
+                - generic [ref=e250]: Clears it clean
+                - generic [ref=e251]:
+                  - generic [ref=e252]: Winner
+                  - generic "Share of the prediction pool" [ref=e255]: · 60%
+              - listitem [ref=e256]:
+                - generic [ref=e257]: Knocks a rail
+                - generic "Share of the prediction pool" [ref=e259]: 30%
+              - listitem [ref=e260]:
+                - generic [ref=e261]: Refuses the jump
+                - generic "Share of the prediction pool" [ref=e263]: 10%
+            - generic [ref=e264]: Settled
+        - article [ref=e130]:
+          - generic [ref=e131]:
+            - 'generic "Clip for: Feet first or head first?" [ref=e132]'
+            - button "Play clip" [ref=e133] [cursor=pointer]
+            - generic [ref=e265]:
+              - heading [level=2] [ref=e266]:
+                - link "Feet first or head first?" [ref=e267] [cursor=pointer]:
+                  - /url: /markets/6
+              - generic [ref=e268]:
+                - paragraph [ref=e269]: "@StuntLab asks"
+                - paragraph [ref=e270]:
+                  - strong [ref=e271]: 145 credits
+                  - text: in the pool · 4 predictions
+            - button "Unmute clip" [ref=e138] [cursor=pointer]
+          - generic [ref=e272]:
+            - list [ref=e273]:
+              - listitem [ref=e274]:
+                - generic [ref=e275]: Feet first
+                - generic [ref=e276]:
+                  - generic [ref=e277]: Winner
+                  - generic "Share of the prediction pool" [ref=e280]: · 52%
+              - listitem [ref=e281]:
+                - generic [ref=e282]: Head first
+                - generic "Share of the prediction pool" [ref=e284]: 28%
+              - listitem [ref=e285]:
+                - generic [ref=e286]: Chickens out
+                - generic "Share of the prediction pool" [ref=e288]: 21%
+            - generic [ref=e289]: Settled
+        - generic [ref=e141]:
+          - paragraph [ref=e142]: You're all caught up.
+          - link "Post your own clip" [ref=e143] [cursor=pointer]:
+            - /url: /studio/markets/new

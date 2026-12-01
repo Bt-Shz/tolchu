@@ -1,0 +1,128 @@
+- generic [active] [ref=e44]:
+  - generic:
+    - link "Skip to content" [ref=e45] [cursor=pointer]:
+      - /url: "#main"
+    - navigation "Main" [ref=e46]:
+      - link "Tolchu home" [ref=e47] [cursor=pointer]:
+        - /url: /
+        - generic [aria-hidden] [ref=e48]: T
+        - generic [aria-hidden] [ref=e52]: lchu
+      - link "Watch" [ref=e53] [cursor=pointer]:
+        - /url: /
+      - link "Wallet" [ref=e58] [cursor=pointer]:
+        - /url: /wallet
+      - link "Studio" [ref=e63] [cursor=pointer]:
+        - /url: /studio/markets
+      - generic [ref=e68]:
+        - 'link "Open Wallet, available balance: 982 credits" [ref=e69] [cursor=pointer]':
+          - /url: /wallet
+          - generic [ref=e73]: "Open Wallet, available balance:"
+          - generic [ref=e74]: "982"
+          - generic [ref=e75]: credits
+        - button "Open account menu" [ref=e76] [cursor=pointer]:
+          - generic [ref=e80]: Account
+  - main [ref=e81]:
+    - generic [ref=e82]:
+      - complementary "This session":
+        - generic:
+          - list "Your bets this session, oldest first"
+      - generic [ref=e83]:
+        - button "Previous clip" [ref=e84] [cursor=pointer]
+        - button "Next clip" [ref=e87] [cursor=pointer]
+      - generic [ref=e91]:
+        - article [ref=e92]:
+          - generic [ref=e93]:
+            - 'generic "Clip for: [UI test] Will he stick the standing backflip?" [ref=e94]'
+            - button "Pause clip" [ref=e95] [cursor=pointer]
+            - generic [ref=e99]:
+              - heading [level=2] [ref=e100]:
+                - link "[UI test] Will he stick the standing backflip?" [ref=e101] [cursor=pointer]:
+                  - /url: /markets/9
+              - generic [ref=e102]:
+                - paragraph [ref=e103]: "@StuntLab asks"
+                - paragraph [ref=e104]:
+                  - strong [ref=e105]: 0 credits
+                  - text: in the pool · 0 predictions
+            - button "Unmute clip" [ref=e107] [cursor=pointer]
+          - 'form "Prediction for: [UI test] Will he stick the standing backflip?" [ref=e110]':
+            - list [ref=e111]:
+              - listitem [ref=e112]:
+                - generic:
+                  - radio "Sticks the landing"
+                  - generic: Sticks the landing
+                - generic [ref=e113]:
+                  - generic "Projected payout per credit if this happens" [ref=e114]: ×1.00
+                  - generic "Share of the prediction pool" [ref=e115]: · 0%
+                - generic [ref=e116]: wins 10
+              - listitem [ref=e117]:
+                - generic:
+                  - radio "Eats dirt"
+                  - generic: Eats dirt
+                - generic [ref=e118]:
+                  - generic "Projected payout per credit if this happens" [ref=e119]: ×1.00
+                  - generic "Share of the prediction pool" [ref=e120]: · 0%
+                - generic [ref=e121]: wins 10
+            - button "Stake 10 credits. Flick toward an outcome to bet, hold to change the stake, or use the arrow keys." [ref=e122]:
+              - generic [ref=e123]: "10"
+              - generic [ref=e124]: ▲ hold
+            - group "What tapping and holding the button do" [ref=e125]:
+              - button "Tap or hold lowers the stake" [ref=e126] [cursor=pointer]: −
+              - button "Tap or hold raises the stake" [pressed] [ref=e127] [cursor=pointer]: +
+            - generic [ref=e128]:
+              - text: Stake
+              - spinbutton "Stake" [ref=e129]: "10"
+              - button "Place bet" [ref=e130] [cursor=pointer]
+        - article [ref=e131]:
+          - generic [ref=e132]:
+            - 'generic "Clip for: [UI test] Will #67''s pull-up jumper drop?" [ref=e133]'
+            - button "Play clip" [ref=e134] [cursor=pointer]
+            - button "Unmute clip" [ref=e139] [cursor=pointer]
+        - article [ref=e142]:
+          - generic [ref=e143]:
+            - 'generic "Clip for: [UI test] How does the board flip end?" [ref=e144]'
+            - button "Play clip" [ref=e145] [cursor=pointer]
+            - button "Unmute clip" [ref=e150] [cursor=pointer]
+        - article [ref=e153]:
+          - generic [ref=e154]:
+            - 'generic "Clip for: [UI test] Keepy-uppy: what happens to the ball?" [ref=e155]'
+            - button "Play clip" [ref=e156] [cursor=pointer]
+            - button "Unmute clip" [ref=e161] [cursor=pointer]
+        - article [ref=e164]:
+          - generic [ref=e165]:
+            - 'generic "Clip for: Does #67 finish at the rim?" [ref=e166]'
+            - button "Play clip" [ref=e167] [cursor=pointer]
+            - button "Unmute clip" [ref=e172] [cursor=pointer]
+        - article [ref=e175]:
+          - generic [ref=e176]:
+            - 'generic "Clip for: Keepy-uppy: what happens to the ball?" [ref=e177]'
+            - button "Play clip" [ref=e178] [cursor=pointer]
+            - button "Unmute clip" [ref=e183] [cursor=pointer]
+        - article [ref=e186]:
+          - generic [ref=e187]:
+            - 'generic "Clip for: Does he land the board flip?" [ref=e188]'
+            - button "Play clip" [ref=e189] [cursor=pointer]
+            - button "Unmute clip" [ref=e194] [cursor=pointer]
+        - article [ref=e197]:
+          - generic [ref=e198]:
+            - 'generic "Clip for: Will he stick the standing backflip?" [ref=e199]'
+            - button "Play clip" [ref=e200] [cursor=pointer]
+            - button "Unmute clip" [ref=e205] [cursor=pointer]
+        - article [ref=e208]:
+          - generic [ref=e209]:
+            - 'generic "Clip for: Will #67''s pull-up jumper drop?" [ref=e210]'
+            - button "Play clip" [ref=e211] [cursor=pointer]
+            - button "Unmute clip" [ref=e216] [cursor=pointer]
+        - article [ref=e219]:
+          - generic [ref=e220]:
+            - 'generic "Clip for: Clean round or knocked rail?" [ref=e221]'
+            - button "Play clip" [ref=e222] [cursor=pointer]
+            - button "Unmute clip" [ref=e227] [cursor=pointer]
+        - article [ref=e230]:
+          - generic [ref=e231]:
+            - 'generic "Clip for: Feet first or head first?" [ref=e232]'
+            - button "Play clip" [ref=e233] [cursor=pointer]
+            - button "Unmute clip" [ref=e238] [cursor=pointer]
+        - generic [ref=e241]:
+          - paragraph [ref=e242]: You're all caught up.
+          - link "Post your own clip" [ref=e243] [cursor=pointer]:
+            - /url: /studio/markets/new

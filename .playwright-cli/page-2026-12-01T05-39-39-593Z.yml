@@ -1,0 +1,105 @@
+- generic [active] [ref=f2e1]:
+  - generic:
+    - link "Skip to content" [ref=f2e2] [cursor=pointer]:
+      - /url: "#main"
+    - navigation "Main" [ref=f2e3]:
+      - link "Tolchu home" [ref=f2e4] [cursor=pointer]:
+        - /url: /
+        - generic [aria-hidden] [ref=f2e5]: T
+        - generic [aria-hidden] [ref=f2e9]: lchu
+      - link "Watch" [ref=f2e10] [cursor=pointer]:
+        - /url: /
+      - link "Studio" [ref=f2e15] [cursor=pointer]:
+        - /url: /studio/markets
+      - generic [ref=f2e20]:
+        - 'link "Open Wallet, available balance: 1,004 credits" [ref=f2e21] [cursor=pointer]':
+          - /url: /wallet
+          - generic [ref=f2e25]: "Open Wallet, available balance:"
+          - generic [ref=f2e26]: 1,004
+          - generic [ref=f2e27]: credits
+        - button "Open account menu" [ref=f2e28] [cursor=pointer]:
+          - generic [ref=f2e32]: Account
+  - main [ref=f2e33]:
+    - generic [ref=f2e34]:
+      - generic [ref=f2e35]:
+        - link "Back to Studio" [ref=f2e36] [cursor=pointer]:
+          - /url: /studio/markets
+        - heading "New market" [level=1] [ref=f2e37]
+        - paragraph [ref=f2e38]: Stop the clip before the reveal. Let viewers call what happens next.
+      - generic [ref=f2e41]:
+        - region "Choose the moment" [ref=f2e42]:
+          - heading "Choose the moment" [level=2] [ref=f2e43]
+          - generic [ref=f2e44]:
+            - generic [ref=f2e45]: Clip URL
+            - textbox "Clip URL" [ref=f2e46]:
+              - /placeholder: https://example.com/clip.mp4…
+            - paragraph [ref=f2e47]: Direct MP4 or WebM link, ideally under 20 seconds. Each clip URL can only be published once.
+          - generic [ref=f2e48]:
+            - generic [ref=f2e49]: Freeze the clip at (seconds)
+            - spinbutton "Freeze the clip at (seconds)" [ref=f2e50]: "0"
+            - paragraph [ref=f2e51]: Stop just before the answer is visible. Use 0 to freeze halfway, or choose a frame in the preview.
+        - complementary "Clip preview and freeze point" [ref=f2e52]:
+          - generic [ref=f2e53]:
+            - paragraph [ref=f2e60]: Paste a clip URL to preview and scrub to your freeze point.
+            - list "Viewer experience" [ref=f2e61]:
+              - listitem [ref=f2e62]: Watch the clip
+              - listitem [ref=f2e63]: Predict
+              - listitem [ref=f2e66]: Reveal the ending
+        - region "Set up the prediction" [ref=f2e67]:
+          - heading "Set up the prediction" [level=2] [ref=f2e68]
+          - generic [ref=f2e69]:
+            - generic [ref=f2e70]:
+              - generic [ref=f2e71]: Question
+              - generic [aria-hidden] [ref=f2e72]: 0 / 140
+            - textbox "Question" [ref=f2e73]:
+              - /placeholder: Will she stick the landing?…
+          - group "Outcomes" [ref=f2e74]:
+            - generic [ref=f2e76]:
+              - generic [ref=f2e77]:
+                - generic [ref=f2e78]: Outcome 1
+                - textbox "Outcome 1" [ref=f2e79]:
+                  - /placeholder: Sticks it…
+              - generic [ref=f2e80]:
+                - generic [ref=f2e81]: Outcome 2
+                - textbox "Outcome 2" [ref=f2e82]:
+                  - /placeholder: Wipes out…
+              - generic [ref=f2e83]:
+                - generic [ref=f2e84]: Outcome 3
+                - textbox "Outcome 3" [ref=f2e85]:
+                  - /placeholder: Bails before takeoff…
+              - generic [ref=f2e86]:
+                - generic [ref=f2e87]: Outcome 4
+                - textbox "Outcome 4" [ref=f2e88]:
+                  - /placeholder: Something wild…
+            - paragraph [ref=f2e89]: Fill in at least two. Leave the rest blank.
+          - generic [ref=f2e90]:
+            - generic [ref=f2e91]: What actually happens?
+            - combobox "What actually happens?" [ref=f2e95]:
+              - option "Pick the outcome you filmed" [selected]
+              - option "Outcome 1"
+              - option "Outcome 2"
+              - option "Outcome 3"
+              - option "Outcome 4"
+            - paragraph [ref=f2e96]: Only you can see this answer. It is sealed on publish and used to settle the market after betting closes.
+        - region "Publish" [ref=f2e97]:
+          - heading "Publish" [level=2] [ref=f2e98]
+          - generic [ref=f2e99]:
+            - generic [ref=f2e100]: Betting window
+            - combobox "Betting window" [ref=f2e101]:
+              - option "1 minute"
+              - option "5 minutes"
+              - option "15 minutes" [selected]
+              - option "1 hour"
+              - option "6 hours"
+              - option "24 hours"
+              - option "3 days"
+            - paragraph [ref=f2e102]: Starts when you publish. You can close betting early from Studio.
+          - generic [ref=f2e103]:
+            - generic [ref=f2e104]:
+              - generic [ref=f2e105]: Context (optional)
+              - generic [aria-hidden] [ref=f2e106]: 0 / 500
+            - textbox "Context (optional)" [ref=f2e107]:
+              - /placeholder: Add anything viewers should know before the clip plays…
+          - generic [ref=f2e108]:
+            - paragraph [ref=f2e109]: Your market goes live immediately.
+            - button "Publish market" [ref=f2e110] [cursor=pointer]

@@ -1,0 +1,111 @@
+- generic [active] [ref=f1e1]:
+  - generic:
+    - link "Skip to content" [ref=f1e2] [cursor=pointer]:
+      - /url: "#main"
+    - button "Show menu" [ref=f1e3] [cursor=pointer]
+  - main [ref=f1e4]:
+    - generic [ref=f1e5]:
+      - generic [ref=f1e6]:
+        - heading "Wallet" [level=1] [ref=f1e8]
+        - generic [ref=f1e9]:
+          - generic [ref=f1e10]:
+            - paragraph [ref=f1e11]: Available balance
+            - paragraph [ref=f1e12]:
+              - text: "992"
+              - generic [ref=f1e13]: credits
+          - button "Add Tolchu Points" [ref=f1e14] [cursor=pointer]: +
+        - generic [ref=f1e18]:
+          - generic [ref=f1e19]:
+            - term [ref=f1e20]: Pending
+            - definition [ref=f1e21]: "0"
+          - generic [ref=f1e22]:
+            - term [ref=f1e23]: Won
+            - definition [ref=f1e24]: "1"
+          - generic [ref=f1e25]:
+            - term [ref=f1e26]: Lost
+            - definition [ref=f1e27]: "2"
+          - generic [ref=f1e28]:
+            - term [ref=f1e29]: Net
+            - definition [ref=f1e30]: −8
+      - region "Activity" [ref=f1e31]:
+        - heading "Activity" [level=2] [ref=f1e32]
+        - list "Predictions and credits, latest activity first" [ref=f1e33]:
+          - listitem [ref=f1e34]:
+            - generic [ref=f1e35]:
+              - heading [level=3] [ref=f1e36]:
+                - link "Clean round or knocked rail?" [ref=f1e37] [cursor=pointer]:
+                  - /url: /markets/7
+              - generic [ref=f1e38]: Lost
+            - generic [ref=f1e39]:
+              - generic [ref=f1e40]:
+                - generic [ref=f1e41]: Your call
+                - strong [ref=f1e42]: Knocks a rail
+                - generic [ref=f1e43]: 30 credits staked
+              - generic [aria-hidden] [ref=f1e44]: →
+              - generic [ref=f1e45]:
+                - generic [ref=f1e46]: Returned to wallet
+                - strong [ref=f1e47]: 0 credits
+                - generic [ref=f1e48]: No payout
+              - generic [ref=f1e49]:
+                - generic [ref=f1e50]: Net loss
+                - strong [ref=f1e51]: −30 credits
+            - group [ref=f1e52]:
+              - generic "+ Credit movements (1) Nov 30, 12:17 PM" [ref=f1e53] [cursor=pointer]:
+                - text: + Credit movements
+                - generic [ref=f1e54]: (1)
+                - time [ref=f1e55]: Nov 30, 12:17 PM
+          - listitem [ref=f1e56]:
+            - generic [ref=f1e57]:
+              - heading [level=3] [ref=f1e58]:
+                - link "Feet first or head first?" [ref=f1e59] [cursor=pointer]:
+                  - /url: /markets/6
+              - generic [ref=f1e60]: Won
+            - generic [ref=f1e61]:
+              - generic [ref=f1e62]:
+                - generic [ref=f1e63]: Your call
+                - strong [ref=f1e64]: Feet first
+                - generic [ref=f1e65]: 50 credits staked
+              - generic [aria-hidden] [ref=f1e66]: →
+              - generic [ref=f1e67]:
+                - generic [ref=f1e68]: Returned to wallet
+                - strong [ref=f1e69]: 92 credits
+                - generic [ref=f1e70]: Stake + winnings
+              - generic [ref=f1e71]:
+                - generic [ref=f1e72]: Net profit
+                - strong [ref=f1e73]: +42 credits
+            - group [ref=f1e74]:
+              - generic "+ Credit movements (2) Nov 30, 12:17 PM" [ref=f1e75] [cursor=pointer]:
+                - text: + Credit movements
+                - generic [ref=f1e76]: (2)
+                - time [ref=f1e77]: Nov 30, 12:17 PM
+          - listitem [ref=f1e78]:
+            - generic [ref=f1e79]:
+              - heading [level=3] [ref=f1e80]:
+                - 'link "Will #67''s pull-up jumper drop?" [ref=f1e81] [cursor=pointer]':
+                  - /url: /markets/1
+              - generic [ref=f1e82]: Lost
+            - generic [ref=f1e83]:
+              - generic [ref=f1e84]:
+                - generic [ref=f1e85]: Your call
+                - strong [ref=f1e86]: Brick
+                - generic [ref=f1e87]: 20 credits staked
+              - generic [aria-hidden] [ref=f1e88]: →
+              - generic [ref=f1e89]:
+                - generic [ref=f1e90]: Returned to wallet
+                - strong [ref=f1e91]: 0 credits
+                - generic [ref=f1e92]: No payout
+              - generic [ref=f1e93]:
+                - generic [ref=f1e94]: Net loss
+                - strong [ref=f1e95]: −20 credits
+            - group [ref=f1e96]:
+              - generic "+ Credit movements (1) Nov 30, 12:17 PM" [ref=f1e97] [cursor=pointer]:
+                - text: + Credit movements
+                - generic [ref=f1e98]: (1)
+                - time [ref=f1e99]: Nov 30, 12:17 PM
+          - listitem [ref=f1e100]:
+            - generic [ref=f1e101]:
+              - heading "Welcome bonus" [level=3] [ref=f1e102]
+              - strong [ref=f1e106]: +1,000 credits
+            - generic [ref=f1e107]:
+              - time [ref=f1e108]: Nov 30, 12:17 PM
+              - generic [ref=f1e109]: Balance 1,000

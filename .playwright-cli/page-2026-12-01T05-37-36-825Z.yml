@@ -1,0 +1,66 @@
+- generic [active] [ref=f2e1]:
+  - generic:
+    - link "Skip to content" [ref=f2e2] [cursor=pointer]:
+      - /url: "#main"
+    - navigation "Main" [ref=f2e3]:
+      - link "Tolchu home" [ref=f2e4] [cursor=pointer]:
+        - /url: /
+        - generic [aria-hidden] [ref=f2e5]: T
+        - generic [aria-hidden] [ref=f2e9]: lchu
+      - link "Watch" [ref=f2e10] [cursor=pointer]:
+        - /url: /
+      - link "Studio" [ref=f2e15] [cursor=pointer]:
+        - /url: /studio/markets
+      - generic [ref=f2e20]:
+        - 'link "Open Wallet, available balance: 1,004 credits" [ref=f2e21] [cursor=pointer]':
+          - /url: /wallet
+          - generic [ref=f2e25]: "Open Wallet, available balance:"
+          - generic [ref=f2e26]: 1,004
+          - generic [ref=f2e27]: credits
+        - button "Open account menu" [ref=f2e28] [cursor=pointer]:
+          - generic [ref=f2e32]: Account
+  - main [ref=f2e33]:
+    - generic [ref=f2e34]:
+      - generic [ref=f2e35]:
+        - heading "Creator studio" [level=1] [ref=f2e36]
+        - link "New market" [ref=f2e37] [cursor=pointer]:
+          - /url: /studio/markets/new
+      - region "Creator earnings" [ref=f2e38]:
+        - heading "Creator earnings" [level=2] [ref=f2e39]
+        - paragraph [ref=f2e40]:
+          - strong [ref=f2e41]:
+            - text: "4"
+            - generic [ref=f2e42]: credits
+        - paragraph [ref=f2e43]: Rewards already credited to your wallet.
+        - generic [ref=f2e44]:
+          - generic [ref=f2e45]:
+            - term [ref=f2e46]: Needs result
+            - definition [ref=f2e47]: "0"
+          - generic [ref=f2e48]:
+            - term [ref=f2e49]: Live
+            - definition [ref=f2e50]: "0"
+          - generic [ref=f2e51]:
+            - term [ref=f2e52]: Settled
+            - definition [ref=f2e53]: "5"
+          - generic [ref=f2e54]:
+            - term [ref=f2e55]: Total markets
+            - definition [ref=f2e56]: "5"
+      - region "Your markets" [ref=f2e57]:
+        - generic [ref=f2e58]:
+          - heading "Your markets" [level=2] [ref=f2e59]
+          - navigation "Filter markets by phase" [ref=f2e60]:
+            - link "All" [ref=f2e61] [cursor=pointer]:
+              - /url: /studio/markets#markets-heading
+            - link "Needs action" [ref=f2e62] [cursor=pointer]:
+              - /url: /studio/markets?phase=action#markets-heading
+            - link "Live" [ref=f2e63] [cursor=pointer]:
+              - /url: /studio/markets?phase=live#markets-heading
+            - link "Settled" [ref=f2e64] [cursor=pointer]:
+              - /url: /studio/markets?phase=settled#markets-heading
+            - link "Cancelled" [ref=f2e65] [cursor=pointer]:
+              - /url: /studio/markets?phase=cancelled#markets-heading
+        - generic [ref=f2e66]:
+          - heading "No markets match this filter." [level=2] [ref=f2e67]
+          - paragraph [ref=f2e68]: Try another phase or view all your markets.
+          - link "Show all markets" [ref=f2e69] [cursor=pointer]:
+            - /url: /studio/markets#markets-heading

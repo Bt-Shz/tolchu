@@ -1,0 +1,153 @@
+- generic [ref=f2e1]:
+  - generic:
+    - link "Skip to content" [ref=f2e2] [cursor=pointer]:
+      - /url: "#main"
+    - navigation "Main" [ref=f2e3]:
+      - link "Tolchu home" [ref=f2e4] [cursor=pointer]:
+        - /url: /
+        - generic [aria-hidden] [ref=f2e5]: T
+        - generic [aria-hidden] [ref=f2e9]: lchu
+      - link "Watch" [ref=f2e10] [cursor=pointer]:
+        - /url: /
+      - link "Create video" [ref=f2e15] [cursor=pointer]:
+        - /url: /studio/markets/new
+      - link "Studio" [ref=f2e20] [cursor=pointer]:
+        - /url: /studio/markets
+      - generic [ref=f2e25]:
+        - 'link "Open Wallet, available balance: 1,004 credits" [ref=f2e26] [cursor=pointer]':
+          - /url: /wallet
+          - generic [ref=f2e30]:
+            - generic [ref=f2e31]: "Open Wallet, available balance:"
+            - generic [ref=f2e32]: 1,004
+            - generic [ref=f2e33]: credits
+        - button "Open account menu" [ref=f2e34] [cursor=pointer]:
+          - generic [ref=f2e38]: Account
+  - main [ref=f2e39]:
+    - generic [ref=f2e41]:
+      - generic [ref=f2e43]:
+        - region "Choose the moment" [ref=f2e44]:
+          - heading "Choose the moment" [level=2] [ref=f2e45]
+        - complementary "Clip preview and freeze point" [ref=f2e46]:
+          - generic [ref=f2e47]:
+            - generic [ref=f2e48]:
+              - generic "Clip preview" [ref=f2e49]
+              - button "Play clip" [ref=f2e106] [cursor=pointer]
+              - generic:
+                - generic:
+                  - button "Unmute clip" [ref=f2e107] [cursor=pointer]
+                  - button "Enter fullscreen" [ref=f2e111] [cursor=pointer]
+            - generic [ref=f2e115]:
+              - generic [ref=f2e116]:
+                - slider "Scrub clip timeline" [ref=f2e118] [cursor=pointer]: "1.5"
+                - slider "Select clip start": "0"
+                - slider "Select prediction cutoff": "1.5"
+              - generic [ref=f2e119]:
+                - generic [ref=f2e120]:
+                  - text: Start
+                  - status [ref=f2e121]: 0:00.0
+                  - text: · Cutoff
+                  - status [ref=f2e122]: 0:01.5
+                - button "Set cutoff here" [ref=f2e123] [cursor=pointer]
+              - generic [ref=f2e124]: 0:01.5 / 0:03.0
+              - button "Test freeze" [ref=f2e125] [cursor=pointer]
+              - paragraph [ref=f2e126]
+          - generic [ref=f2e127]:
+            - generic [ref=f2e128]: clip.mp4
+            - button "Change video" [ref=f2e129] [cursor=pointer]
+        - generic [ref=f2e55]:
+          - region "Set up the prediction" [ref=f2e56]:
+            - heading "Set up the prediction" [level=2] [ref=f2e57]
+            - generic [ref=f2e58]:
+              - button "Draft with AI" [disabled] [ref=f2e59]
+              - button "Check cutoff with AI" [disabled] [ref=f2e60]
+            - paragraph [ref=f2e61]: AI drafting is unavailable. You can set up the market yourself.
+            - generic [ref=f2e62]:
+              - generic [ref=f2e63]:
+                - generic [ref=f2e64]: Question
+                - generic [aria-hidden] [ref=f2e65]: 13 / 140
+              - textbox "Question" [ref=f2e66]:
+                - /placeholder: Will she stick the landing?…
+                - text: Will it land?
+            - group "Outcomes" [ref=f2e67]:
+              - paragraph [ref=f2e69]: Write the possible endings. Select the circle beside the one that actually happens.
+              - generic [ref=f2e70]:
+                - generic [ref=f2e71]:
+                  - generic [ref=f2e72]: Outcome 1
+                  - generic [ref=f2e73]:
+                    - textbox "Outcome 1" [ref=f2e74]:
+                      - /placeholder: Sticks it…
+                      - text: "Yes"
+                    - generic "Seal this answer" [ref=f2e75] [cursor=pointer]:
+                      - radio "Seal Outcome 1 as answer" [ref=f2e76]
+                - generic [ref=f2e77]:
+                  - generic [ref=f2e78]: Outcome 2
+                  - generic [ref=f2e79]:
+                    - textbox "Outcome 2" [ref=f2e80]:
+                      - /placeholder: Wipes out…
+                      - text: "No"
+                    - generic "Seal this answer" [ref=f2e81] [cursor=pointer]:
+                      - radio "Seal Outcome 2 as answer" [ref=f2e82]
+              - button "Add outcome" [ref=f2e83] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f2e84]: +
+                - text: Add outcome
+              - paragraph [ref=f2e85]: Your selected answer stays hidden from viewers and settles the market after betting closes.
+          - region "Publish" [ref=f2e89]:
+            - heading "Publish" [level=2] [ref=f2e90]
+            - generic [ref=f2e91]:
+              - generic [ref=f2e92]: Betting window
+              - combobox "Betting window" [ref=f2e93]:
+                - option "1 minute"
+                - option "5 minutes"
+                - option "15 minutes" [selected]
+                - option "1 hour"
+                - option "6 hours"
+                - option "24 hours"
+                - option "3 days"
+              - paragraph [ref=f2e94]: Starts when you publish. You can close betting early from Studio.
+            - generic [ref=f2e95]:
+              - generic [ref=f2e96]:
+                - generic [ref=f2e97]: Context (optional)
+                - generic [aria-hidden] [ref=f2e98]: 0 / 500
+              - textbox "Context (optional)" [ref=f2e99]:
+                - /placeholder: Add anything viewers should know before the clip plays…
+            - generic [ref=f2e100]:
+              - button "Preview as a viewer" [ref=f2e101] [cursor=pointer]
+              - button "Publish market" [ref=f2e105] [cursor=pointer]
+      - dialog "Preview as a viewer" [ref=f2e130]:
+        - button "Close preview" [active] [ref=f2e131] [cursor=pointer]
+        - article [ref=f2e135]:
+          - generic:
+            - 'generic "Clip for: Will it land?"'
+            - button "Pause clip" [ref=f2e136] [cursor=pointer]
+            - generic [ref=f2e140]:
+              - generic [ref=f2e141]:
+                - paragraph [ref=f2e142]: "@StuntLab asks"
+                - heading "Will it land?" [level=2] [ref=f2e143]
+              - paragraph [ref=f2e145]:
+                - strong [ref=f2e146]: 0 credits
+                - text: in the pool · 0 predictions
+            - button "Unmute clip" [ref=f2e148] [cursor=pointer]
+          - group "Prediction preview" [ref=f2e151]:
+            - list [ref=f2e152]:
+              - listitem [ref=f2e153]:
+                - generic [ref=f2e154] [cursor=pointer]:
+                  - radio "Yes" [disabled] [ref=f2e155]
+                  - generic [ref=f2e156]: "Yes"
+                - generic [ref=f2e157]:
+                  - generic "Projected payout per credit if this happens" [ref=f2e158]: ×1.00
+                  - generic "Share of the prediction pool" [ref=f2e159]: · 0%
+                - generic [ref=f2e160]: wins 10
+              - listitem [ref=f2e161]:
+                - generic [ref=f2e162] [cursor=pointer]:
+                  - radio "No" [disabled] [ref=f2e163]
+                  - generic [ref=f2e164]: "No"
+                - generic [ref=f2e165]:
+                  - generic "Projected payout per credit if this happens" [ref=f2e166]: ×1.00
+                  - generic "Share of the prediction pool" [ref=f2e167]: · 0%
+                - generic [ref=f2e168]: wins 10
+            - generic [ref=f2e169]:
+              - generic [ref=f2e170]: "10"
+              - generic [ref=f2e171]: ▲ hold
+            - generic [aria-hidden] [ref=f2e172]:
+              - generic [ref=f2e173] [cursor=pointer]: −
+              - generic [ref=f2e174] [cursor=pointer]: +

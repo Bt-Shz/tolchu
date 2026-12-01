@@ -1,0 +1,123 @@
+- generic [active] [ref=e47]:
+  - status [ref=e48]:
+    - generic [ref=e49]: Welcome back, fan!
+    - button "Dismiss" [ref=e50] [cursor=pointer]: ×
+  - generic:
+    - link "Skip to content" [ref=e51] [cursor=pointer]:
+      - /url: "#main"
+    - navigation "Main" [ref=e52]:
+      - link "Tolchu home" [ref=e53] [cursor=pointer]:
+        - /url: /
+        - generic [aria-hidden] [ref=e54]: T
+        - generic [aria-hidden] [ref=e58]: lchu
+      - link "Watch" [ref=e59] [cursor=pointer]:
+        - /url: /
+      - link "Wallet" [ref=e64] [cursor=pointer]:
+        - /url: /wallet
+      - link "Studio" [ref=e69] [cursor=pointer]:
+        - /url: /studio/markets
+      - generic [ref=e74]:
+        - 'link "Open Wallet, available balance: 992 credits" [ref=e75] [cursor=pointer]':
+          - /url: /wallet
+          - generic [ref=e79]: "Open Wallet, available balance:"
+          - generic [ref=e80]: "992"
+          - generic [ref=e81]: credits
+        - button "Open account menu" [ref=e82] [cursor=pointer]:
+          - generic [ref=e86]: Account
+  - main [ref=e87]:
+    - generic [ref=e88]:
+      - generic [ref=e89]:
+        - generic [ref=e90]:
+          - heading "Wallet" [level=1] [ref=e91]
+          - paragraph [ref=e92]: "@fan"
+        - generic [ref=e93]:
+          - generic [ref=e94]:
+            - paragraph [ref=e95]: Available balance
+            - paragraph [ref=e96]:
+              - text: "992"
+              - generic [ref=e97]: credits
+          - button "Add Tolchu Points" [ref=e98] [cursor=pointer]: +
+        - generic [ref=e102]:
+          - generic [ref=e103]:
+            - term [ref=e104]: Pending
+            - definition [ref=e105]: "0"
+          - generic [ref=e106]:
+            - term [ref=e107]: Won
+            - definition [ref=e108]: "1"
+          - generic [ref=e109]:
+            - term [ref=e110]: Lost
+            - definition [ref=e111]: "2"
+          - generic [ref=e112]:
+            - term [ref=e113]: Net
+            - definition [ref=e114]: −8
+      - region "Your predictions" [ref=e115]:
+        - heading "Your predictions" [level=2] [ref=e116]
+        - list [ref=e117]:
+          - listitem [ref=e118]:
+            - generic [ref=e119]:
+              - link "Clean round or knocked rail?" [ref=e120] [cursor=pointer]:
+                - /url: /markets/7
+              - paragraph [ref=e121]:
+                - text: You picked
+                - strong [ref=e122]: Knocks a rail
+                - text: · 30 credits
+            - generic [ref=e123]: Lost −30
+          - listitem [ref=e124]:
+            - generic [ref=e125]:
+              - link "Feet first or head first?" [ref=e126] [cursor=pointer]:
+                - /url: /markets/6
+              - paragraph [ref=e127]:
+                - text: You picked
+                - strong [ref=e128]: Feet first
+                - text: · 50 credits
+            - generic [ref=e129]: Won +42
+          - listitem [ref=e130]:
+            - generic [ref=e131]:
+              - 'link "Will #67''s pull-up jumper drop?" [ref=e132] [cursor=pointer]':
+                - /url: /markets/1
+              - paragraph [ref=e133]:
+                - text: You picked
+                - strong [ref=e134]: Brick
+                - text: · 20 credits
+            - generic [ref=e135]: Lost −20
+      - region "Activity" [ref=e136]:
+        - heading "Activity" [level=2] [ref=e137]
+        - table "Credit movements and balance after each transaction" [ref=e138]:
+          - caption [ref=e139]: Credit movements and balance after each transaction
+          - rowgroup [ref=e140]:
+            - row [ref=e141]:
+              - columnheader "When" [ref=e142]
+              - columnheader "What" [ref=e143]
+              - columnheader "Amount" [ref=e144]
+              - columnheader "Balance" [ref=e145]
+          - rowgroup [ref=e146]:
+            - row [ref=e147]:
+              - cell [ref=e148]:
+                - time [ref=e149]: Nov 30, 12:17 PM
+              - cell "Prediction on “Clean round or knocked rail?”" [ref=e150]
+              - cell "−30" [ref=e151]
+              - cell "992" [ref=e152]
+            - row [ref=e153]:
+              - cell [ref=e154]:
+                - time [ref=e155]: Nov 30, 12:17 PM
+              - cell "Won “Feet first or head first?”" [ref=e156]
+              - cell "+92" [ref=e157]
+              - cell "1,022" [ref=e158]
+            - row [ref=e159]:
+              - cell [ref=e160]:
+                - time [ref=e161]: Nov 30, 12:17 PM
+              - cell "Prediction on “Feet first or head first?”" [ref=e162]
+              - cell "−50" [ref=e163]
+              - cell "930" [ref=e164]
+            - row [ref=e165]:
+              - cell [ref=e166]:
+                - time [ref=e167]: Nov 30, 12:17 PM
+              - 'cell "Prediction on “Will #67''s pull-up jumper drop?”" [ref=e168]'
+              - cell "−20" [ref=e169]
+              - cell "980" [ref=e170]
+            - row [ref=e171]:
+              - cell [ref=e172]:
+                - time [ref=e173]: Nov 30, 12:17 PM
+              - cell "Welcome bonus" [ref=e174]
+              - cell "+1,000" [ref=e175]
+              - cell "1,000" [ref=e176]

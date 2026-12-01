@@ -1,0 +1,73 @@
+- generic [active] [ref=f11e1]:
+  - generic:
+    - link "Skip to content" [ref=f11e2] [cursor=pointer]:
+      - /url: "#main"
+    - button "Show menu" [ref=f11e3] [cursor=pointer]
+  - main [ref=f11e4]:
+    - generic [ref=f11e5]:
+      - generic [ref=f11e6]:
+        - link "Back to Studio" [ref=f11e7] [cursor=pointer]:
+          - /url: /studio/markets
+        - heading "New market" [level=1] [ref=f11e8]
+        - paragraph [ref=f11e9]: Stop the clip before the reveal. Let viewers call what happens next.
+      - generic [ref=f11e12]:
+        - region "Choose the moment" [ref=f11e13]:
+          - heading "Choose the moment" [level=2] [ref=f11e14]
+          - generic [ref=f11e15]:
+            - generic [ref=f11e16]: Clip URL
+            - textbox "Clip URL" [ref=f11e17]:
+              - /placeholder: https://example.com/clip.mp4…
+            - paragraph [ref=f11e18]: Direct MP4 or WebM link, ideally under 20 seconds. Each clip URL can only be published once.
+        - complementary "Clip preview and freeze point" [ref=f11e19]:
+          - generic [ref=f11e21]:
+            - generic "Clip preview" [ref=f11e22]
+            - paragraph [ref=f11e27]: Paste a clip URL to preview and scrub to your freeze point.
+        - region "Set up the prediction" [ref=f11e28]:
+          - heading "Set up the prediction" [level=2] [ref=f11e29]
+          - generic [ref=f11e30]:
+            - generic [ref=f11e31]:
+              - generic [ref=f11e32]: Question
+              - generic [aria-hidden] [ref=f11e33]: 0 / 140
+            - textbox "Question" [ref=f11e34]:
+              - /placeholder: Will she stick the landing?…
+          - group "Outcomes" [ref=f11e35]:
+            - paragraph [ref=f11e37]: Write the possible endings. Select the circle beside the one that actually happens.
+            - generic [ref=f11e38]:
+              - generic [ref=f11e39]:
+                - generic [ref=f11e40]: Outcome 1
+                - generic [ref=f11e41]:
+                  - textbox "Outcome 1" [ref=f11e42]:
+                    - /placeholder: Sticks it…
+                  - generic "Seal this answer" [ref=f11e43] [cursor=pointer]:
+                    - radio "Seal Outcome 1 as answer" [disabled] [ref=f11e44]
+              - generic [ref=f11e45]:
+                - generic [ref=f11e46]: Outcome 2
+                - generic [ref=f11e47]:
+                  - textbox "Outcome 2" [ref=f11e48]:
+                    - /placeholder: Wipes out…
+                  - generic "Seal this answer" [ref=f11e49] [cursor=pointer]:
+                    - radio "Seal Outcome 2 as answer" [disabled] [ref=f11e50]
+            - button "Add outcome" [ref=f11e51] [cursor=pointer]:
+              - generic [aria-hidden] [ref=f11e52]: +
+              - text: Add outcome
+            - paragraph [ref=f11e53]: Your selected answer stays hidden from viewers and settles the market after betting closes.
+        - region "Publish" [ref=f11e57]:
+          - heading "Publish" [level=2] [ref=f11e58]
+          - generic [ref=f11e59]:
+            - generic [ref=f11e60]: Betting window
+            - combobox "Betting window" [ref=f11e61]:
+              - option "1 minute"
+              - option "5 minutes"
+              - option "15 minutes" [selected]
+              - option "1 hour"
+              - option "6 hours"
+              - option "24 hours"
+              - option "3 days"
+            - paragraph [ref=f11e62]: Starts when you publish. You can close betting early from Studio.
+          - generic [ref=f11e63]:
+            - generic [ref=f11e64]:
+              - generic [ref=f11e65]: Context (optional)
+              - generic [aria-hidden] [ref=f11e66]: 0 / 500
+            - textbox "Context (optional)" [ref=f11e67]:
+              - /placeholder: Add anything viewers should know before the clip plays…
+          - button "Publish market" [ref=f11e69] [cursor=pointer]

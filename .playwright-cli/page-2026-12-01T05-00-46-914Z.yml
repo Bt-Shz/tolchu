@@ -1,0 +1,133 @@
+- generic [active] [ref=e47]:
+  - status [ref=e48]:
+    - generic [ref=e49]: Welcome back, fan!
+    - button "Dismiss" [ref=e50] [cursor=pointer]: ×
+  - generic:
+    - link "Skip to content" [ref=e51] [cursor=pointer]:
+      - /url: "#main"
+    - navigation "Main" [ref=e52]:
+      - link "Tolchu home" [ref=e53] [cursor=pointer]:
+        - /url: /
+        - generic [aria-hidden] [ref=e54]: T
+        - generic [aria-hidden] [ref=e58]: lchu
+      - link "Watch" [ref=e59] [cursor=pointer]:
+        - /url: /
+      - link "Studio" [ref=e64] [cursor=pointer]:
+        - /url: /studio/markets
+      - generic [ref=e69]:
+        - 'link "Open Wallet, available balance: 992 credits" [ref=e70] [cursor=pointer]':
+          - /url: /wallet
+          - generic [ref=e74]: "Open Wallet, available balance:"
+          - generic [ref=e75]: "992"
+          - generic [ref=e76]: credits
+        - button "Open account menu" [ref=e77] [cursor=pointer]:
+          - generic [ref=e81]: Account
+  - main [ref=e82]:
+    - generic [ref=e83]:
+      - generic [ref=e84]:
+        - heading "Wallet" [level=1] [ref=e86]
+        - generic [ref=e87]:
+          - generic [ref=e88]:
+            - paragraph [ref=e89]: Available balance
+            - paragraph [ref=e90]:
+              - text: "992"
+              - generic [ref=e91]: credits
+          - button "Add Tolchu Points" [ref=e92] [cursor=pointer]: +
+        - generic [ref=e96]:
+          - generic [ref=e97]:
+            - term [ref=e98]: Pending
+            - definition [ref=e99]: "0"
+          - generic [ref=e100]:
+            - term [ref=e101]: Won
+            - definition [ref=e102]: "1"
+          - generic [ref=e103]:
+            - term [ref=e104]: Lost
+            - definition [ref=e105]: "2"
+          - generic [ref=e106]:
+            - term [ref=e107]: Net
+            - definition [ref=e108]: −8
+      - region "Activity" [ref=e109]:
+        - heading "Activity" [level=2] [ref=e110]
+        - list "Credit activity, newest first" [ref=e111]:
+          - listitem [ref=e112]:
+            - generic [ref=e117]:
+              - generic [ref=e118]:
+                - generic [ref=e119]: Prediction placed
+                - time [ref=e120]: Nov 30, 12:17 PM
+              - heading [level=3] [ref=e121]:
+                - link "Prediction on “Clean round or knocked rail?”" [ref=e122] [cursor=pointer]:
+                  - /url: /markets/7
+                  - text: Clean round or knocked rail?
+              - generic [ref=e123]:
+                - generic [ref=e124]:
+                  - text: "Current pick:"
+                  - strong [ref=e125]: Knocks a rail
+                - generic [ref=e126]: Lost −30 net
+            - generic [ref=e127]:
+              - generic [ref=e128]:
+                - text: −30
+                - generic [ref=e129]: credits
+              - generic [ref=e130]: Balance 992
+          - listitem [ref=e131]:
+            - generic [ref=e135]:
+              - generic [ref=e136]:
+                - generic [ref=e137]: Winnings received
+                - time [ref=e138]: Nov 30, 12:17 PM
+              - heading [level=3] [ref=e139]:
+                - link "Won “Feet first or head first?”" [ref=e140] [cursor=pointer]:
+                  - /url: /markets/6
+                  - text: Feet first or head first?
+            - generic [ref=e141]:
+              - generic [ref=e142]:
+                - text: "+92"
+                - generic [ref=e143]: credits
+              - generic [ref=e144]: Balance 1,022
+          - listitem [ref=e145]:
+            - generic [ref=e150]:
+              - generic [ref=e151]:
+                - generic [ref=e152]: Prediction placed
+                - time [ref=e153]: Nov 30, 12:17 PM
+              - heading [level=3] [ref=e154]:
+                - link "Prediction on “Feet first or head first?”" [ref=e155] [cursor=pointer]:
+                  - /url: /markets/6
+                  - text: Feet first or head first?
+              - generic [ref=e156]:
+                - generic [ref=e157]:
+                  - text: "Current pick:"
+                  - strong [ref=e158]: Feet first
+                - generic [ref=e159]: Won +42 net
+            - generic [ref=e160]:
+              - generic [ref=e161]:
+                - text: −50
+                - generic [ref=e162]: credits
+              - generic [ref=e163]: Balance 930
+          - listitem [ref=e164]:
+            - generic [ref=e169]:
+              - generic [ref=e170]:
+                - generic [ref=e171]: Prediction placed
+                - time [ref=e172]: Nov 30, 12:17 PM
+              - heading [level=3] [ref=e173]:
+                - 'link "Prediction on “Will #67''s pull-up jumper drop?”" [ref=e174] [cursor=pointer]':
+                  - /url: /markets/1
+                  - text: "Will #67's pull-up jumper drop?"
+              - generic [ref=e175]:
+                - generic [ref=e176]:
+                  - text: "Current pick:"
+                  - strong [ref=e177]: Brick
+                - generic [ref=e178]: Lost −20 net
+            - generic [ref=e179]:
+              - generic [ref=e180]:
+                - text: −20
+                - generic [ref=e181]: credits
+              - generic [ref=e182]: Balance 980
+          - listitem [ref=e183]:
+            - generic [ref=e188]:
+              - generic [ref=e189]:
+                - generic [ref=e190]: Credits added
+                - time [ref=e191]: Nov 30, 12:17 PM
+              - heading "Welcome bonus" [level=3] [ref=e192]
+            - generic [ref=e193]:
+              - generic [ref=e194]:
+                - text: +1,000
+                - generic [ref=e195]: credits
+              - generic [ref=e196]: Balance 1,000

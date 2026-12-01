@@ -1,0 +1,6 @@
+- main [ref=e2]:
+  - generic [ref=e4]:
+    - article [ref=e5]:
+      - heading "Test question" [level=2] [ref=e9]
+      - generic [ref=e10]: Predictions
+    - article [ref=e11]

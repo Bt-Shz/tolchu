@@ -2,10 +2,15 @@ import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
   static targets = ["video", "soundButton", "ambient", "playbackButton"]
-  static values = { freezeAt: Number, revealed: Boolean }
+  static values = { freezeAt: Number, startsAt: Number, revealed: Boolean }
 
   connect() {
     this.userPaused = false
+    this.alignStart = () => {
+      if (this.videoTarget.currentTime < this.startsAtValue) this.videoTarget.currentTime = this.startsAtValue
+    }
+    this.videoTarget.addEventListener("loadedmetadata", this.alignStart)
+    if (this.videoTarget.readyState >= 1) this.alignStart()
     this.renderPlayback()
     this.ambientMedia = window.matchMedia("(min-width: 900px) and (prefers-reduced-motion: no-preference)")
     this.refreshAmbient = () => { this.lastAmbientPaint = 0; this.paintAmbient() }
@@ -25,6 +30,7 @@ export default class extends Controller {
 
   disconnect() {
     this.observer?.disconnect()
+    this.videoTarget.removeEventListener("loadedmetadata", this.alignStart)
     this.pause()
     clearTimeout(this.playbackIdleTimer)
     this.ambientMedia.removeEventListener("change", this.refreshAmbient)
@@ -35,6 +41,7 @@ export default class extends Controller {
 
   play() {
     if (this.isFrozen || this.userPaused || this.videoTarget.ended) return
+    if (this.videoTarget.readyState >= 1) this.alignStart()
     this.videoTarget.play().catch(() => this.renderPlayback())
   }
 
@@ -46,7 +53,7 @@ export default class extends Controller {
   replay() {
     this.userPaused = false
     this.element.classList.remove("is-frozen", "is-ended")
-    this.videoTarget.currentTime = 0
+    this.videoTarget.currentTime = this.startsAtValue
     this.play()
   }
 
@@ -106,6 +113,7 @@ export default class extends Controller {
   }
 
   enforceFreeze() {
+    this.alignStart()
     if (this.revealedValue) return
     const point = this.freezePoint
     if (point !== null && this.videoTarget.currentTime >= point) this.freeze()
@@ -144,7 +152,7 @@ export default class extends Controller {
     const duration = this.videoTarget.duration
     const known = Number.isFinite(duration) && duration > 0
     if (this.freezeAtValue > 0 && !(known && this.freezeAtValue >= duration)) return this.freezeAtValue
-    return known ? duration / 2 : null
+    return known ? this.startsAtValue + (duration - this.startsAtValue) / 2 : null
   }
 
   get isFrozen() {

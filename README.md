@@ -47,13 +47,12 @@ Demo accounts (password for all: `password123`):
 5. **Navigate with the labeled icons:** bottom tabs on phones and a visible side rail on desktop. Wallet holds
    your balance and prediction history; Studio holds your clips and the Post a clip action. Floating navigation keeps
    your balance and Account menu available across pages; Account contains How it works and Sign out. Desktop uses the green timer-ring Tolchu wordmark and an aligned sidebar with a faint vertical divider, without a top bar.
-6. **Post your own market** from **Studio → New market** with a direct HTTPS MP4 or WebM link. Scrub the player
-   or pause to select the freeze frame (halfway by default). **Test freeze** replays from the start to the displayed frame. Start with two outcomes, use **+ Add outcome** for up to four, and select the circle beside the ending that actually happens.
+6. **Post your own market** from **Create** in navigation. Choose/drop a video, or use **Record video** to capture up to 60 seconds with your camera and microphone. Drag the thumbnail strip’s left/right handles to set the start and prediction cutoff; each handle shows its time. Click, drag or scroll inside the strip to inspect frames without changing those bounds. The darkened tail stays hidden from bettors until the result. Play stops at the selected cutoff and restarts from the selected start when pressed again. Seek beyond the cutoff to inspect the reveal. The eye button previews the market with the feed’s player and prediction pad without publishing. Publish stays muted until the required fields and answer are complete. Start with two outcomes, use **+ Add outcome** for up to four, and select the circle beside the ending that actually happens.
    Playback, sound and fullscreen controls sit on the preview; fullscreen keeps the timeline and freeze test available.
    You can also drop a video onto the preview or tap it to open your device’s video picker. Uploads accept MP4, WebM and MOV files up to 100 MB and stay selected after form validation errors. Local uploads live in `storage/` through Active Storage; hosted deployments need a persistent storage service.
    The answer is sealed for automatic settlement after betting closes. Older markets without a sealed answer
    (like *"Does #67 finish at the rim?"*) are settled by hand from Studio. Studio also shows your creator earnings.
-   The editor groups the clip and freeze preview, prediction choices and sealed answer, then publishing settings. Studio pairs each market with its pool split and available actions; phase filters help find markets needing a result.
+   Desktop places the video beside prediction and publishing options; mobile stacks them. Betting windows and optional context stay editable. With `ANTHROPIC_API_KEY` set on the server, **Draft with AI** sends sampled clip frames to Anthropic and suggests the question, outcomes, sealed answer and cutoff. Without a key, manual editing remains available. Studio pairs each market with its pool split and available actions; phase filters help find markets needing a result.
 
 ## Features in this iteration
 

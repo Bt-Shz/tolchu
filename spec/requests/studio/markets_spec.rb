@@ -77,20 +77,21 @@ RSpec.describe "Studio markets" do
         expect(positions).to eq(positions.sort)
       end
 
-      it "invites a first market when the creator has none" do
+      it "offers creation through navigation when the creator has none" do
         get studio_markets_path
 
         document = Nokogiri::HTML5(response.body)
-        expect(document.css("a[href='#{new_studio_market_path}']").map(&:text)).to eq([ "New market" ])
+        expect(document.css("a[href='#{new_studio_market_path}']").map { |link| link.text.strip }).to eq([ "Create" ])
+        expect(document.at_css(".studio-header")).to be_nil
       end
 
-      it "offers a new market from the header when the creator has markets" do
+      it "keeps creation in navigation when the creator has markets" do
         create(:market, creator:)
 
         get studio_markets_path
 
         document = Nokogiri::HTML5(response.body)
-        expect(document.css("a[href='#{new_studio_market_path}']").map(&:text)).to eq([ "New market" ])
+        expect(document.css("a[href='#{new_studio_market_path}']").map { |link| link.text.strip }).to eq([ "Create" ])
       end
     end
 

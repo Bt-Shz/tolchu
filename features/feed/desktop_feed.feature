@@ -46,7 +46,7 @@ Feature: Watch the feed on a computer
   Scenario: Desktop navigation is visible without hover
     Given I am signed in as "fan"
     When I open the feed and keep it open
-    Then the app navigation should show "Watch" and "Studio" in a left rail
+    Then the app navigation should show "Watch", "Create" and "Studio" in a left rail
     When I open Wallet through the navigation balance
     Then I should be on my wallet
 
@@ -64,7 +64,7 @@ Feature: Watch the feed on a computer
     Given I am signed in as "fan"
     When I open the feed and keep it open
     And I follow "Studio" in the app navigation
-    Then the app navigation should show "Watch" and "Studio" in a left rail
+    Then the app navigation should show "Watch", "Create" and "Studio" in a left rail
     And "Studio" should be the active app destination
 
   @desktop

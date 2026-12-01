@@ -1,0 +1,86 @@
+- generic [active] [ref=e1]:
+  - generic:
+    - link "Skip to content" [ref=e2] [cursor=pointer]:
+      - /url: "#main"
+    - navigation "Main" [ref=e3]:
+      - link "Tolchu home" [ref=e4] [cursor=pointer]:
+        - /url: /
+        - generic [aria-hidden] [ref=e5]: T
+        - generic [aria-hidden] [ref=e9]: lchu
+      - link "Watch" [ref=e10] [cursor=pointer]:
+        - /url: /
+      - link "How it works" [ref=e15] [cursor=pointer]:
+        - /url: /how-it-works
+      - link "Sign in" [ref=e20] [cursor=pointer]:
+        - /url: /session/new
+      - button "Open account menu" [ref=e25] [cursor=pointer]:
+        - generic [ref=e29]: Account
+  - main [ref=e30]:
+    - generic [ref=e31]:
+      - complementary "This session":
+        - link "Sign in" [ref=e32] [cursor=pointer]:
+          - /url: /session/new
+      - generic [ref=e33]:
+        - button "Previous clip" [ref=e34] [cursor=pointer]
+        - button "Next clip" [ref=e37] [cursor=pointer]
+      - generic [ref=e41]:
+        - article [ref=e42]:
+          - generic [ref=e43]:
+            - 'generic "Clip for: Does #67 finish at the rim?" [ref=e44]'
+            - button "Pause clip" [ref=e45] [cursor=pointer]
+            - generic [ref=e49]:
+              - heading [level=2] [ref=e50]:
+                - 'link "Does #67 finish at the rim?" [ref=e51] [cursor=pointer]':
+                  - /url: /markets/5
+              - generic [ref=e52]:
+                - paragraph [ref=e53]: "@CourtVision asks"
+                - paragraph [ref=e54]:
+                  - strong [ref=e55]: 100 credits
+                  - text: in the pool · 3 predictions
+            - button "Unmute clip" [ref=e57] [cursor=pointer]
+          - generic [ref=e60]:
+            - list [ref=e61]:
+              - listitem [ref=e62]:
+                - generic [ref=e63]: Scores
+                - generic "Share of the prediction pool" [ref=e65]: 50%
+              - listitem [ref=e66]:
+                - generic [ref=e67]: Misses
+                - generic "Share of the prediction pool" [ref=e69]: 10%
+              - listitem [ref=e70]:
+                - generic [ref=e71]: Gets blocked
+                - generic "Share of the prediction pool" [ref=e73]: 40%
+            - generic [ref=e74]: Locked
+        - article [ref=e75]:
+          - generic [ref=e76]:
+            - 'generic "Clip for: Keepy-uppy: what happens to the ball?" [ref=e77]'
+            - button "Play clip" [ref=e78] [cursor=pointer]
+            - button "Unmute clip" [ref=e83] [cursor=pointer]
+        - article [ref=e86]:
+          - generic [ref=e87]:
+            - 'generic "Clip for: Does he land the board flip?" [ref=e88]'
+            - button "Play clip" [ref=e89] [cursor=pointer]
+            - button "Unmute clip" [ref=e94] [cursor=pointer]
+        - article [ref=e97]:
+          - generic [ref=e98]:
+            - 'generic "Clip for: Will he stick the standing backflip?" [ref=e99]'
+            - button "Play clip" [ref=e100] [cursor=pointer]
+            - button "Unmute clip" [ref=e105] [cursor=pointer]
+        - article [ref=e108]:
+          - generic [ref=e109]:
+            - 'generic "Clip for: Will #67''s pull-up jumper drop?" [ref=e110]'
+            - button "Play clip" [ref=e111] [cursor=pointer]
+            - button "Unmute clip" [ref=e116] [cursor=pointer]
+        - article [ref=e119]:
+          - generic [ref=e120]:
+            - 'generic "Clip for: Clean round or knocked rail?" [ref=e121]'
+            - button "Play clip" [ref=e122] [cursor=pointer]
+            - button "Unmute clip" [ref=e127] [cursor=pointer]
+        - article [ref=e130]:
+          - generic [ref=e131]:
+            - 'generic "Clip for: Feet first or head first?" [ref=e132]'
+            - button "Play clip" [ref=e133] [cursor=pointer]
+            - button "Unmute clip" [ref=e138] [cursor=pointer]
+        - generic [ref=e141]:
+          - paragraph [ref=e142]: You're all caught up.
+          - link "Post your own clip" [ref=e143] [cursor=pointer]:
+            - /url: /studio/markets/new

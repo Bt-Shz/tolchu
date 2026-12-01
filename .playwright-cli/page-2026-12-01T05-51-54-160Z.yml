@@ -1,0 +1,356 @@
+- generic [active] [ref=f10e1]:
+  - generic:
+    - link "Skip to content" [ref=f10e2] [cursor=pointer]:
+      - /url: "#main"
+    - navigation "Main" [ref=f10e3]:
+      - link "Tolchu home" [ref=f10e4] [cursor=pointer]:
+        - /url: /
+        - generic [aria-hidden] [ref=f10e5]: T
+        - generic [aria-hidden] [ref=f10e9]: lchu
+      - link "Watch" [ref=f10e10] [cursor=pointer]:
+        - /url: /
+      - link "Studio" [ref=f10e15] [cursor=pointer]:
+        - /url: /studio/markets
+      - generic [ref=f10e20]:
+        - 'link "Open Wallet, available balance: 1,004 credits" [ref=f10e21] [cursor=pointer]':
+          - /url: /wallet
+          - generic [ref=f10e25]: "Open Wallet, available balance:"
+          - generic [ref=f10e26]: 1,004
+          - generic [ref=f10e27]: credits
+        - button "Open account menu" [ref=f10e28] [cursor=pointer]:
+          - generic [ref=f10e32]: Account
+  - main [ref=f10e33]:
+    - generic [ref=f10e34]:
+      - generic [ref=f10e35]:
+        - heading "Creator studio" [level=1] [ref=f10e36]
+        - link "New market" [ref=f10e37] [cursor=pointer]:
+          - /url: /studio/markets/new
+      - region "Creator earnings" [ref=f10e38]:
+        - generic [ref=f10e39]:
+          - heading "Creator earnings" [level=2] [ref=f10e40]
+          - paragraph [ref=f10e41]:
+            - strong [ref=f10e42]:
+              - generic [ref=f10e44]:
+                - text: "4"
+                - generic [ref=f10e48]: credits
+          - paragraph [ref=f10e49]: Rewards already credited to your wallet.
+        - generic [ref=f10e50]:
+          - generic [ref=f10e51]:
+            - term [ref=f10e52]: Needs result
+            - definition [ref=f10e53]: "0"
+          - generic [ref=f10e54]:
+            - term [ref=f10e55]: Live
+            - definition [ref=f10e56]: "0"
+          - generic [ref=f10e57]:
+            - term [ref=f10e58]: Settled
+            - definition [ref=f10e59]: "5"
+          - generic [ref=f10e60]:
+            - term [ref=f10e61]: Total markets
+            - definition [ref=f10e62]: "5"
+      - region "Your markets" [ref=f10e63]:
+        - generic [ref=f10e64]:
+          - heading "Your markets" [level=2] [ref=f10e65]
+          - navigation "Filter markets by phase" [ref=f10e66]:
+            - link "All" [ref=f10e67] [cursor=pointer]:
+              - /url: /studio/markets#markets-heading
+            - link "Needs action" [ref=f10e68] [cursor=pointer]:
+              - /url: /studio/markets?phase=action#markets-heading
+            - link "Live" [ref=f10e69] [cursor=pointer]:
+              - /url: /studio/markets?phase=live#markets-heading
+            - link "Settled" [ref=f10e70] [cursor=pointer]:
+              - /url: /studio/markets?phase=settled#markets-heading
+        - generic [ref=f10e71]:
+          - article [ref=f10e72]:
+            - generic [ref=f10e73]:
+              - generic [ref=f10e74]:
+                - heading [level=2] [ref=f10e75]:
+                  - link "Clean round or knocked rail?" [ref=f10e76] [cursor=pointer]:
+                    - /url: /markets/7
+                - generic [ref=f10e77]: Settled
+              - generic [ref=f10e78]:
+                - generic [ref=f10e79]:
+                  - strong [ref=f10e80]:
+                    - generic [ref=f10e81]:
+                      - text: "100"
+                      - generic [ref=f10e85]: credits
+                  - text: in pool
+                - generic [ref=f10e86]: 3 predictions
+                - button "Preview clip" [ref=f10e87] [cursor=pointer]
+            - list [ref=f10e92]:
+              - listitem [ref=f10e93]:
+                - generic [ref=f10e94]:
+                  - generic [ref=f10e95]:
+                    - generic [ref=f10e96]: Clears it clean
+                    - generic [ref=f10e97]: (winner)
+                  - generic [ref=f10e101]:
+                    - generic [ref=f10e103]:
+                      - text: "60"
+                      - generic [ref=f10e107]: credits
+                    - generic [ref=f10e108]: 60%
+              - listitem [ref=f10e109]:
+                - generic [ref=f10e110]:
+                  - generic [ref=f10e111]: Knocks a rail
+                  - generic [ref=f10e113]:
+                    - generic [ref=f10e115]:
+                      - text: "30"
+                      - generic [ref=f10e119]: credits
+                    - generic [ref=f10e120]: 30%
+              - listitem [ref=f10e121]:
+                - generic [ref=f10e122]:
+                  - generic [ref=f10e123]: Refuses the jump
+                  - generic [ref=f10e125]:
+                    - generic [ref=f10e127]:
+                      - text: "10"
+                      - generic [ref=f10e131]: credits
+                    - generic [ref=f10e132]: 10%
+            - generic [ref=f10e134]:
+              - generic [ref=f10e135]:
+                - term [ref=f10e136]: Result
+                - definition [ref=f10e137]: Clears it clean
+              - generic [ref=f10e138]:
+                - term [ref=f10e139]: House fee
+                - definition [ref=f10e140]:
+                  - generic [ref=f10e141]:
+                    - text: "4"
+                    - generic [ref=f10e145]: credits
+              - generic [ref=f10e146]:
+                - term [ref=f10e147]: Your reward
+                - definition [ref=f10e148]:
+                  - generic [ref=f10e149]:
+                    - text: "1"
+                    - generic [ref=f10e153]: credit
+              - generic [ref=f10e154]:
+                - term [ref=f10e155]: Contest score
+                - definition [ref=f10e156]: 60%
+          - article [ref=f10e157]:
+            - generic [ref=f10e158]:
+              - generic [ref=f10e159]:
+                - heading [level=2] [ref=f10e160]:
+                  - link "Feet first or head first?" [ref=f10e161] [cursor=pointer]:
+                    - /url: /markets/6
+                - generic [ref=f10e162]: Settled
+              - generic [ref=f10e163]:
+                - generic [ref=f10e164]:
+                  - strong [ref=f10e165]:
+                    - generic [ref=f10e166]:
+                      - text: "145"
+                      - generic [ref=f10e170]: credits
+                  - text: in pool
+                - generic [ref=f10e171]: 4 predictions
+                - button "Preview clip" [ref=f10e172] [cursor=pointer]
+            - list [ref=f10e177]:
+              - listitem [ref=f10e178]:
+                - generic [ref=f10e179]:
+                  - generic [ref=f10e180]:
+                    - generic [ref=f10e181]: Feet first
+                    - generic [ref=f10e182]: (winner)
+                  - generic [ref=f10e186]:
+                    - generic [ref=f10e188]:
+                      - text: "75"
+                      - generic [ref=f10e192]: credits
+                    - generic [ref=f10e193]: 52%
+              - listitem [ref=f10e194]:
+                - generic [ref=f10e195]:
+                  - generic [ref=f10e196]: Head first
+                  - generic [ref=f10e198]:
+                    - generic [ref=f10e200]:
+                      - text: "40"
+                      - generic [ref=f10e204]: credits
+                    - generic [ref=f10e205]: 28%
+              - listitem [ref=f10e206]:
+                - generic [ref=f10e207]:
+                  - generic [ref=f10e208]: Chickens out
+                  - generic [ref=f10e210]:
+                    - generic [ref=f10e212]:
+                      - text: "30"
+                      - generic [ref=f10e216]: credits
+                    - generic [ref=f10e217]: 21%
+            - generic [ref=f10e219]:
+              - generic [ref=f10e220]:
+                - term [ref=f10e221]: Result
+                - definition [ref=f10e222]: Feet first
+              - generic [ref=f10e223]:
+                - term [ref=f10e224]: House fee
+                - definition [ref=f10e225]:
+                  - generic [ref=f10e226]:
+                    - text: "5"
+                    - generic [ref=f10e230]: credits
+              - generic [ref=f10e231]:
+                - term [ref=f10e232]: Your reward
+                - definition [ref=f10e233]:
+                  - generic [ref=f10e234]:
+                    - text: "2"
+                    - generic [ref=f10e238]: credits
+              - generic [ref=f10e239]:
+                - term [ref=f10e240]: Contest score
+                - definition [ref=f10e241]: 72%
+          - article [ref=f10e242]:
+            - generic [ref=f10e243]:
+              - generic [ref=f10e244]:
+                - heading [level=2] [ref=f10e245]:
+                  - 'link "Keepy-uppy: what happens to the ball?" [ref=f10e246] [cursor=pointer]':
+                    - /url: /markets/4
+                - generic [ref=f10e247]: Settled
+              - generic [ref=f10e248]:
+                - generic [ref=f10e249]:
+                  - strong [ref=f10e250]:
+                    - generic [ref=f10e251]:
+                      - text: "50"
+                      - generic [ref=f10e255]: credits
+                  - text: in pool
+                - generic [ref=f10e256]: 2 predictions
+                - button "Preview clip" [ref=f10e257] [cursor=pointer]
+            - list [ref=f10e262]:
+              - listitem [ref=f10e263]:
+                - generic [ref=f10e264]:
+                  - generic [ref=f10e265]:
+                    - generic [ref=f10e266]: Balances it on his head
+                    - generic [ref=f10e267]: (winner)
+                  - generic [ref=f10e271]:
+                    - generic [ref=f10e273]:
+                      - text: "0"
+                      - generic [ref=f10e277]: credits
+                    - generic [ref=f10e278]: 0%
+              - listitem [ref=f10e279]:
+                - generic [ref=f10e280]:
+                  - generic [ref=f10e281]: Drops it
+                  - generic [ref=f10e283]:
+                    - generic [ref=f10e285]:
+                      - text: "30"
+                      - generic [ref=f10e289]: credits
+                    - generic [ref=f10e290]: 60%
+              - listitem [ref=f10e291]:
+                - generic [ref=f10e292]:
+                  - generic [ref=f10e293]: Keeps juggling
+                  - generic [ref=f10e295]:
+                    - generic [ref=f10e297]:
+                      - text: "20"
+                      - generic [ref=f10e301]: credits
+                    - generic [ref=f10e302]: 40%
+            - generic [ref=f10e304]:
+              - generic [ref=f10e305]:
+                - term [ref=f10e306]: Result
+                - definition [ref=f10e307]: Balances it on his head (no contest, refunded)
+              - generic [ref=f10e308]:
+                - term [ref=f10e309]: House fee
+                - definition [ref=f10e310]:
+                  - generic [ref=f10e311]:
+                    - text: "0"
+                    - generic [ref=f10e315]: credits
+              - generic [ref=f10e316]:
+                - term [ref=f10e317]: Your reward
+                - definition [ref=f10e318]:
+                  - generic [ref=f10e319]:
+                    - text: "0"
+                    - generic [ref=f10e323]: credits
+              - generic [ref=f10e324]:
+                - term [ref=f10e325]: Contest score
+                - definition [ref=f10e326]: 60%
+          - article [ref=f10e327]:
+            - generic [ref=f10e328]:
+              - generic [ref=f10e329]:
+                - heading [level=2] [ref=f10e330]:
+                  - link "Does he land the board flip?" [ref=f10e331] [cursor=pointer]:
+                    - /url: /markets/3
+                - generic [ref=f10e332]: Settled
+              - generic [ref=f10e333]:
+                - generic [ref=f10e334]:
+                  - strong [ref=f10e335]:
+                    - generic [ref=f10e336]:
+                      - text: "65"
+                      - generic [ref=f10e340]: credits
+                  - text: in pool
+                - generic [ref=f10e341]: 2 predictions
+                - button "Preview clip" [ref=f10e342] [cursor=pointer]
+            - list [ref=f10e347]:
+              - listitem [ref=f10e348]:
+                - generic [ref=f10e349]:
+                  - generic [ref=f10e350]:
+                    - generic [ref=f10e351]: Lands it
+                    - generic [ref=f10e352]: (winner)
+                  - generic [ref=f10e356]:
+                    - generic [ref=f10e358]:
+                      - text: "45"
+                      - generic [ref=f10e362]: credits
+                    - generic [ref=f10e363]: 69%
+              - listitem [ref=f10e364]:
+                - generic [ref=f10e365]:
+                  - generic [ref=f10e366]: Bails
+                  - generic [ref=f10e368]:
+                    - generic [ref=f10e370]:
+                      - text: "20"
+                      - generic [ref=f10e374]: credits
+                    - generic [ref=f10e375]: 31%
+            - generic [ref=f10e377]:
+              - generic [ref=f10e378]:
+                - term [ref=f10e379]: Result
+                - definition [ref=f10e380]: Lands it
+              - generic [ref=f10e381]:
+                - term [ref=f10e382]: House fee
+                - definition [ref=f10e383]:
+                  - generic [ref=f10e384]:
+                    - text: "3"
+                    - generic [ref=f10e388]: credits
+              - generic [ref=f10e389]:
+                - term [ref=f10e390]: Your reward
+                - definition [ref=f10e391]:
+                  - generic [ref=f10e392]:
+                    - text: "0"
+                    - generic [ref=f10e396]: credits
+              - generic [ref=f10e397]:
+                - term [ref=f10e398]: Contest score
+                - definition [ref=f10e399]: 62%
+          - article [ref=f10e400]:
+            - generic [ref=f10e401]:
+              - generic [ref=f10e402]:
+                - heading [level=2] [ref=f10e403]:
+                  - link "Will he stick the standing backflip?" [ref=f10e404] [cursor=pointer]:
+                    - /url: /markets/2
+                - generic [ref=f10e405]: Settled
+              - generic [ref=f10e406]:
+                - generic [ref=f10e407]:
+                  - strong [ref=f10e408]:
+                    - generic [ref=f10e409]:
+                      - text: "100"
+                      - generic [ref=f10e413]: credits
+                  - text: in pool
+                - generic [ref=f10e414]: 3 predictions
+                - button "Preview clip" [ref=f10e415] [cursor=pointer]
+            - list [ref=f10e420]:
+              - listitem [ref=f10e421]:
+                - generic [ref=f10e422]:
+                  - generic [ref=f10e423]:
+                    - generic [ref=f10e424]: Sticks the landing
+                    - generic [ref=f10e425]: (winner)
+                  - generic [ref=f10e429]:
+                    - generic [ref=f10e431]:
+                      - text: "35"
+                      - generic [ref=f10e435]: credits
+                    - generic [ref=f10e436]: 35%
+              - listitem [ref=f10e437]:
+                - generic [ref=f10e438]:
+                  - generic [ref=f10e439]: Eats dirt
+                  - generic [ref=f10e441]:
+                    - generic [ref=f10e443]:
+                      - text: "65"
+                      - generic [ref=f10e447]: credits
+                    - generic [ref=f10e448]: 65%
+            - generic [ref=f10e450]:
+              - generic [ref=f10e451]:
+                - term [ref=f10e452]: Result
+                - definition [ref=f10e453]: Sticks the landing
+              - generic [ref=f10e454]:
+                - term [ref=f10e455]: House fee
+                - definition [ref=f10e456]:
+                  - generic [ref=f10e457]:
+                    - text: "4"
+                    - generic [ref=f10e461]: credits
+              - generic [ref=f10e462]:
+                - term [ref=f10e463]: Your reward
+                - definition [ref=f10e464]:
+                  - generic [ref=f10e465]:
+                    - text: "1"
+                    - generic [ref=f10e469]: credit
+              - generic [ref=f10e470]:
+                - term [ref=f10e471]: Contest score
+                - definition [ref=f10e472]: 70%

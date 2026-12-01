@@ -1,0 +1,91 @@
+- generic [active] [ref=f9e1]:
+  - generic:
+    - link "Skip to content" [ref=f9e2] [cursor=pointer]:
+      - /url: "#main"
+    - navigation "Main" [ref=f9e3]:
+      - link "Tolchu home" [ref=f9e4] [cursor=pointer]:
+        - /url: /
+        - generic [aria-hidden] [ref=f9e5]: T
+        - generic [aria-hidden] [ref=f9e9]: lchu
+      - link "Watch" [ref=f9e10] [cursor=pointer]:
+        - /url: /
+      - link "Studio" [ref=f9e15] [cursor=pointer]:
+        - /url: /studio/markets
+      - generic [ref=f9e20]:
+        - 'link "Open Wallet, available balance: 1,004 credits" [ref=f9e21] [cursor=pointer]':
+          - /url: /wallet
+          - generic [ref=f9e25]: "Open Wallet, available balance:"
+          - generic [ref=f9e26]: 1,004
+          - generic [ref=f9e27]: credits
+        - button "Open account menu" [ref=f9e28] [cursor=pointer]:
+          - generic [ref=f9e32]: Account
+  - main [ref=f9e33]:
+    - generic [ref=f9e34]:
+      - generic [ref=f9e35]:
+        - link "Back to Studio" [ref=f9e36] [cursor=pointer]:
+          - /url: /studio/markets
+        - heading "New market" [level=1] [ref=f9e37]
+        - paragraph [ref=f9e38]: Stop the clip before the reveal. Let viewers call what happens next.
+      - generic [ref=f9e41]:
+        - region "Choose the moment" [ref=f9e42]:
+          - heading "Choose the moment" [level=2] [ref=f9e43]
+          - generic [ref=f9e44]:
+            - generic [ref=f9e45]: Clip URL
+            - textbox "Clip URL" [ref=f9e46]:
+              - /placeholder: https://example.com/clip.mp4…
+            - paragraph [ref=f9e47]: Direct MP4 or WebM link, ideally under 20 seconds. Each clip URL can only be published once.
+        - complementary "Clip preview and freeze point" [ref=f9e48]:
+          - generic [ref=f9e50]:
+            - generic "Clip preview" [ref=f9e51]
+            - paragraph [ref=f9e56]: Paste a clip URL to preview and scrub to your freeze point.
+        - region "Set up the prediction" [ref=f9e57]:
+          - heading "Set up the prediction" [level=2] [ref=f9e58]
+          - generic [ref=f9e59]:
+            - generic [ref=f9e60]:
+              - generic [ref=f9e61]: Question
+              - generic [aria-hidden] [ref=f9e62]: 0 / 140
+            - textbox "Question" [ref=f9e63]:
+              - /placeholder: Will she stick the landing?…
+          - group "Outcomes" [ref=f9e64]:
+            - paragraph [ref=f9e66]: Write the possible endings. Select the circle beside the one that actually happens.
+            - generic [ref=f9e67]:
+              - generic [ref=f9e68]:
+                - generic [ref=f9e69]: Outcome 1
+                - generic [ref=f9e70]:
+                  - textbox "Outcome 1" [ref=f9e71]:
+                    - /placeholder: Sticks it…
+                  - generic "Seal this answer" [ref=f9e72] [cursor=pointer]:
+                    - radio "Seal Outcome 1 as answer" [disabled] [ref=f9e73]
+              - generic [ref=f9e74]:
+                - generic [ref=f9e75]: Outcome 2
+                - generic [ref=f9e76]:
+                  - textbox "Outcome 2" [ref=f9e77]:
+                    - /placeholder: Wipes out…
+                  - generic "Seal this answer" [ref=f9e78] [cursor=pointer]:
+                    - radio "Seal Outcome 2 as answer" [disabled] [ref=f9e79]
+            - button "Add outcome" [ref=f9e80] [cursor=pointer]:
+              - generic [aria-hidden] [ref=f9e81]: +
+              - text: Add outcome
+            - paragraph [ref=f9e82]: Your selected answer stays hidden from viewers and settles the market after betting closes.
+        - region "Publish" [ref=f9e86]:
+          - heading "Publish" [level=2] [ref=f9e87]
+          - generic [ref=f9e88]:
+            - generic [ref=f9e89]: Betting window
+            - combobox "Betting window" [ref=f9e90]:
+              - option "1 minute"
+              - option "5 minutes"
+              - option "15 minutes" [selected]
+              - option "1 hour"
+              - option "6 hours"
+              - option "24 hours"
+              - option "3 days"
+            - paragraph [ref=f9e91]: Starts when you publish. You can close betting early from Studio.
+          - generic [ref=f9e92]:
+            - generic [ref=f9e93]:
+              - generic [ref=f9e94]: Context (optional)
+              - generic [aria-hidden] [ref=f9e95]: 0 / 500
+            - textbox "Context (optional)" [ref=f9e96]:
+              - /placeholder: Add anything viewers should know before the clip plays…
+          - generic [ref=f9e97]:
+            - paragraph [ref=f9e98]: Your market goes live immediately.
+            - button "Publish market" [ref=f9e99] [cursor=pointer]

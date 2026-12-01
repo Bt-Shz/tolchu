@@ -130,9 +130,9 @@ RSpec.describe "Markets" do
 
       page = Nokogiri::HTML5.fragment(response.body)
       expect(page.at_css("a.app-brand")["aria-label"]).to eq("Tolchu home")
-      expect(page.css(".app-nav a.app-nav__item").map { |item| item.text.strip }).to eq([ "Watch", "Wallet", "Studio" ])
-      expect(page.css(".app-nav a.app-nav__item svg").size).to eq(3)
-      expect(page.css(".app-nav a.app-nav__item").map { |link| link["href"] }).to eq([ "/", "/wallet", "/studio/markets" ])
+      expect(page.css(".app-nav a.app-nav__item").map { |item| item.text.strip }).to eq([ "Watch", "Wallet", "Create", "Studio" ])
+      expect(page.css(".app-nav a.app-nav__item svg").size).to eq(4)
+      expect(page.css(".app-nav a.app-nav__item").map { |link| link["href"] }).to eq([ "/", "/wallet", "/studio/markets/new", "/studio/markets" ])
       expect(page.css(".feed-step button").map { |button| button["aria-label"] }).to eq([ "Previous clip", "Next clip" ])
       expect(page.at_css('.app-nav a[aria-current="page"]').text.strip).to eq("Watch")
       expect(page.at_css(".desk-dock-zone")).to be_nil

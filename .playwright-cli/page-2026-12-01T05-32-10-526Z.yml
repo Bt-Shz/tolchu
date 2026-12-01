@@ -1,0 +1,149 @@
+- generic [ref=f1e1]:
+  - generic:
+    - link "Skip to content" [ref=f1e2] [cursor=pointer]:
+      - /url: "#main"
+    - navigation "Main" [ref=f1e3]:
+      - link "Tolchu home" [ref=f1e4] [cursor=pointer]:
+        - /url: /
+        - generic [aria-hidden] [ref=f1e5]: T
+        - generic [aria-hidden] [ref=f1e9]: lchu
+      - link "Watch" [ref=f1e10] [cursor=pointer]:
+        - /url: /
+      - link "Studio" [ref=f1e15] [cursor=pointer]:
+        - /url: /studio/markets
+      - generic [ref=f1e20]:
+        - 'link "Open Wallet, available balance: 1,002 credits" [ref=f1e21] [cursor=pointer]':
+          - /url: /wallet
+          - generic [ref=f1e25]: "Open Wallet, available balance:"
+          - generic [ref=f1e26]: 1,002
+          - generic [ref=f1e27]: credits
+        - button "Open account menu" [ref=f1e28] [cursor=pointer]:
+          - generic [ref=f1e32]: Account
+  - main [ref=f1e33]:
+    - generic [ref=f1e34]:
+      - generic [ref=f1e35]:
+        - heading "Creator studio" [level=1] [ref=f1e36]
+        - link "New market" [ref=f1e37] [cursor=pointer]:
+          - /url: /studio/markets/new
+      - region "Creator earnings" [ref=f1e38]:
+        - heading "Creator earnings" [level=2] [ref=f1e39]
+        - paragraph [ref=f1e40]:
+          - strong [ref=f1e41]:
+            - text: "2"
+            - generic [ref=f1e42]: credits
+        - paragraph [ref=f1e43]: Rewards already credited to your wallet.
+        - generic [ref=f1e44]:
+          - generic [ref=f1e45]:
+            - term [ref=f1e46]: Needs result
+            - definition [ref=f1e47]: "1"
+          - generic [ref=f1e48]:
+            - term [ref=f1e49]: Live
+            - definition [ref=f1e50]: "0"
+          - generic [ref=f1e51]:
+            - term [ref=f1e52]: Settled
+            - definition [ref=f1e53]: "1"
+          - generic [ref=f1e54]:
+            - term [ref=f1e55]: Total markets
+            - definition [ref=f1e56]: "2"
+      - region "Your markets" [ref=f1e57]:
+        - generic [ref=f1e58]:
+          - heading "Your markets" [level=2] [ref=f1e59]
+          - navigation "Filter markets by phase" [ref=f1e60]:
+            - link "All" [ref=f1e61] [cursor=pointer]:
+              - /url: /studio/markets#markets-heading
+            - link "Needs action" [ref=f1e62] [cursor=pointer]:
+              - /url: /studio/markets?phase=action#markets-heading
+            - link "Live" [ref=f1e63] [cursor=pointer]:
+              - /url: /studio/markets?phase=live#markets-heading
+            - link "Settled" [ref=f1e64] [cursor=pointer]:
+              - /url: /studio/markets?phase=settled#markets-heading
+        - generic [ref=f1e65]:
+          - article [ref=f1e66]:
+            - generic [ref=f1e67]:
+              - heading [level=2] [ref=f1e68]:
+                - 'link "Does #67 finish at the rim?" [ref=f1e69] [cursor=pointer]':
+                  - /url: /markets/5
+              - generic [ref=f1e70]: Locked
+            - generic [ref=f1e71]:
+              - generic [ref=f1e72]:
+                - strong [ref=f1e73]: 100 credits
+                - text: in pool
+              - generic [ref=f1e74]: 3 predictions
+              - generic [ref=f1e75]: Betting closed. Waiting for the result
+              - button "Preview clip" [ref=f1e76] [cursor=pointer]
+            - list [ref=f1e81]:
+              - listitem [ref=f1e82]:
+                - button "Scores 50 credits 50%" [active] [pressed] [ref=f1e83] [cursor=pointer]:
+                  - generic [ref=f1e84]: Scores
+                  - generic [ref=f1e86]:
+                    - generic [ref=f1e87]: 50 credits
+                    - generic [ref=f1e88]: 50%
+              - listitem [ref=f1e89]:
+                - button "Misses 10 credits 10%" [ref=f1e90] [cursor=pointer]:
+                  - generic [ref=f1e91]: Misses
+                  - generic [ref=f1e93]:
+                    - generic [ref=f1e94]: 10 credits
+                    - generic [ref=f1e95]: 10%
+              - listitem [ref=f1e96]:
+                - button "Gets blocked 40 credits 40%" [ref=f1e97] [cursor=pointer]:
+                  - generic [ref=f1e98]: Gets blocked
+                  - generic [ref=f1e100]:
+                    - generic [ref=f1e101]: 40 credits
+                    - generic [ref=f1e102]: 40%
+            - generic [ref=f1e103]:
+              - generic [ref=f1e104]: What happened?
+              - generic [ref=f1e105]:
+                - combobox "What happened?" [ref=f1e106]:
+                  - option "Pick the result…"
+                  - option "Scores" [selected]
+                  - option "Misses"
+                  - option "Gets blocked"
+                - button "Declare result" [ref=f1e107] [cursor=pointer]
+            - button "Cancel market" [ref=f1e110] [cursor=pointer]
+          - article [ref=f1e111]:
+            - generic [ref=f1e112]:
+              - heading [level=2] [ref=f1e113]:
+                - 'link "Will #67''s pull-up jumper drop?" [ref=f1e114] [cursor=pointer]':
+                  - /url: /markets/1
+              - generic [ref=f1e115]: Settled
+            - generic [ref=f1e116]:
+              - generic [ref=f1e117]:
+                - strong [ref=f1e118]: 175 credits
+                - text: in pool
+              - generic [ref=f1e119]: 5 predictions
+              - generic [ref=f1e120]: Result is in
+              - button "Preview clip" [ref=f1e121] [cursor=pointer]
+            - list [ref=f1e126]:
+              - listitem [ref=f1e127]:
+                - generic [ref=f1e128]:
+                  - generic [ref=f1e129]:
+                    - generic [ref=f1e130]: Buckets
+                    - generic [ref=f1e131]: (winner)
+                  - generic [ref=f1e135]:
+                    - generic [ref=f1e136]: 90 credits
+                    - generic [ref=f1e137]: 51%
+              - listitem [ref=f1e138]:
+                - generic [ref=f1e139]:
+                  - generic [ref=f1e140]: Brick
+                  - generic [ref=f1e142]:
+                    - generic [ref=f1e143]: 60 credits
+                    - generic [ref=f1e144]: 34%
+              - listitem [ref=f1e145]:
+                - generic [ref=f1e146]:
+                  - generic [ref=f1e147]: Blocked
+                  - generic [ref=f1e149]:
+                    - generic [ref=f1e150]: 25 credits
+                    - generic [ref=f1e151]: 14%
+            - generic [ref=f1e152]:
+              - generic [ref=f1e153]:
+                - term [ref=f1e154]: Result
+                - definition [ref=f1e155]: Buckets
+              - generic [ref=f1e156]:
+                - term [ref=f1e157]: House fee
+                - definition [ref=f1e158]: 7 credits
+              - generic [ref=f1e159]:
+                - term [ref=f1e160]: Your reward
+                - definition [ref=f1e161]: 2 credits
+              - generic [ref=f1e162]:
+                - term [ref=f1e163]: Contest score
+                - definition [ref=f1e164]: 73%

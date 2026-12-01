@@ -5,15 +5,7 @@ class Market < ApplicationRecord
   MAX_OUTCOMES = 4
   MAX_CLIP_SIZE = 100.megabytes
   CLIP_CONTENT_TYPES = %w[video/mp4 video/webm video/quicktime].freeze
-  BETTING_WINDOWS = {
-    "1 minute" => 1,
-    "5 minutes" => 5,
-    "15 minutes" => 15,
-    "1 hour" => 60,
-    "6 hours" => 360,
-    "24 hours" => 1_440,
-    "3 days" => 4_320
-  }.freeze
+  BETTING_WINDOW_RANGE = (1..4_320).freeze
 
   belongs_to :creator, class_name: "User", inverse_of: :created_markets
   belongs_to :winning_outcome, class_name: "Outcome", optional: true
@@ -37,8 +29,10 @@ class Market < ApplicationRecord
   validate :uploaded_clip_must_be_supported
   validate :video_url_must_be_unused, if: -> { video_url.present? && (new_record? || will_save_change_to_video_url?) }
   validates :freeze_at, numericality: { greater_than_or_equal_to: 0, less_than: 600 }
+  validates :starts_at, numericality: { greater_than_or_equal_to: 0, less_than: 600 }
+  validate :clip_start_must_precede_freeze
   validates :locks_at, presence: true
-  validates :betting_window_minutes, inclusion: { in: BETTING_WINDOWS.values, message: "isn't one of the offered windows" },
+  validates :betting_window_minutes, inclusion: { in: BETTING_WINDOW_RANGE, message: "must be between 1 minute and 72 hours" },
                                      allow_nil: true
   validate :locks_at_must_be_in_the_future, on: :create
   validate :outcome_count_within_limits
@@ -92,6 +86,12 @@ class Market < ApplicationRecord
   end
 
   private
+    def clip_start_must_precede_freeze
+      return unless starts_at.present? && freeze_at.present? && freeze_at.positive? && starts_at >= freeze_at
+
+      errors.add(:starts_at, "must be before the freeze point")
+    end
+
     def uploaded_clip_must_be_supported
       return unless clip.attached?
 

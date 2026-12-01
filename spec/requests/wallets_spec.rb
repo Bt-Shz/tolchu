@@ -17,7 +17,7 @@ RSpec.describe "Wallet" do
       get wallet_path
 
       document = Nokogiri::HTML5(response.body)
-      expect(document.css(".app-nav a.app-nav__item").map { |link| link.text.strip }).to eq([ "Watch", "Wallet", "Studio" ])
+      expect(document.css(".app-nav a.app-nav__item").map { |link| link.text.strip }).to eq([ "Watch", "Wallet", "Create", "Studio" ])
       expect(document.at_css('.app-nav a[aria-current="page"]')["href"]).to eq(wallet_path)
       expect(document.css("#wallet-balance").size).to eq(1)
       expect(document.at_css('.app-account[aria-haspopup="dialog"]')).to be_present

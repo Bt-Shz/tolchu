@@ -1,0 +1,90 @@
+- generic [active] [ref=f1e44]:
+  - generic:
+    - link "Skip to content" [ref=f1e45] [cursor=pointer]:
+      - /url: "#main"
+    - navigation "Main" [ref=f1e46]:
+      - link "Tolchu home" [ref=f1e47] [cursor=pointer]:
+        - /url: /
+        - generic [aria-hidden] [ref=f1e48]: T
+        - generic [aria-hidden] [ref=f1e52]: lchu
+      - link "Watch" [ref=f1e53] [cursor=pointer]:
+        - /url: /
+      - link "Studio" [ref=f1e58] [cursor=pointer]:
+        - /url: /studio/markets
+      - generic [ref=f1e63]:
+        - 'link "Open Wallet, available balance: 1,004 credits" [ref=f1e64] [cursor=pointer]':
+          - /url: /wallet
+          - generic [ref=f1e68]: "Open Wallet, available balance:"
+          - generic [ref=f1e69]: 1,004
+          - generic [ref=f1e70]: credits
+        - button "Open account menu" [ref=f1e71] [cursor=pointer]:
+          - generic [ref=f1e75]: Account
+  - main [ref=f1e76]:
+    - generic [ref=f1e77]:
+      - complementary "This session":
+        - generic:
+          - list "Your bets this session, oldest first"
+      - generic [ref=f1e78]:
+        - button "Previous clip" [ref=f1e79] [cursor=pointer]
+        - button "Next clip" [ref=f1e82] [cursor=pointer]
+      - generic [ref=f1e86]:
+        - article [ref=f1e87]:
+          - generic [ref=f1e88]:
+            - 'generic "Clip for: Does #67 finish at the rim?" [ref=f1e89]'
+            - button "Pause clip" [ref=f1e90] [cursor=pointer]
+            - generic [ref=f1e94]:
+              - heading [level=2] [ref=f1e95]:
+                - 'link "Does #67 finish at the rim?" [ref=f1e96] [cursor=pointer]':
+                  - /url: /markets/5
+              - generic [ref=f1e97]:
+                - paragraph [ref=f1e98]: "@CourtVision asks"
+                - paragraph [ref=f1e99]:
+                  - strong [ref=f1e100]: 100 credits
+                  - text: in the pool · 3 predictions
+            - button "Unmute clip" [ref=f1e102] [cursor=pointer]
+          - generic [ref=f1e105]:
+            - list [ref=f1e106]:
+              - listitem [ref=f1e107]:
+                - generic [ref=f1e108]: Scores
+                - generic "Share of the prediction pool" [ref=f1e110]: 50%
+              - listitem [ref=f1e111]:
+                - generic [ref=f1e112]: Misses
+                - generic "Share of the prediction pool" [ref=f1e114]: 10%
+              - listitem [ref=f1e115]:
+                - generic [ref=f1e116]: Gets blocked
+                - generic "Share of the prediction pool" [ref=f1e118]: 40%
+            - generic [ref=f1e119]: Locked
+        - article [ref=f1e120]:
+          - generic [ref=f1e121]:
+            - 'generic "Clip for: Keepy-uppy: what happens to the ball?" [ref=f1e122]'
+            - button "Play clip" [ref=f1e123] [cursor=pointer]
+            - button "Unmute clip" [ref=f1e128] [cursor=pointer]
+        - article [ref=f1e131]:
+          - generic [ref=f1e132]:
+            - 'generic "Clip for: Does he land the board flip?" [ref=f1e133]'
+            - button "Play clip" [ref=f1e134] [cursor=pointer]
+            - button "Unmute clip" [ref=f1e139] [cursor=pointer]
+        - article [ref=f1e142]:
+          - generic [ref=f1e143]:
+            - 'generic "Clip for: Will he stick the standing backflip?" [ref=f1e144]'
+            - button "Play clip" [ref=f1e145] [cursor=pointer]
+            - button "Unmute clip" [ref=f1e150] [cursor=pointer]
+        - article [ref=f1e153]:
+          - generic [ref=f1e154]:
+            - 'generic "Clip for: Will #67''s pull-up jumper drop?" [ref=f1e155]'
+            - button "Play clip" [ref=f1e156] [cursor=pointer]
+            - button "Unmute clip" [ref=f1e161] [cursor=pointer]
+        - article [ref=f1e164]:
+          - generic [ref=f1e165]:
+            - 'generic "Clip for: Clean round or knocked rail?" [ref=f1e166]'
+            - button "Play clip" [ref=f1e167] [cursor=pointer]
+            - button "Unmute clip" [ref=f1e172] [cursor=pointer]
+        - article [ref=f1e175]:
+          - generic [ref=f1e176]:
+            - 'generic "Clip for: Feet first or head first?" [ref=f1e177]'
+            - button "Play clip" [ref=f1e178] [cursor=pointer]
+            - button "Unmute clip" [ref=f1e183] [cursor=pointer]
+        - generic [ref=f1e186]:
+          - paragraph [ref=f1e187]: You're all caught up.
+          - link "Post your own clip" [ref=f1e188] [cursor=pointer]:
+            - /url: /studio/markets/new

@@ -1,40 +1,30 @@
 <% content_for :title, "New market" %>
 
 <div class="page studio-composer-page">
-  <header class="studio-composer-header">
-    <%= link_to "Back to Studio", studio_markets_path, class: "studio-back-link" %>
-    <h1>New market</h1>
-    <p class="studio-composer-header__lead muted">Stop the clip before the reveal. Let viewers call what happens next.</p>
-  </header>
-
   <%= form_with model: @market, url: studio_markets_path, class: "stack-form studio-composer", html: { multipart: true },
         data: {
           controller: "studio-composer",
+          studio_composer_preview_url_value: preview_studio_markets_path,
+          studio_composer_draft_url_value: draft_studio_markets_path,
+          studio_composer_review_url_value: review_studio_markets_path,
           action: "input->studio-composer#markDirty change->studio-composer#markDirty submit->studio-composer#handleSubmit"
         } do |form| %>
     <%= render "shared/form_errors", record: @market %>
 
     <div class="studio-composer__grid">
       <div class="studio-composer__main">
-        <section class="studio-composer__section" aria-labelledby="composer-clip-heading">
-          <h2 id="composer-clip-heading" class="studio-composer__section-title">Choose the moment</h2>
-
-          <div class="field">
-            <%= form.label :video_url, "Clip URL" %>
-            <%= form.text_field :video_url,
-                  placeholder: "https://example.com/clip.mp4…",
-                  inputmode: "url",
-                  maxlength: 500,
-                  value: (@market.clip.attached? ? "" : @market.video_url),
-                  spellcheck: false,
-                  autocomplete: "off",
-                  aria: { describedby: "clip-url-hint" },
-                  data: {
-                    studio_composer_target: "videoUrl",
-                    action: "input->studio-composer#queuePreview"
-                  } %>
-            <p class="hint" id="clip-url-hint">Paste a direct video link, or choose a file below. Ideally under 20 seconds.</p>
+        <section class="studio-composer__section" aria-label="Video">
+          <div class="studio-composer__record-actions">
+            <button type="button" class="btn btn--ghost" data-studio-composer-target="recordButton" data-action="studio-composer#recordVideo">Record video</button>
+            <span class="hint" data-studio-composer-target="recordStatus" aria-live="polite">Up to 60 seconds.</span>
           </div>
+
+          <%= form.hidden_field :video_url,
+                value: (@market.clip.attached? ? "" : @market.video_url),
+                data: {
+                  studio_composer_target: "videoUrl",
+                  action: "input->studio-composer#queuePreview"
+                } %>
 
           <%= form.file_field :clip, accept: "video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov", hidden: true,
                 data: { studio_composer_target: "fileInput", action: "change->studio-composer#selectFile" } %>
@@ -42,6 +32,7 @@
                 data: { studio_composer_target: "clipSignedId", url: (@market.video_url if @market.clip.attached?) } %>
 
           <%= form.hidden_field :freeze_at, data: { studio_composer_target: "freezeAt" } %>
+          <%= form.hidden_field :starts_at, data: { studio_composer_target: "startsAt" } %>
 
           <p class="hint studio-composer__preview-note" data-studio-composer-target="previewNote" aria-live="polite" hidden></p>
         </section>
@@ -56,10 +47,10 @@
                      muted
                      preload="metadata"
                      data-studio-composer-target="video"
-                     data-action="loadedmetadata->studio-composer#onVideoLoadedMetadata loadeddata->studio-composer#onVideoLoadedData timeupdate->studio-composer#onVideoTimeUpdate play->studio-composer#renderPlayback pause->studio-composer#renderPlayback ended->studio-composer#onVideoEnded error->studio-composer#onVideoError"></video>
+                     data-action="loadedmetadata->studio-composer#onVideoLoadedMetadata loadeddata->studio-composer#onVideoLoadedData durationchange->studio-composer#onVideoDurationChange seeked->studio-composer#onVideoDurationChange timeupdate->studio-composer#onVideoTimeUpdate play->studio-composer#renderPlayback pause->studio-composer#renderPlayback ended->studio-composer#onVideoEnded error->studio-composer#onVideoError"></video>
               <button type="button" class="studio-stage__empty" aria-label="Choose a video" data-action="studio-composer#chooseFile">
-                <%= ui_icon(:studio, width: 28, height: 28, class: "studio-stage__empty-icon") %>
-                <span class="studio-stage__empty-text" data-studio-composer-target="stageMessage" aria-live="polite">Drop a video here or choose from your device. MP4, WebM or MOV, up to 100 MB.</span>
+                <%= ui_icon(:clapperboard, width: 28, height: 28, "stroke-width": 2, class: "studio-stage__empty-icon") %>
+                <span class="studio-stage__empty-text" data-studio-composer-target="stageMessage" aria-live="polite">Drop a video</span>
               </button>
               <button type="button" class="studio-stage__video-toggle"
                       aria-label="Play clip"
@@ -88,52 +79,65 @@
             </div>
 
             <div class="studio-stage__deck">
+              <div class="studio-stage__timeline" data-studio-composer-target="timeline" data-action="wheel->studio-composer#scrollTimeline">
+                <div class="studio-stage__frames" data-studio-composer-target="frames" aria-hidden="true"></div>
+                <div class="studio-stage__veil" aria-hidden="true"></div>
+                <div class="studio-stage__playhead" aria-hidden="true"></div>
               <input type="range"
                      class="studio-stage__scrubber"
                      min="0" max="0" step="0.05" value="0"
                      aria-label="Scrub clip timeline"
                      data-studio-composer-target="scrubber"
                      data-action="input->studio-composer#scrub">
-              <span class="studio-stage__time" data-studio-composer-target="timeLabel">0:00.0 / 0:00.0</span>
-              <button type="button" class="btn btn--ghost btn--small studio-stage__action-btn"
-                      data-studio-composer-target="testFreezeButton"
-                      data-action="studio-composer#testFreeze">Test freeze</button>
-
+                <input type="range" class="studio-stage__bound studio-stage__bound--start" min="0" max="0" step="0.05" value="0" aria-label="Select clip start" aria-describedby="composer-start-time" data-studio-composer-target="startHandle" data-action="input->studio-composer#changeStart">
+                <input type="range" class="studio-stage__bound studio-stage__bound--end" min="0" max="0" step="0.05" value="0" aria-label="Select prediction cutoff" aria-describedby="composer-cutoff-time" data-studio-composer-target="endHandle" data-action="input->studio-composer#changeEnd">
+                <output id="composer-start-time" class="studio-stage__handle-time studio-stage__handle-time--start" data-studio-composer-target="startLabel">0:00.0</output>
+                <output id="composer-cutoff-time" class="studio-stage__handle-time studio-stage__handle-time--end" data-studio-composer-target="cutoffLabel">0:00.0</output>
+              </div>
               <p class="visually-hidden" data-studio-composer-target="announcement" aria-live="polite"></p>
             </div>
           </div>
-          <div class="studio-stage__file" data-studio-composer-target="fileDetails" hidden>
-            <span data-studio-composer-target="fileName"><%= @market.clip.filename if @market.clip.attached? %></span>
-            <button type="button" class="studio-composer__add" data-action="studio-composer#chooseFile">Change video</button>
+          <div class="studio-composer__submit">
+            <button type="button" class="btn btn--ghost studio-composer__change-video" data-action="studio-composer#chooseFile">Change video</button>
+            <button type="button" class="btn btn--ghost studio-composer__preview-button" aria-label="Preview as a viewer" title="Preview as a viewer" data-studio-composer-target="previewButton" data-action="studio-composer#previewFeed">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+            <%= form.submit "Publish market",
+                  class: "btn btn--primary studio-composer__publish",
+                  data: { studio_composer_target: "publishButton", turbo_submits_with: "Publishing…" } %>
           </div>
         </aside>
 
+        <div class="studio-composer__options">
         <section class="studio-composer__section" aria-labelledby="composer-outcomes-heading">
-          <h2 id="composer-outcomes-heading" class="studio-composer__section-title">Set up the prediction</h2>
-
-          <div class="field">
-            <div class="studio-composer__label-row">
+          <h2 id="composer-outcomes-heading" class="visually-hidden">Set up the prediction</h2>
+          <div class="studio-composer__ai-actions">
+            <button type="button" class="studio-composer__add" data-studio-composer-target="draftButton" data-action="studio-composer#draftWithAI"><%= ui_icon(:"bot-plus", "stroke-width": 2) %><span>Draft with AI</span></button>
+          </div>
+          <p class="hint" data-studio-composer-target="aiStatus" aria-live="polite"></p>
+          <div class="field studio-composer__question-field">
+            <div class="studio-composer__label-row visually-hidden">
               <%= form.label :question %>
               <span class="studio-composer__counter" data-studio-composer-target="questionCount" aria-hidden="true"><%= @market.question.to_s.length %> / 140</span>
             </div>
-            <%= form.text_area :question, rows: 2,
-                  placeholder: "Will she stick the landing?…",
+            <%= form.text_area :question, rows: 1, class: "studio-composer__question",
+                  placeholder: "What happens next?",
                   maxlength: 140, required: true, autocomplete: "off",
                   data: { studio_composer_target: "question", action: "input->studio-composer#updateCounters" } %>
           </div>
 
           <fieldset class="field">
-            <legend>Outcomes</legend>
-            <p class="hint" id="answer-hint">Write the possible endings. Select the circle beside the one that actually happens.</p>
+            <legend class="visually-hidden">Outcomes</legend>
+            <p class="visually-hidden" id="answer-hint">Write the possible endings. Select the circle beside the one that actually happens.</p>
             <div class="outcome-fields">
               <%= form.fields_for :outcomes do |outcome_form| %>
                 <div class="field studio-composer__outcome" data-studio-composer-target="outcomeRow">
-                  <%= outcome_form.label :label, "Outcome #{outcome_form.index + 1}" %>
+                  <%= outcome_form.label :label, "Outcome #{outcome_form.index + 1}", class: "visually-hidden" %>
                   <div class="studio-composer__outcome-control">
                   <%= outcome_form.text_field :label,
                         maxlength: 40,
                         autocomplete: "off",
-                        placeholder: [ "Sticks it…", "Wipes out…", "Bails before takeoff…", "Something wild…" ][outcome_form.index],
+                        placeholder: "Outcome #{outcome_form.index + 1}",
                         data: {
                           studio_composer_target: "outcomeInput",
                           action: "input->studio-composer#syncOutcomes"
@@ -150,44 +154,52 @@
               <% end %>
             </div>
             <button type="button" class="studio-composer__add" data-studio-composer-target="addOutcomeButton" data-action="studio-composer#addOutcome" hidden><span aria-hidden="true">+</span> Add outcome</button>
-            <p class="hint studio-composer__sealed-note"><%= ui_icon(:lock, width: 15, height: 15) %> Your selected answer stays hidden from viewers and settles the market after betting closes.</p>
           </fieldset>
         </section>
 
-        <section class="studio-composer__section" aria-labelledby="composer-timing-heading">
-          <h2 id="composer-timing-heading" class="studio-composer__section-title">Publish</h2>
+        <section class="studio-composer__section" aria-label="Betting settings">
+          <fieldset class="field studio-composer__duration-field">
+            <legend>Betting window</legend>
+            <% hours, minutes = @market.betting_window_minutes.to_i.divmod(60) %>
+            <div class="studio-composer__duration">
+              <label><%= number_field_tag "market[betting_hours]", hours, min: 0, max: 72, step: 1, required: true, inputmode: "numeric", data: { studio_composer_target: "durationHours" } %><span>Hours</span></label>
+              <label><%= number_field_tag "market[betting_minutes]", minutes, min: 0, max: 59, step: 1, required: true, inputmode: "numeric", data: { studio_composer_target: "durationMinutes" } %><span>Minutes</span></label>
+            </div>
+          </fieldset>
 
           <div class="field">
-            <%= form.label :betting_window_minutes, "Betting window" %>
-            <%= form.select :betting_window_minutes, Market::BETTING_WINDOWS %>
-            <p class="hint">Starts when you publish. You can close betting early from Studio.</p>
-          </div>
-
-          <div class="field">
-            <div class="studio-composer__label-row">
+            <div class="studio-composer__label-row visually-hidden">
               <%= form.label :description, "Context (optional)" %>
               <span class="studio-composer__counter" data-studio-composer-target="descriptionCount" aria-hidden="true">
                 <%= @market.description.to_s.length %> / 500
               </span>
             </div>
             <%= form.text_area :description,
-                  rows: 3,
+                  rows: 1, class: "studio-composer__context",
                   maxlength: 500,
                   autocomplete: "off",
-                  placeholder: "Add anything viewers should know before the clip plays…",
+                  placeholder: "Optional context",
                   data: {
                     studio_composer_target: "description",
                     action: "input->studio-composer#updateCounters"
                   } %>
           </div>
 
-          <div class="studio-composer__submit">
-            <%= form.submit "Publish market",
-                  class: "btn btn--primary",
-                  data: { turbo_submits_with: "Publishing…" } %>
-          </div>
         </section>
+        </div>
       </div>
     </div>
+    <dialog class="studio-feed-preview" aria-label="Preview as a viewer" data-studio-composer-target="feedPreview" data-action="click->studio-composer#dismissPreview cancel->studio-composer#closePreview">
+      <button type="button" class="studio-feed-preview__close btn btn--ghost" aria-label="Close preview" data-action="studio-composer#closePreview"><%= ui_icon(:close) %></button>
+      <div data-studio-composer-target="feedPreviewCard"></div>
+    </dialog>
+    <dialog class="studio-recorder" aria-label="Record video" data-studio-composer-target="recorderDialog" data-action="cancel->studio-composer#cancelRecording">
+      <video class="studio-recorder__video" autoplay muted playsinline aria-label="Live camera preview" data-studio-composer-target="recordingVideo"></video>
+      <div class="studio-recorder__controls">
+        <output class="studio-recorder__timer" data-studio-composer-target="recordingTimer" aria-label="Recording time">0:00 / 1:00</output>
+        <button type="button" class="btn btn--primary" data-action="studio-composer#stopRecording">Stop recording</button>
+        <button type="button" class="btn btn--ghost" data-action="studio-composer#cancelRecording">Cancel</button>
+      </div>
+    </dialog>
   <% end %>
 </div>

@@ -44,6 +44,29 @@ module Studio
       end
     end
 
+    def draft
+      render json: Markets::Draft.call(**clip_params)
+    rescue Markets::Draft::Unavailable
+      render json: { error: "AI drafting is unavailable. You can still finish the market manually." }, status: :service_unavailable
+    end
+
+    def review
+      render json: Markets::Draft.review(**clip_params, outcomes: Array(params[:outcomes]).first(Market::MAX_OUTCOMES).map(&:to_s),
+                                         answer: params[:answer].to_s, freeze_at: params[:freeze_at].to_f)
+    rescue Markets::Draft::Unavailable
+      render json: { error: "AI review is unavailable. Check the freeze point and answer manually." }, status: :service_unavailable
+    end
+
+    def preview
+      market = Current.user.created_markets.build(market_params.except(:video_url))
+      return head :unprocessable_entity unless market.outcomes.size.between?(Market::MIN_OUTCOMES, Market::MAX_OUTCOMES)
+      return head :unprocessable_entity unless Market::BETTING_WINDOW_RANGE.cover?(market.betting_window_minutes)
+
+      market.locks_at = market.betting_window_minutes.minutes.from_now
+      market.outcomes.each.with_index(1) { |outcome, index| outcome.id = -index }
+      render partial: "studio/markets/preview", locals: { market: }
+    end
+
     def lock
       result = Markets::Lock.call(market: @market)
       next_step = @market.sealed_winner ? "The sealed result will settle automatically." : "Declare the result once the play is over."
@@ -61,6 +84,15 @@ module Studio
     end
 
     private
+      def clip_params
+        frames = Array(params[:frames]).first(Markets::Draft::MAX_FRAMES).filter_map do |frame|
+          next unless frame.is_a?(ActionController::Parameters) || frame.is_a?(Hash)
+
+          { at: frame[:at].to_f, image: frame[:image].to_s }
+        end
+        { frames:, duration: params[:duration].to_f }
+      end
+
       def attach_uploaded_clip
         upload = params.dig(:market, :clip)
         signed_id = params.dig(:market, :clip_signed_id)
@@ -88,8 +120,14 @@ module Studio
       end
 
       def market_params
-        params.expect(market: [ :question, :description, :video_url, :freeze_at, :betting_window_minutes,
+        attributes = params.expect(market: [ :question, :description, :video_url, :starts_at, :freeze_at, :betting_window_minutes, :betting_hours, :betting_minutes,
                                 outcomes_attributes: [ [ :label ] ] ])
+        if attributes.key?(:betting_hours) || attributes.key?(:betting_minutes)
+          hours = Integer(attributes.delete(:betting_hours), exception: false)
+          minutes = Integer(attributes.delete(:betting_minutes), exception: false)
+          attributes[:betting_window_minutes] = hours&.between?(0, 72) && minutes&.between?(0, 59) ? hours * 60 + minutes : 0
+        end
+        attributes
       end
 
       def sealed_answer_label

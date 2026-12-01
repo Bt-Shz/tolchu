@@ -1,0 +1,89 @@
+- generic [active] [ref=f5e1]:
+  - generic:
+    - link "Skip to content" [ref=f5e2] [cursor=pointer]:
+      - /url: "#main"
+    - navigation "Main" [ref=f5e3]:
+      - link "Tolchu home" [ref=f5e4] [cursor=pointer]:
+        - /url: /
+        - generic [aria-hidden] [ref=f5e5]: T
+        - generic [aria-hidden] [ref=f5e9]: lchu
+      - link "Watch" [ref=f5e10] [cursor=pointer]:
+        - /url: /
+      - link "Create" [ref=f5e15] [cursor=pointer]:
+        - /url: /studio/markets/new
+      - link "Studio" [ref=f5e20] [cursor=pointer]:
+        - /url: /studio/markets
+      - generic [ref=f5e25]:
+        - 'link "Open Wallet, available balance: 1,004 credits" [ref=f5e26] [cursor=pointer]':
+          - /url: /wallet
+          - generic [ref=f5e30]:
+            - generic [ref=f5e31]: "Open Wallet, available balance:"
+            - generic [ref=f5e32]: 1,004
+            - generic [ref=f5e33]: credits
+        - button "Open account menu" [ref=f5e34] [cursor=pointer]:
+          - generic [ref=f5e38]: Account
+  - main [ref=f5e39]:
+    - generic [ref=f5e43]:
+      - region "Video" [ref=f5e44]:
+        - generic [ref=f5e45]:
+          - button "Record video" [ref=f5e46] [cursor=pointer]
+          - generic [ref=f5e47]: Up to 60 seconds.
+      - complementary "Clip preview and freeze point" [ref=f5e48]:
+        - generic [ref=f5e50]:
+          - generic "Clip preview" [ref=f5e51]
+          - button "Choose a video" [ref=f5e52] [cursor=pointer]:
+            - generic [ref=f5e56]: Drop a video here or choose from your device. MP4, WebM or MOV, up to 100 MB.
+      - generic [ref=f5e57]:
+        - region "Set up the prediction" [ref=f5e58]:
+          - heading "Set up the prediction" [level=2] [ref=f5e59]
+          - generic [ref=f5e60]:
+            - generic [ref=f5e61]:
+              - generic [ref=f5e62]: Question
+              - generic [aria-hidden] [ref=f5e63]: 0 / 140
+            - textbox "Question" [ref=f5e64]:
+              - /placeholder: What happens next?
+          - group "Outcomes" [ref=f5e65]:
+            - paragraph [ref=f5e67]: Write the possible endings. Select the circle beside the one that actually happens.
+            - generic [ref=f5e68]:
+              - generic [ref=f5e69]:
+                - generic [ref=f5e70]: Outcome 1
+                - generic [ref=f5e71]:
+                  - textbox "Outcome 1" [ref=f5e72]
+                  - generic "Seal this answer" [ref=f5e73] [cursor=pointer]:
+                    - radio "Seal Outcome 1 as answer" [disabled] [ref=f5e74]
+              - generic [ref=f5e75]:
+                - generic [ref=f5e76]: Outcome 2
+                - generic [ref=f5e77]:
+                  - textbox "Outcome 2" [ref=f5e78]
+                  - generic "Seal this answer" [ref=f5e79] [cursor=pointer]:
+                    - radio "Seal Outcome 2 as answer" [disabled] [ref=f5e80]
+            - button "Add outcome" [ref=f5e81] [cursor=pointer]:
+              - generic [aria-hidden] [ref=f5e82]: +
+              - text: Add outcome
+            - paragraph [ref=f5e83]: Select what happens. Your answer stays hidden until betting closes.
+            - generic [ref=f5e87]:
+              - button "Draft with AI" [disabled] [ref=f5e88]
+              - button "Check cutoff with AI" [disabled] [ref=f5e89]
+            - paragraph [ref=f5e90]: AI drafting is unavailable. You can set up the market yourself.
+        - region "Publish" [ref=f5e91]:
+          - heading "Publish" [level=2] [ref=f5e92]
+          - generic [ref=f5e93]:
+            - generic [ref=f5e94]: Betting window
+            - combobox "Betting window" [ref=f5e95]:
+              - option "1 minute"
+              - option "5 minutes"
+              - option "15 minutes" [selected]
+              - option "1 hour"
+              - option "6 hours"
+              - option "24 hours"
+              - option "3 days"
+            - paragraph [ref=f5e96]: Starts when you publish. You can close betting early from Studio.
+          - generic [ref=f5e97]:
+            - generic [ref=f5e98]:
+              - generic [ref=f5e99]: Context (optional)
+              - generic [aria-hidden] [ref=f5e100]: 0 / 500
+            - textbox "Context (optional)" [ref=f5e101]:
+              - /placeholder: Add anything viewers should know before the clip plays…
+          - generic [ref=f5e102]:
+            - button "Preview as a viewer" [ref=f5e103] [cursor=pointer]
+            - button "Publish market" [ref=f5e107] [cursor=pointer]

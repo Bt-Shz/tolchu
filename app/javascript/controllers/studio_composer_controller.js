@@ -1,18 +1,22 @@
 import { Controller } from "@hotwired/stimulus"
 
 const PREVIEW_DEBOUNCE_MS = 300
-const DEFAULT_STAGE_MESSAGE = "Drop a video here or choose from your device. MP4, WebM or MOV, up to 100 MB."
+const DEFAULT_STAGE_MESSAGE = "Drop a video"
 const PREVIEW_ERROR_MESSAGE = "Preview unavailable from this link. You can still publish if the file plays in browsers."
 
 export default class extends Controller {
   static targets = [
     "question", "questionCount", "description", "descriptionCount",
     "videoUrl", "freezeAt", "outcomeInput", "outcomeRow", "answerRadio", "addOutcomeButton",
-    "stage", "video", "stageMessage", "scrubber", "timeLabel",
+    "stage", "video", "stageMessage", "scrubber",
     "player", "playButton", "muteButton", "fullscreenButton",
-    "testFreezeButton", "announcement", "previewNote",
-    "fileInput", "clipSignedId", "fileDetails", "fileName"
+    "announcement", "previewNote",
+    "fileInput", "clipSignedId",
+    "timeline", "frames", "cutoffLabel", "feedPreview", "feedPreviewCard", "previewButton",
+    "draftButton", "aiStatus", "startsAt", "startHandle", "endHandle", "startLabel",
+    "recordButton", "recordStatus", "recorderDialog", "recordingVideo", "recordingTimer", "publishButton", "durationHours", "durationMinutes"
   ]
+  static values = { previewUrl: String, draftUrl: String, reviewUrl: String }
 
   connect() {
     this.dirty = false
@@ -26,6 +30,12 @@ export default class extends Controller {
     this.freezeSeekHandler = null
     this.freezeTestArmed = false
     this.freezeTestPoint = null
+    this.captureRun = 0
+    this.requestController = new AbortController()
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+      this.recordButtonTarget.disabled = true
+      this.recordStatusTarget.textContent = "Camera recording is unavailable in this browser. Choose a video instead."
+    }
 
     this.initializeOutcomes()
     this.syncOutcomes()
@@ -47,6 +57,10 @@ export default class extends Controller {
   }
 
   disconnect() {
+    this.cancelRecording()
+    this.requestController.abort()
+    this.cancelCapture()
+    this.closePreview()
     clearTimeout(this.urlDebounceTimer)
     this.urlDebounceTimer = null
     this.stopFreezeWatch()
@@ -63,6 +77,21 @@ export default class extends Controller {
 
   markDirty() {
     this.dirty = true
+    this.updatePublishState()
+  }
+
+  updatePublishState() {
+    if (!this.hasPublishButtonTarget) return
+    const labels = this.outcomeInputTargets.map((input) => input.value.trim()).filter(Boolean)
+    const selected = this.answerRadioTargets.findIndex((radio) => radio.checked && !radio.disabled)
+    const fieldsValid = Array.from(this.element.elements).every((field) => !field.willValidate || field.validity.valid)
+    const duration = Number(this.durationHoursTarget.value) * 60 + Number(this.durationMinutesTarget.value)
+    const ready = this.stageTarget.classList.contains("is-loaded") && fieldsValid &&
+      this.questionTarget.value.trim().length > 0 && labels.length >= 2 &&
+      new Set(labels.map((label) => label.toLowerCase())).size === labels.length &&
+      selected >= 0 && this.outcomeInputTargets[selected].value.trim() &&
+      this.startTime() < this.parsedFreezeAt() && duration >= 1 && duration <= 4320
+    this.publishButtonTarget.classList.toggle("is-ready", Boolean(ready))
   }
 
   handleSubmit() {
@@ -90,6 +119,10 @@ export default class extends Controller {
   }
 
   handleBeforeCache = () => {
+    this.cancelRecording()
+    this.requestController.abort()
+    this.cancelCapture()
+    this.closePreview()
     clearTimeout(this.urlDebounceTimer)
     this.urlDebounceTimer = null
     this.stopFreezeWatch()
@@ -119,6 +152,7 @@ export default class extends Controller {
     if (this.hasAddOutcomeButtonTarget) {
       this.addOutcomeButtonTarget.hidden = !this.outcomeRowTargets.some((row) => row.hidden)
     }
+    this.updatePublishState()
   }
 
   addOutcome() {
@@ -132,12 +166,16 @@ export default class extends Controller {
   updateCounters() {
     if (this.hasQuestionTarget && this.hasQuestionCountTarget) {
       const length = this.questionTarget.value.length
+      this.questionTarget.style.height = "auto"
+      this.questionTarget.style.height = `${this.questionTarget.scrollHeight}px`
       this.questionCountTarget.textContent = `${length} / 140`
       this.questionCountTarget.classList.toggle("is-near-limit", length >= 120)
     }
 
     if (this.hasDescriptionTarget && this.hasDescriptionCountTarget) {
       const length = this.descriptionTarget.value.length
+      this.descriptionTarget.style.height = "auto"
+      this.descriptionTarget.style.height = `${this.descriptionTarget.scrollHeight}px`
       this.descriptionCountTarget.textContent = `${length} / 500`
       this.descriptionCountTarget.classList.toggle("is-near-limit", length >= 450)
     }
@@ -157,8 +195,6 @@ export default class extends Controller {
     const file = this.fileInputTarget.files[0]
     if (file && !this.localPreviewUrl) this.localPreviewUrl = URL.createObjectURL(file)
     const url = this.localPreviewUrl || this.videoUrlTarget.value.trim() || (this.clipSignedIdTarget.value && this.clipSignedIdTarget.dataset.url)
-    this.fileDetailsTarget.hidden = !file && !this.clipSignedIdTarget.value
-    if (file) this.fileNameTarget.textContent = file.name
     if (!file && !this.isPreviewableUrl(url)) {
       this.resetPreview()
       return
@@ -167,6 +203,9 @@ export default class extends Controller {
     if (url === this.loadedUrl && this.stageTarget.classList.contains("is-loaded")) return
 
     this.loadedUrl = url
+    this.cancelCapture()
+    this.framesTarget.replaceChildren()
+    this.capturedFrames = null
     this.cancelFreezeTest()
     this.stageTarget.classList.remove("is-loaded", "has-error", "is-frozen")
     this.stageMessageTarget.textContent = "Loading clip preview…"
@@ -181,6 +220,106 @@ export default class extends Controller {
 
   chooseFile() {
     this.fileInputTarget.click()
+  }
+
+  async recordVideo() {
+    if (this.recordingSession) return
+    const session = { chunks: [], cancelled: false, initialDirty: this.dirty }
+    this.recordingSession = session
+    this.recordButtonTarget.disabled = true
+    this.recordStatusTarget.textContent = "Allow camera and microphone access to record."
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: true })
+      if (session !== this.recordingSession) {
+        stream.getTracks().forEach((track) => track.stop())
+        return
+      }
+      session.stream = stream
+      const type = ["video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"].find((value) => MediaRecorder.isTypeSupported(value))
+      if (!type) throw new Error("unsupported")
+      session.recorder = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 2500000 })
+      session.recorder.ondataavailable = (event) => {
+        if (event.data.size) session.chunks.push(event.data)
+        if (session.chunks.reduce((size, chunk) => size + chunk.size, 0) >= 95 * 1024 * 1024) this.stopRecording()
+      }
+      session.recorder.onerror = () => {
+        this.cancelRecording()
+        this.recordStatusTarget.textContent = "Recording failed. Try again, or choose a video from your device."
+      }
+      session.recorder.onstop = () => this.finishRecording(session)
+      stream.getVideoTracks().forEach((track) => track.addEventListener("ended", () => {
+        if (this.recordingSession === session) this.stopRecording()
+      }, { once: true }))
+      this.videoTarget.pause()
+      this.recordingVideoTarget.srcObject = stream
+      this.recordingVideoTarget.play().catch(() => {})
+      this.recordingTimerTarget.textContent = "0:00 / 1:00"
+      this.recorderDialogTarget.showModal()
+      session.recorder.start(1000)
+      this.markDirty()
+      session.startedAt = performance.now()
+      session.timer = setInterval(() => {
+        const seconds = Math.min(60, Math.floor((performance.now() - session.startedAt) / 1000))
+        this.recordingTimerTarget.textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")} / 1:00`
+      }, 250)
+      session.limit = setTimeout(() => this.stopRecording(), 60000)
+      this.recordStatusTarget.textContent = "Recording… Stop when your clip is ready."
+    } catch (error) {
+      if (session !== this.recordingSession) return
+      this.cancelRecording()
+      this.recordStatusTarget.textContent = error.name === "NotAllowedError" || error.name === "SecurityError"
+        ? "Camera or microphone access was blocked. Allow access in your browser, then try again."
+        : error.name === "NotFoundError" || error.name === "NotReadableError"
+          ? "Camera or microphone unavailable. Check your device, or choose a video instead."
+          : "Recording is unavailable. Try again, or choose a video from your device."
+    }
+  }
+
+  stopRecording() {
+    const session = this.recordingSession
+    if (!session?.recorder || session.recorder.state === "inactive") return
+    clearInterval(session.timer)
+    clearTimeout(session.limit)
+    session.recorder.stop()
+    session.stream.getTracks().forEach((track) => track.stop())
+    this.recordStatusTarget.textContent = "Preparing your recording…"
+  }
+
+  finishRecording(session) {
+    if (session.cancelled || this.recordingSession !== session) return
+    const type = session.recorder.mimeType.split(";")[0]
+    const blob = new Blob(session.chunks, { type })
+    this.releaseRecording(session)
+    if (!blob.size) {
+      this.recordStatusTarget.textContent = "No video was recorded. Try recording again."
+      return
+    }
+    const transfer = new DataTransfer()
+    transfer.items.add(new File([blob], `recording-${Date.now()}.${type === "video/mp4" ? "mp4" : "webm"}`, { type }))
+    this.fileInputTarget.files = transfer.files
+    this.selectFile()
+    this.recordStatusTarget.textContent = "Up to 60 seconds."
+  }
+
+  releaseRecording(session) {
+    clearInterval(session.timer)
+    clearTimeout(session.limit)
+    session.stream?.getTracks().forEach((track) => track.stop())
+    this.recordingVideoTarget.srcObject = null
+    this.recorderDialogTarget.close()
+    this.recordingSession = null
+    this.recordButtonTarget.disabled = false
+  }
+
+  cancelRecording(event) {
+    event?.preventDefault()
+    const session = this.recordingSession
+    if (!session) return
+    session.cancelled = true
+    if (session.recorder && session.recorder.state !== "inactive") session.recorder.stop()
+    this.releaseRecording(session)
+    this.dirty = session.initialDirty
+    this.recordStatusTarget.textContent = "Recording cancelled. Your previous video was kept."
   }
 
   selectFile() {
@@ -198,6 +337,7 @@ export default class extends Controller {
     this.clipSignedIdTarget.value = ""
     this.videoUrlTarget.value = ""
     this.freezeAtTarget.value = "0"
+    this.startsAtTarget.value = "0"
     this.markDirty()
     this.loadPreview()
   }
@@ -231,29 +371,44 @@ export default class extends Controller {
 
   onVideoLoadedMetadata() {
     const video = this.videoTarget
+    // MediaRecorder WebM files can omit duration metadata; seek to discover their end.
+    if (this.loadedUrl && video.duration === Infinity && !this.findingRecordedDuration) {
+      this.findingRecordedDuration = true
+      video.currentTime = 1e10
+      return
+    }
     if (!this.loadedUrl || !Number.isFinite(video.duration) || video.duration <= 0) return
+    this.findingRecordedDuration = false
 
     this.stageTarget.classList.add("is-loaded")
     this.stageTarget.classList.remove("has-error", "is-frozen")
     this.clearPreviewNote()
 
     if (this.hasScrubberTarget) {
-      const margin = Math.min(0.1, video.duration / 2)
-      this.scrubberTarget.min = String(margin)
-      this.scrubberTarget.max = String(video.duration - margin)
+      this.scrubberTarget.min = "0"
+      this.scrubberTarget.max = String(video.duration)
+      this.startHandleTarget.max = String(video.duration)
+      this.endHandleTarget.max = String(video.duration)
       if (this.parsedFreezeAt() > 0) {
         this.freezeAtTarget.value = String(this.clampFreezePoint(this.parsedFreezeAt()))
       }
       this.scrubberTarget.value = String(this.effectiveFreezePoint())
+      this.freezeAtTarget.value = String(this.effectiveFreezePoint())
+      this.startsAtTarget.value = String(Math.max(0, Math.min(Number(this.startsAtTarget.value) || 0, this.parsedFreezeAt() - 0.05)))
       video.currentTime = this.effectiveFreezePoint()
     }
 
     this.updateTimeUI()
     this.renderPlayback()
+    this.captureFrames().catch(() => {})
   }
 
   onVideoLoadedData() {
     this.updateTimeUI()
+  }
+
+  onVideoDurationChange() {
+    if (this.findingRecordedDuration && Number.isFinite(this.videoTarget.duration)) this.onVideoLoadedMetadata()
   }
 
   onVideoTimeUpdate() {
@@ -296,11 +451,9 @@ export default class extends Controller {
 
     const nextTime = Number.parseFloat(this.scrubberTarget.value)
     if (Number.isFinite(nextTime)) {
-      const point = this.clampFreezePoint(nextTime)
+      const point = Math.max(0, Math.min(this.videoTarget.duration, nextTime))
       this.videoTarget.currentTime = point
       this.scrubberTarget.value = String(point)
-      if (this.hasFreezeAtTarget) this.freezeAtTarget.value = String(point)
-      this.markDirty()
     }
     this.updateTimeUI()
     this.renderPlayback()
@@ -314,11 +467,19 @@ export default class extends Controller {
 
     const video = this.videoTarget
     if (video.paused || video.ended) {
-      if (video.ended) video.currentTime = 0
-      video.play().catch(() => this.renderPlayback())
+      if (video.ended || video.currentTime >= video.duration - 0.05 || Math.abs(video.currentTime - this.parsedFreezeAt()) <= 0.05 || video.currentTime < this.startTime()) video.currentTime = this.startTime()
+      if (video.currentTime < this.parsedFreezeAt()) {
+        this.testingFreeze = true
+        this.freezeTestPoint = this.parsedFreezeAt()
+        this.freezeTestArmed = true
+        this.startFreezeWatch()
+      }
+      video.play().catch(() => {
+        this.cancelFreezeTest()
+        this.renderPlayback()
+      })
     } else {
       video.pause()
-      this.saveFreezePoint(this.clampFreezePoint(video.currentTime))
     }
     this.renderPlayback()
   }
@@ -334,7 +495,7 @@ export default class extends Controller {
 
     const video = this.videoTarget
     if (!Number.isFinite(video.duration) || video.duration <= 0) return
-    const point = this.testingFreeze ? this.freezeTestPoint : this.clampFreezePoint(video.currentTime)
+    const point = this.testingFreeze ? this.freezeTestPoint : this.clampFreezePoint(this.parsedFreezeAt())
     this.cancelFreezeTest()
     const run = this.freezeTestRun
     video.pause()
@@ -346,7 +507,7 @@ export default class extends Controller {
 
     // Seeking is asynchronous; frames from before the rewind must not finish this test.
     const start = () => {
-      if (run !== this.freezeTestRun || !this.testingFreeze || video.seeking || video.currentTime > 0.05) return
+      if (run !== this.freezeTestRun || !this.testingFreeze || video.seeking || Math.abs(video.currentTime - this.startTime()) > 0.05) return
       video.removeEventListener("seeked", start)
       this.freezeSeekHandler = null
       this.freezeTestArmed = true
@@ -359,7 +520,7 @@ export default class extends Controller {
     }
     this.freezeSeekHandler = start
     video.addEventListener("seeked", start)
-    video.currentTime = 0
+    video.currentTime = this.startTime()
     start()
     this.renderPlayback()
     this.announce(`Testing freeze at ${point.toFixed(1)}s`)
@@ -367,6 +528,8 @@ export default class extends Controller {
 
   saveFreezePoint(point) {
     if (this.hasFreezeAtTarget) this.freezeAtTarget.value = String(point)
+    if (this.hasScrubberTarget) this.scrubberTarget.value = String(point)
+    this.updateTimeUI()
     this.markDirty()
   }
 
@@ -429,10 +592,227 @@ export default class extends Controller {
   }
 
   updateTimeUI() {
-    if (!this.hasTimeLabelTarget || !this.hasVideoTarget) return
+    if (!this.hasVideoTarget) return
     const current = this.videoTarget.currentTime || 0
     const duration = Number.isFinite(this.videoTarget.duration) ? this.videoTarget.duration : 0
-    this.timeLabelTarget.textContent = `${this.formatTime(current)} / ${this.formatTime(duration)}`
+    if (this.hasTimelineTarget) {
+      this.timelineTarget.style.setProperty("--cutoff", `${duration ? this.parsedFreezeAt() / duration * 100 : 0}%`)
+      this.timelineTarget.style.setProperty("--start", `${duration ? this.startTime() / duration * 100 : 0}%`)
+      this.timelineTarget.style.setProperty("--playhead", `${duration ? current / duration * 100 : 0}%`)
+      this.cutoffLabelTarget.textContent = this.formatTime(this.parsedFreezeAt())
+      this.startLabelTarget.textContent = this.formatTime(this.startTime())
+      this.startHandleTarget.value = String(this.startTime())
+      this.endHandleTarget.value = String(this.parsedFreezeAt())
+      this.startHandleTarget.setAttribute("aria-valuetext", `Start at ${this.formatTime(this.startTime())}`)
+      this.endHandleTarget.setAttribute("aria-valuetext", `Cutoff at ${this.formatTime(this.parsedFreezeAt())}`)
+    }
+    this.updatePublishState()
+  }
+
+  snapCutoff() {
+    if (!this.stageTarget.classList.contains("is-loaded")) return
+    this.cancelFreezeTest()
+    this.videoTarget.pause()
+    this.stageTarget.classList.remove("is-frozen")
+    this.saveFreezePoint(this.clampFreezePoint(this.videoTarget.currentTime))
+  }
+
+  startTime() { return Number(this.startsAtTarget.value) || 0 }
+
+  changeStart() {
+    const start = Math.max(0, Math.min(Number(this.startHandleTarget.value), this.parsedFreezeAt() - 0.05))
+    this.cancelFreezeTest()
+    this.videoTarget.pause()
+    this.stageTarget.classList.remove("is-frozen")
+    this.startsAtTarget.value = String(start)
+    this.videoTarget.currentTime = start
+    this.markDirty()
+    this.updateTimeUI()
+  }
+
+  changeEnd() {
+    this.cancelFreezeTest()
+    this.videoTarget.pause()
+    this.stageTarget.classList.remove("is-frozen")
+    this.saveFreezePoint(this.clampFreezePoint(Number(this.endHandleTarget.value)))
+    this.videoTarget.currentTime = this.parsedFreezeAt()
+  }
+
+  scrollTimeline(event) {
+    if (!this.stageTarget.classList.contains("is-loaded")) return
+    event.preventDefault()
+    this.scrubberTarget.value = String(Math.max(0, Math.min(this.videoTarget.duration, this.videoTarget.currentTime + (event.deltaX || event.deltaY) * 0.01)))
+    this.scrub()
+  }
+
+  cancelCapture() {
+    this.captureRun += 1
+    this.capturePromise = null
+    this.captureController?.abort()
+    if (this.captureVideo) {
+      this.captureVideo.removeAttribute("src")
+      this.captureVideo.load()
+      this.captureVideo = null
+    }
+  }
+
+  async captureFrames() {
+    if (this.capturedFrames) return this.capturedFrames
+    if (this.capturePromise) return this.capturePromise
+    const run = this.captureRun
+    const promise = this.grabFrames(run)
+    this.capturePromise = promise
+    try { return await promise } finally {
+      if (this.capturePromise === promise) this.capturePromise = null
+    }
+  }
+
+  async grabFrames(run) {
+    const video = document.createElement("video")
+    this.captureVideo = video
+    const controller = new AbortController()
+    this.captureController = controller
+    const waitFor = (name) => new Promise((resolve, reject) => {
+      const cleanup = () => {
+        clearTimeout(timeout)
+        video.removeEventListener(name, done)
+        video.removeEventListener("error", fail)
+        controller.signal.removeEventListener("abort", fail)
+      }
+      const done = () => { cleanup(); resolve() }
+      const fail = () => { cleanup(); reject(new Error("Frame capture unavailable")) }
+      const timeout = setTimeout(fail, 10000)
+      video.addEventListener(name, done, { once: true })
+      video.addEventListener("error", fail, { once: true })
+      controller.signal.addEventListener("abort", fail, { once: true })
+    })
+    video.muted = true
+    video.preload = "auto"
+    const loaded = waitFor("loadeddata")
+    video.src = this.videoTarget.currentSrc || this.loadedUrl
+    video.load()
+    try {
+      await loaded
+      const canvas = document.createElement("canvas")
+      canvas.width = 240
+      canvas.height = Math.max(1, Math.round(240 * video.videoHeight / video.videoWidth))
+      const context = canvas.getContext("2d")
+      const frames = []
+      for (let index = 0; index < 10; index += 1) {
+        if (run !== this.captureRun) throw new Error("Clip changed")
+        const duration = this.videoTarget.duration
+        const at = Math.min(duration * (index + 0.5) / 10, duration - 0.01)
+        const sought = waitFor("seeked")
+        video.currentTime = at
+        await sought
+        context.drawImage(video, 0, 0, canvas.width, canvas.height)
+        const image = canvas.toDataURL("image/jpeg", 0.65)
+        const thumb = document.createElement("img")
+        thumb.src = image
+        thumb.alt = ""
+        this.framesTarget.append(thumb)
+        frames.push({ at, image: image.split(",")[1] })
+      }
+      this.capturedFrames = frames
+      return frames
+    } finally {
+      video.removeAttribute("src")
+      video.load()
+      if (this.captureVideo === video) this.captureVideo = null
+    }
+  }
+
+  async requestAI(review) {
+    if (this.aiBusy) return
+    if (!this.stageTarget.classList.contains("is-loaded")) {
+      this.aiStatusTarget.textContent = "Choose a video first."
+      return
+    }
+    if (!review && (this.questionTarget.value.trim() || this.outcomeInputTargets.some((input) => input.value.trim())) &&
+        !window.confirm("Replace your question and outcomes with an AI draft?")) return
+    const answer = this.answerRadioTargets.findIndex((radio) => radio.checked)
+    if (review && answer < 0) {
+      this.aiStatusTarget.textContent = "Select the answer before checking the cutoff."
+      return
+    }
+    this.aiBusy = true
+    this.draftButtonTarget.disabled = true
+    this.aiStatusTarget.textContent = review ? "Checking the cutoff…" : "Drafting from your clip…"
+    const source = this.loadedUrl
+    const editorState = () => JSON.stringify([this.questionTarget.value, this.outcomeInputTargets.map((input) => input.value), this.answerRadioTargets.map((radio) => radio.checked), this.freezeAtTarget.value, this.startsAtTarget.value])
+    const originalState = editorState()
+    try {
+      const frames = await this.captureFrames()
+      const body = { duration: this.videoTarget.duration, frames }
+      if (review) Object.assign(body, { freeze_at: this.parsedFreezeAt(), outcomes: this.outcomeInputTargets.map((input) => input.value), answer: this.outcomeInputTargets[answer].value })
+      const response = await fetch(review ? this.reviewUrlValue : this.draftUrlValue, {
+        method: "POST", body: JSON.stringify(body), signal: this.requestController.signal,
+        headers: { "Content-Type": "application/json", Accept: "application/json", "X-CSRF-Token": document.querySelector('meta[name="csrf-token"]')?.content }
+      })
+      if (!response.ok) throw new Error("AI unavailable")
+      const result = await response.json()
+      if (source !== this.loadedUrl) return
+      if (editorState() !== originalState) {
+        this.aiStatusTarget.textContent = "Your changes were kept. Run AI again to use the current draft."
+        return
+      }
+      this.saveFreezePoint(this.clampFreezePoint(result.freeze_at))
+      this.videoTarget.currentTime = this.parsedFreezeAt()
+      if (!review) {
+        this.questionTarget.value = result.question
+        this.outcomeInputTargets.forEach((input, index) => {
+          input.value = result.outcomes[index] || ""
+          this.outcomeRowTargets[index].hidden = index > 1 && !input.value
+          this.answerRadioTargets[index].checked = index === result.answer
+        })
+        this.syncOutcomes()
+        this.updateCounters()
+      }
+      this.aiStatusTarget.textContent = review ? "Cutoff checked. Review it before publishing." : "Draft ready. Check the question, outcomes and sealed answer before publishing."
+    } catch {
+      this.aiStatusTarget.textContent = "AI unavailable. Try again later."
+    } finally {
+      this.aiBusy = false
+      this.draftButtonTarget.disabled = false
+    }
+  }
+
+  draftWithAI() { return this.requestAI(false) }
+  reviewWithAI() { return this.requestAI(true) }
+
+  async previewFeed() {
+    if (!this.stageTarget.classList.contains("is-loaded")) return this.chooseFile()
+    this.previewButtonTarget.disabled = true
+    try {
+      const data = new FormData(this.element)
+      data.delete("market[clip]")
+      const response = await fetch(this.previewUrlValue, {
+        method: "POST", body: data, signal: this.requestController.signal,
+        headers: { Accept: "text/html", "X-CSRF-Token": document.querySelector('meta[name="csrf-token"]')?.content }
+      })
+      if (!response.ok) throw new Error("Preview unavailable")
+      const template = document.createElement("template")
+      template.innerHTML = await response.text()
+      const video = template.content.querySelector("video")
+      if (video) video.src = this.videoTarget.currentSrc
+      this.videoTarget.pause()
+      this.feedPreviewCardTarget.replaceChildren(template.content)
+      this.feedPreviewTarget.showModal()
+    } catch {
+      this.showPreviewNote("Preview unavailable. Check your question and outcomes, then try again.")
+    } finally {
+      this.previewButtonTarget.disabled = false
+    }
+  }
+
+  dismissPreview(event) {
+    if (event.target === this.feedPreviewTarget) this.closePreview()
+  }
+
+  closePreview() {
+    if (!this.hasFeedPreviewTarget) return
+    this.feedPreviewTarget.close()
+    this.feedPreviewCardTarget.replaceChildren()
   }
 
   startFreezeWatch() {
@@ -486,8 +866,8 @@ export default class extends Controller {
 
   clampFreezePoint(time) {
     const duration = this.videoTarget.duration
-    const margin = Math.min(0.1, duration / 2)
-    return Math.min(duration - margin, Math.max(margin, Math.round(time * 100) / 100))
+    const margin = Math.min(0.05, duration / 2)
+    return Math.min(duration - margin, Math.max(this.startTime() + margin, Math.round(time * 100) / 100))
   }
 
   parsedFreezeAt() {
@@ -503,6 +883,9 @@ export default class extends Controller {
   }
 
   resetPreview() {
+    this.cancelCapture()
+    this.capturedFrames = null
+    this.framesTarget.replaceChildren()
     this.teardownVideo()
     if (this.hasStageTarget) {
       this.stageTarget.classList.remove("is-loaded", "has-error", "is-frozen")
@@ -515,6 +898,7 @@ export default class extends Controller {
   }
 
   teardownVideo() {
+    this.findingRecordedDuration = false
     this.loadedUrl = null
     this.releaseLocalPreview()
     this.cancelFreezeTest()

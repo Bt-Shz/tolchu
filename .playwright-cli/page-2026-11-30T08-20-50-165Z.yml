@@ -1,0 +1,10 @@
+- main [ref=e2]:
+  - generic [ref=e4]:
+    - article [ref=e5]:
+      - generic [ref=e6]: First clip
+      - generic [ref=e7]: Question
+      - generic [ref=e8]:
+        - text: Predictions
+        - spinbutton [ref=e9]: "10"
+    - article [ref=e10]:
+      - generic [ref=e11]: Second clip

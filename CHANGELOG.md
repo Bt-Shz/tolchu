@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Expand the desktop clip editor to the available viewport, space recording controls clear of the video, and align compact mobile actions; use quieter recording controls and lavender secondary actions.
+- Enter a custom betting window in hours and minutes, from 1 minute to 72 hours, instead of choosing a preset; simplify the creation form’s section dividers.
+- Keep Studio’s local styling and publishing controls while adding a two-column clip editor, minimal inline question/outcomes, camera recording, separate start/cutoff handles and seeking, feed preview and optional AI drafting/review; compact the desktop rail, center Create in mobile navigation and use a wallet balance icon.
 - Choose videos from your device or drop them onto the Studio preview; publish uploaded clips through Rails file storage while retaining URL-based clips.
 - Make “Test freeze” capture the displayed frame, wait for rewinding before testing, ignore stale playback callbacks and return to the exact selected time; pausing the preview now saves that frame.
 - Place the creator’s “asks” attribution above the question in feed players.

@@ -6,7 +6,7 @@ Feature: Post a market from a clip
   Background:
     Given I am signed in as "StuntLab"
     And I am on my studio
-    When I follow "New market"
+    When I follow "Create"
 
   Scenario: Publishing a market
     When I fill in the market form with:
@@ -16,7 +16,9 @@ Feature: Post a market from a clip
       | Outcome 2                    | Wipes out                        |
       | Outcome 3                    | Bails before takeoff             |
     And I seal outcome 1 as the answer
-    And I select "15 minutes" from "Betting window"
+    And I fill in the market form with:
+      | Hours   | 0  |
+      | Minutes | 15 |
     And I press "Publish market"
     Then I should see "Your market is live! Betting closes 15 minutes from now."
     And my studio should list "Will she stick the landing?" as "Live"

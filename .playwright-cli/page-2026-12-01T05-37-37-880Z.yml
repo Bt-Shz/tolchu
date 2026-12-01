@@ -1,0 +1,96 @@
+- generic [active] [ref=f3e1]:
+  - generic:
+    - link "Skip to content" [ref=f3e2] [cursor=pointer]:
+      - /url: "#main"
+    - navigation "Main" [ref=f3e3]:
+      - link "Tolchu home" [ref=f3e4] [cursor=pointer]:
+        - /url: /
+        - generic [aria-hidden] [ref=f3e5]: T
+        - generic [aria-hidden] [ref=f3e9]: lchu
+      - link "Watch" [ref=f3e10] [cursor=pointer]:
+        - /url: /
+      - link "Studio" [ref=f3e15] [cursor=pointer]:
+        - /url: /studio/markets
+      - generic [ref=f3e20]:
+        - 'link "Open Wallet, available balance: 1,004 credits" [ref=f3e21] [cursor=pointer]':
+          - /url: /wallet
+          - generic [ref=f3e25]: "Open Wallet, available balance:"
+          - generic [ref=f3e26]: 1,004
+          - generic [ref=f3e27]: credits
+        - button "Open account menu" [ref=f3e28] [cursor=pointer]:
+          - generic [ref=f3e32]: Account
+  - main [ref=f3e33]:
+    - generic [ref=f3e34]:
+      - article [ref=f3e35]:
+        - generic [ref=f3e36]:
+          - 'generic "Clip for: Clean round or knocked rail?" [ref=f3e37]'
+          - button "Pause clip" [ref=f3e38] [cursor=pointer]
+          - generic [ref=f3e42]:
+            - heading [level=2] [ref=f3e43]:
+              - link "Clean round or knocked rail?" [ref=f3e44] [cursor=pointer]:
+                - /url: /markets/7
+            - generic [ref=f3e45]:
+              - paragraph [ref=f3e46]: "@StuntLab asks"
+              - paragraph [ref=f3e47]:
+                - strong [ref=f3e48]: 100 credits
+                - text: in the pool · 3 predictions
+          - button "Unmute clip" [ref=f3e50] [cursor=pointer]
+        - generic [ref=f3e53]:
+          - list [ref=f3e54]:
+            - listitem [ref=f3e55]:
+              - generic [ref=f3e56]: Clears it clean
+              - generic [ref=f3e57]:
+                - generic [ref=f3e58]: Winner
+                - generic "Share of the prediction pool" [ref=f3e61]: · 60%
+            - listitem [ref=f3e62]:
+              - generic [ref=f3e63]: Knocks a rail
+              - generic "Share of the prediction pool" [ref=f3e65]: 30%
+            - listitem [ref=f3e66]:
+              - generic [ref=f3e67]: Refuses the jump
+              - generic "Share of the prediction pool" [ref=f3e69]: 10%
+          - generic [ref=f3e70]: Settled
+      - region "Pool breakdown" [ref=f3e71]:
+        - heading "Pool breakdown" [level=2] [ref=f3e72]
+        - table [ref=f3e73]:
+          - rowgroup [ref=f3e74]:
+            - row [ref=f3e75]:
+              - columnheader "Outcome" [ref=f3e76]
+              - columnheader "Staked" [ref=f3e77]
+              - columnheader "Share" [ref=f3e78]
+          - rowgroup [ref=f3e79]:
+            - row [ref=f3e80]:
+              - cell "Clears it clean (winner)" [ref=f3e81]:
+                - text: Clears it clean
+                - generic [ref=f3e82]: (winner)
+              - cell "60 credits" [ref=f3e86]
+              - cell "60%" [ref=f3e87]
+            - row [ref=f3e88]:
+              - cell "Knocks a rail" [ref=f3e89]
+              - cell "30 credits" [ref=f3e90]
+              - cell "30%" [ref=f3e91]
+            - row [ref=f3e92]:
+              - cell "Refuses the jump" [ref=f3e93]
+              - cell "10 credits" [ref=f3e94]
+              - cell "10%" [ref=f3e95]
+        - heading "Settlement" [level=2] [ref=f3e96]
+        - generic [ref=f3e97]:
+          - generic [ref=f3e98]:
+            - term [ref=f3e99]: Total pool
+            - definition [ref=f3e100]: 100 credits
+          - generic [ref=f3e101]:
+            - term [ref=f3e102]: House fee
+            - definition [ref=f3e103]: 4 credits
+          - generic [ref=f3e104]:
+            - term [ref=f3e105]: Creator reward
+            - definition [ref=f3e106]: 1 credit
+          - generic [ref=f3e107]:
+            - term [ref=f3e108]: Contest score
+            - definition [ref=f3e109]: 60%
+        - paragraph [ref=f3e110]:
+          - text: Posted by @StuntLab. Betting closed
+          - time [ref=f3e111]: November 30, 2026 at 12:17 PM EST
+          - text: .
+          - link "How payouts work" [ref=f3e112] [cursor=pointer]:
+            - /url: /how-it-works
+          - link "Manage in Studio" [ref=f3e113] [cursor=pointer]:
+            - /url: /studio/markets#studio_market_7

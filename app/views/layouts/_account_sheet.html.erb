@@ -12,7 +12,10 @@
       <%= link_to wallet_path, class: "app-nav__item app-nav__item--wallet", aria: { current: ("page" if controller_path == "wallets") } do %>
         <%= ui_icon(:wallet) %><span>Wallet</span>
       <% end %>
-      <%= link_to studio_markets_path, class: "app-nav__item", aria: { current: ("page" if controller_path.start_with?("studio/")) } do %>
+      <%= link_to new_studio_market_path, class: "app-nav__item app-nav__item--create", aria: { current: ("page" if controller_path == "studio/markets" && action_name.in?(%w[new create])) } do %>
+        <%= ui_icon(:"square-plus") %><span>Create</span>
+      <% end %>
+      <%= link_to studio_markets_path, class: "app-nav__item app-nav__item--studio", aria: { current: ("page" if controller_path.start_with?("studio/") && !action_name.in?(%w[new create])) } do %>
         <%= ui_icon(:studio) %><span>Studio</span>
       <% end %>
     <% else %>
@@ -26,8 +29,8 @@
     <div class="app-nav__account">
       <% if Current.user %>
         <%= link_to wallet_path, class: "app-balance", title: "Open Wallet" do %>
-          <%= ui_icon :credits, class: "app-balance__icon" %>
-          <span class="visually-hidden">Open Wallet, available balance: </span><%= render "layouts/wallet_balance", user: Current.user %><span>credits</span>
+          <%= ui_icon :wallet, class: "app-balance__icon" %>
+          <span class="app-balance__amount"><span class="visually-hidden">Open Wallet, available balance: </span><%= render "layouts/wallet_balance", user: Current.user %><span class="app-balance__unit">credits</span></span>
         <% end %>
       <% end %>
       <button type="button" class="app-account" data-action="sheet#open" aria-label="Open account menu" aria-haspopup="dialog" aria-controls="account-menu" data-sheet-target="trigger" aria-expanded="false">

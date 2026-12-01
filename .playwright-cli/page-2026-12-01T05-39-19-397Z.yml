@@ -1,0 +1,33 @@
+- generic [active] [ref=f1e1]:
+  - generic:
+    - link "Skip to content" [ref=f1e2] [cursor=pointer]:
+      - /url: "#main"
+    - navigation "Main" [ref=f1e3]:
+      - link "Tolchu home" [ref=f1e4] [cursor=pointer]:
+        - /url: /
+        - generic [aria-hidden] [ref=f1e5]: T
+        - generic [aria-hidden] [ref=f1e9]: lchu
+      - link "Watch" [ref=f1e10] [cursor=pointer]:
+        - /url: /
+      - link "How it works" [ref=f1e15] [cursor=pointer]:
+        - /url: /how-it-works
+      - link "Sign in" [ref=f1e20] [cursor=pointer]:
+        - /url: /session/new
+      - button "Open account menu" [ref=f1e25] [cursor=pointer]:
+        - generic [ref=f1e29]: Account
+  - main [ref=f1e30]:
+    - generic [ref=f1e31]:
+      - heading "Welcome back" [level=1] [ref=f1e32]
+      - paragraph [ref=f1e33]: Sign in to pick up where you left off.
+      - generic [ref=f1e34]:
+        - generic [ref=f1e35]:
+          - generic [ref=f1e36]: Email
+          - textbox "Email" [ref=f1e37]
+        - generic [ref=f1e38]:
+          - generic [ref=f1e39]: Password
+          - textbox "Password" [ref=f1e40]
+        - button "Sign in" [ref=f1e41] [cursor=pointer]
+      - paragraph [ref=f1e42]:
+        - text: New here?
+        - link "Create an account" [ref=f1e43] [cursor=pointer]:
+          - /url: /registration/new

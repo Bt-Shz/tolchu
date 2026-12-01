@@ -1,0 +1,64 @@
+- generic [active] [ref=f1e334]:
+  - generic:
+    - link "Skip to content" [ref=f1e335] [cursor=pointer]:
+      - /url: "#main"
+    - navigation "Main" [ref=f1e336]:
+      - link "Tolchu home" [ref=f1e337] [cursor=pointer]:
+        - /url: /
+        - generic [aria-hidden] [ref=f1e338]: T
+        - generic [aria-hidden] [ref=f1e342]: lchu
+      - link "Watch" [ref=f1e343] [cursor=pointer]:
+        - /url: /
+      - link "Studio" [ref=f1e348] [cursor=pointer]:
+        - /url: /studio/markets
+      - generic [ref=f1e353]:
+        - 'link "Open Wallet, available balance: 1,004 credits" [ref=f1e354] [cursor=pointer]':
+          - /url: /wallet
+          - generic [ref=f1e358]: "Open Wallet, available balance:"
+          - generic [ref=f1e359]: 1,004
+          - generic [ref=f1e360]: credits
+        - button "Open account menu" [ref=f1e361] [cursor=pointer]:
+          - generic [ref=f1e365]: Account
+  - main [ref=f1e366]:
+    - generic [ref=f1e367]:
+      - generic [ref=f1e368]:
+        - heading "Creator studio" [level=1] [ref=f1e369]
+        - link "New market" [ref=f1e370] [cursor=pointer]:
+          - /url: /studio/markets/new
+      - region "Creator earnings" [ref=f1e371]:
+        - heading "Creator earnings" [level=2] [ref=f1e372]
+        - paragraph [ref=f1e373]:
+          - strong [ref=f1e374]:
+            - text: "4"
+            - generic [ref=f1e375]: credits
+        - paragraph [ref=f1e376]: Rewards already credited to your wallet.
+        - generic [ref=f1e377]:
+          - generic [ref=f1e378]:
+            - term [ref=f1e379]: Needs result
+            - definition [ref=f1e380]: "0"
+          - generic [ref=f1e381]:
+            - term [ref=f1e382]: Live
+            - definition [ref=f1e383]: "0"
+          - generic [ref=f1e384]:
+            - term [ref=f1e385]: Settled
+            - definition [ref=f1e386]: "5"
+          - generic [ref=f1e387]:
+            - term [ref=f1e388]: Total markets
+            - definition [ref=f1e389]: "5"
+      - region "Your markets" [ref=f1e390]:
+        - generic [ref=f1e391]:
+          - heading "Your markets" [level=2] [ref=f1e392]
+          - navigation "Filter markets by phase" [ref=f1e393]:
+            - link "All" [ref=f1e394] [cursor=pointer]:
+              - /url: /studio/markets#markets-heading
+            - link "Needs action" [ref=f1e395] [cursor=pointer]:
+              - /url: /studio/markets?phase=action#markets-heading
+            - link "Live" [ref=f1e396] [cursor=pointer]:
+              - /url: /studio/markets?phase=live#markets-heading
+            - link "Settled" [ref=f1e397] [cursor=pointer]:
+              - /url: /studio/markets?phase=settled#markets-heading
+        - generic [ref=f1e398]:
+          - heading "No markets match this filter." [level=2] [ref=f1e399]
+          - paragraph [ref=f1e400]: Try another phase or view all your markets.
+          - link "Show all markets" [ref=f1e401] [cursor=pointer]:
+            - /url: /studio/markets#markets-heading

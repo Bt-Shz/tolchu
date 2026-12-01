@@ -12,7 +12,9 @@ Feature: Pay predictions on a sealed clip result
       | Outcome 1                    | Lands                            |
       | Outcome 2                    | Bails                            |
     And I seal outcome 1 as the answer
-    And I select "1 minute" from "Betting window"
+    And I fill in the market form with:
+      | Hours   | 0 |
+      | Minutes | 1 |
     And I press "Publish market"
     Given "alice" has predicted "Lands" with 100 credits on "Will the sealed trick land?"
     And "bob" has predicted "Bails" with 100 credits on "Will the sealed trick land?"

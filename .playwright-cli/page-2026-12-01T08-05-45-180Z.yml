@@ -1,0 +1,90 @@
+- generic [active] [ref=f4e1]:
+  - generic:
+    - link "Skip to content" [ref=f4e2] [cursor=pointer]:
+      - /url: "#main"
+    - navigation "Main" [ref=f4e3]:
+      - link "Tolchu home" [ref=f4e4] [cursor=pointer]:
+        - /url: /
+        - generic [aria-hidden] [ref=f4e5]: T
+        - generic [aria-hidden] [ref=f4e9]: lchu
+      - link "Watch" [ref=f4e10] [cursor=pointer]:
+        - /url: /
+      - link "Create" [ref=f4e15] [cursor=pointer]:
+        - /url: /studio/markets/new
+      - link "Studio" [ref=f4e20] [cursor=pointer]:
+        - /url: /studio/markets
+      - generic [ref=f4e25]:
+        - 'link "Open Wallet, available balance: 1,004 credits" [ref=f4e26] [cursor=pointer]':
+          - /url: /wallet
+          - generic [ref=f4e30]:
+            - generic [ref=f4e31]: "Open Wallet, available balance:"
+            - generic [ref=f4e32]: 1,004
+            - generic [ref=f4e33]: credits
+        - button "Open account menu" [ref=f4e34] [cursor=pointer]:
+          - generic [ref=f4e38]: Account
+  - main [ref=f4e39]:
+    - generic [ref=f4e43]:
+      - region "Choose the moment" [ref=f4e44]:
+        - heading "Choose the moment" [level=2] [ref=f4e45]
+        - generic [ref=f4e46]:
+          - button "Record video" [ref=f4e47] [cursor=pointer]
+          - generic [ref=f4e48]: Use your camera and microphone. Up to 60 seconds.
+      - complementary "Clip preview and freeze point" [ref=f4e49]:
+        - generic [ref=f4e51]:
+          - generic "Clip preview" [ref=f4e52]
+          - button "Choose a video" [ref=f4e53] [cursor=pointer]:
+            - generic [ref=f4e57]: Drop a video here or choose from your device. MP4, WebM or MOV, up to 100 MB.
+      - generic [ref=f4e58]:
+        - region "Set up the prediction" [ref=f4e59]:
+          - heading "Set up the prediction" [level=2] [ref=f4e60]
+          - generic [ref=f4e61]:
+            - generic [ref=f4e62]:
+              - generic [ref=f4e63]: Question
+              - generic [aria-hidden] [ref=f4e64]: 0 / 140
+            - textbox "Question" [ref=f4e65]:
+              - /placeholder: What happens next?
+          - group "Outcomes" [ref=f4e66]:
+            - paragraph [ref=f4e68]: Write the possible endings. Select the circle beside the one that actually happens.
+            - generic [ref=f4e69]:
+              - generic [ref=f4e70]:
+                - generic [ref=f4e71]: Outcome 1
+                - generic [ref=f4e72]:
+                  - textbox "Outcome 1" [ref=f4e73]
+                  - generic "Seal this answer" [ref=f4e74] [cursor=pointer]:
+                    - radio "Seal Outcome 1 as answer" [disabled] [ref=f4e75]
+              - generic [ref=f4e76]:
+                - generic [ref=f4e77]: Outcome 2
+                - generic [ref=f4e78]:
+                  - textbox "Outcome 2" [ref=f4e79]
+                  - generic "Seal this answer" [ref=f4e80] [cursor=pointer]:
+                    - radio "Seal Outcome 2 as answer" [disabled] [ref=f4e81]
+            - button "Add outcome" [ref=f4e82] [cursor=pointer]:
+              - generic [aria-hidden] [ref=f4e83]: +
+              - text: Add outcome
+            - paragraph [ref=f4e84]: Select what happens. Your answer stays hidden until betting closes.
+            - generic [ref=f4e88]:
+              - button "Draft with AI" [disabled] [ref=f4e89]
+              - button "Check cutoff with AI" [disabled] [ref=f4e90]
+            - paragraph [ref=f4e91]: AI drafting is unavailable. You can set up the market yourself.
+        - region "Publish" [ref=f4e92]:
+          - heading "Publish" [level=2] [ref=f4e93]
+          - generic [ref=f4e94]:
+            - generic [ref=f4e95]: Betting window
+            - combobox "Betting window" [ref=f4e96]:
+              - option "1 minute"
+              - option "5 minutes"
+              - option "15 minutes" [selected]
+              - option "1 hour"
+              - option "6 hours"
+              - option "24 hours"
+              - option "3 days"
+            - paragraph [ref=f4e97]: Starts when you publish. You can close betting early from Studio.
+          - generic [ref=f4e98]:
+            - generic [ref=f4e99]:
+              - generic [ref=f4e100]: Context (optional)
+              - generic [aria-hidden] [ref=f4e101]: 0 / 500
+            - textbox "Context (optional)" [ref=f4e102]:
+              - /placeholder: Add anything viewers should know before the clip plays…
+          - generic [ref=f4e103]:
+            - button "Preview as a viewer" [ref=f4e104] [cursor=pointer]
+            - button "Publish market" [ref=f4e108] [cursor=pointer]

@@ -222,13 +222,18 @@ Then("a card under the session bar should say {string}, {string} and {string}") 
   expect(box(card)["right"]).to be <= evaluate_script("window.innerWidth")
 end
 
-Then("the app navigation should show {string} and {string} in a left rail") do |*labels|
+Then("the app navigation should show {string}, {string} and {string} in a left rail") do |*labels|
   nav = find(".app-nav")
   expect(nav.all("a.app-nav__item").map(&:text)).to eq(labels)
   bounds = box(nav)
   expect(bounds["left"]).to eq(0)
   expect(bounds["height"]).to be_within(1).of(evaluate_script("window.innerHeight"))
-  expect(bounds["width"]).to be < 240
-  nav.all("a.app-nav__item").each { |link| expect(link).to have_css("svg") }
+  expect(bounds["width"]).to eq(104)
+  nav.all("a.app-nav__item").each do |link|
+    icon = box(link.find("svg"))
+    label = box(link.find("span"))
+    expect(icon["bottom"]).to be <= label["top"]
+    expect(icon["left"] + icon["width"] / 2).to be_within(1).of(label["left"] + label["width"] / 2)
+  end
   expect(nav).to have_css("a.app-balance[href='#{wallet_path}']", visible: :visible)
 end

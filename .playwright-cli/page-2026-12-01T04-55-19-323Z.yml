@@ -1,0 +1,111 @@
+- generic [active] [ref=e47]:
+  - status [ref=e48]:
+    - generic [ref=e49]: Welcome back, fan!
+    - button "Dismiss" [ref=e50] [cursor=pointer]: ×
+  - generic:
+    - link "Skip to content" [ref=e51] [cursor=pointer]:
+      - /url: "#main"
+    - navigation "Main" [ref=e52]:
+      - link "Tolchu home" [ref=e53] [cursor=pointer]:
+        - /url: /
+        - generic [aria-hidden] [ref=e54]: T
+        - generic [aria-hidden] [ref=e58]: lchu
+      - link "Watch" [ref=e59] [cursor=pointer]:
+        - /url: /
+      - link "Studio" [ref=e64] [cursor=pointer]:
+        - /url: /studio/markets
+      - generic [ref=e69]:
+        - 'link "Open Wallet, available balance: 992 credits" [ref=e70] [cursor=pointer]':
+          - /url: /wallet
+          - generic [ref=e74]: "Open Wallet, available balance:"
+          - generic [ref=e75]: "992"
+          - generic [ref=e76]: credits
+        - button "Open account menu" [ref=e77] [cursor=pointer]:
+          - generic [ref=e81]: Account
+  - main [ref=e82]:
+    - generic [ref=e83]:
+      - generic [ref=e84]:
+        - generic [ref=e85]:
+          - heading "Wallet" [level=1] [ref=e86]
+          - paragraph [ref=e87]: "@fan"
+        - generic [ref=e88]:
+          - generic [ref=e89]:
+            - paragraph [ref=e90]: Available balance
+            - paragraph [ref=e91]:
+              - text: "992"
+              - generic [ref=e92]: credits
+          - button "Add Tolchu Points" [ref=e93] [cursor=pointer]: +
+        - generic [ref=e97]:
+          - generic [ref=e98]:
+            - term [ref=e99]: Pending
+            - definition [ref=e100]: "0"
+          - generic [ref=e101]:
+            - term [ref=e102]: Won
+            - definition [ref=e103]: "1"
+          - generic [ref=e104]:
+            - term [ref=e105]: Lost
+            - definition [ref=e106]: "2"
+          - generic [ref=e107]:
+            - term [ref=e108]: Net
+            - definition [ref=e109]: −8
+      - region "Activity" [ref=e110]:
+        - heading "Activity" [level=2] [ref=e111]
+        - table "Credit movements and balance after each transaction" [ref=e112]:
+          - caption [ref=e113]: Credit movements and balance after each transaction
+          - rowgroup [ref=e114]:
+            - row [ref=e115]:
+              - columnheader "When" [ref=e116]
+              - columnheader "What" [ref=e117]
+              - columnheader "Amount" [ref=e118]
+              - columnheader "Balance" [ref=e119]
+          - rowgroup [ref=e120]:
+            - row [ref=e121]:
+              - cell [ref=e122]:
+                - time [ref=e123]: Nov 30, 12:17 PM
+              - cell [ref=e124]:
+                - link "Prediction on “Clean round or knocked rail?”" [ref=e125] [cursor=pointer]:
+                  - /url: /markets/7
+                - paragraph [ref=e126]:
+                  - text: "Current pick:"
+                  - strong [ref=e127]: Knocks a rail
+                  - text: Lost −30 net
+              - cell "−30" [ref=e128]
+              - cell "992" [ref=e129]
+            - row [ref=e130]:
+              - cell [ref=e131]:
+                - time [ref=e132]: Nov 30, 12:17 PM
+              - cell [ref=e133]:
+                - link "Won “Feet first or head first?”" [ref=e134] [cursor=pointer]:
+                  - /url: /markets/6
+              - cell "+92" [ref=e135]
+              - cell "1,022" [ref=e136]
+            - row [ref=e137]:
+              - cell [ref=e138]:
+                - time [ref=e139]: Nov 30, 12:17 PM
+              - cell [ref=e140]:
+                - link "Prediction on “Feet first or head first?”" [ref=e141] [cursor=pointer]:
+                  - /url: /markets/6
+                - paragraph [ref=e142]:
+                  - text: "Current pick:"
+                  - strong [ref=e143]: Feet first
+                  - text: Won +42 net
+              - cell "−50" [ref=e144]
+              - cell "930" [ref=e145]
+            - row [ref=e146]:
+              - cell [ref=e147]:
+                - time [ref=e148]: Nov 30, 12:17 PM
+              - cell [ref=e149]:
+                - 'link "Prediction on “Will #67''s pull-up jumper drop?”" [ref=e150] [cursor=pointer]':
+                  - /url: /markets/1
+                - paragraph [ref=e151]:
+                  - text: "Current pick:"
+                  - strong [ref=e152]: Brick
+                  - text: Lost −20 net
+              - cell "−20" [ref=e153]
+              - cell "980" [ref=e154]
+            - row [ref=e155]:
+              - cell [ref=e156]:
+                - time [ref=e157]: Nov 30, 12:17 PM
+              - cell "Welcome bonus" [ref=e158]
+              - cell "+1,000" [ref=e159]
+              - cell "1,000" [ref=e160]

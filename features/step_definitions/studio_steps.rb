@@ -1,9 +1,112 @@
 When("I fill in the market form with:") do |table|
-  table.rows_hash.each { |field, value| fill_in field, with: value }
+  table.rows_hash.each do |field, value|
+    if field == "Clip URL"
+      input = find("input[name='market[video_url]']", visible: :all)
+      if Capybara.current_driver == :rack_test
+        input.set(value)
+      else
+        input.execute_script("this.value = arguments[0]; this.dispatchEvent(new Event('input', { bubbles: true }))", value)
+      end
+    else
+      fill_in field, with: value
+    end
+  end
 end
 
 When("I choose a local composer video") do
   attach_file "market_clip", Rails.root.join("spec/fixtures/files/clip.mp4"), make_visible: true
+end
+
+When("I play the selected composer range") do
+  find(".studio-stage__video-toggle[aria-label='Play clip']").click
+end
+
+When("I dismiss composer notifications") do
+  all(".flash__close").each(&:click)
+  expect(page).to have_no_css(".flash")
+end
+
+Then("the publish button should be muted") do
+  expect(page).to have_css(".studio-composer__publish:not(.is-ready)")
+end
+
+Then("the video actions should be hidden") do
+  expect(page).to have_no_css(".studio-composer__submit")
+end
+
+Then("the publish button should be highlighted") do
+  expect(page).to have_css(".studio-composer__publish.is-ready")
+end
+
+Given("AI assistance fails") do
+  Markets::Draft.define_singleton_method(:call) { |**| raise Markets::Draft::Unavailable }
+end
+
+Then("the camera should be recording") do
+  expect(page).to have_css("dialog[open] video[aria-label='Live camera preview']")
+  expect(page).to have_css("output[aria-label='Recording time']", text: /0:0[1-9]/)
+end
+
+Then("the recorded composer video should be ready") do
+  expect(page).to have_no_css("dialog[open]")
+  expect(page).to have_css(".studio-composer__stage.is-loaded")
+  expect(find("video[aria-label='Clip preview']").evaluate_script("Number.isFinite(this.duration) && this.duration > 0")).to be(true)
+  expect(find("input[name='market[clip]']", visible: :all).evaluate_script("this.files[0].name")).to start_with("recording-")
+end
+
+Given("camera permission is denied") do
+  execute_script("navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException('Denied', 'NotAllowedError'))")
+end
+
+When("I set the composer range from {float} to {float} seconds") do |first, last|
+  expect(page).to have_css(".studio-composer__stage.is-loaded")
+  [ [ "Select prediction cutoff", last ], [ "Select clip start", first ] ].each do |label, value|
+    find("input[aria-label='#{label}']").execute_script("this.value = arguments[0]; this.dispatchEvent(new Event('input', { bubbles: true }))", value)
+  end
+end
+
+When("I seek the composer clip to {float} seconds") do |seconds|
+  find("input[aria-label='Scrub clip timeline']").execute_script("this.value = arguments[0]; this.dispatchEvent(new Event('input', { bubbles: true }))", seconds)
+  expect(find("video[aria-label='Clip preview']").evaluate_script("this.currentTime")).to be_within(0.15).of(seconds)
+end
+
+Then("the composer range should remain from {float} to {float} seconds") do |first, last|
+  expect(find("input[name='market[starts_at]']", visible: :all).value.to_f).to be_within(0.03).of(first)
+  expect(find("input[name='market[freeze_at]']", visible: :all).value.to_f).to be_within(0.03).of(last)
+end
+
+Then("the composer should freeze at the selected cutoff of {float} seconds") do |seconds|
+  expect(page).to have_css(".studio-composer__stage.is-frozen")
+  expect(find("video[aria-label='Clip preview']").evaluate_script("this.currentTime")).to be_within(0.05).of(seconds)
+end
+
+When("I seek the composer clip to its end and press play") do
+  video = find("video[aria-label='Clip preview']")
+  video.execute_script("this.currentTime = this.duration")
+  expect(video).to satisfy { |element| element.evaluate_script("this.currentTime >= this.duration - 0.05") }
+  find(".studio-stage__video-toggle").click
+end
+
+When("I submit the composer with an invalid clip URL") do
+  execute_script(<<~JS)
+    document.querySelector('input[name="market[clip]"]').value = ""
+    const input = document.querySelector('input[name="market[video_url]"]')
+    input.value = 'not a playable clip'
+  JS
+end
+
+Then("the composer clip should restart near {float} seconds") do |seconds|
+  expect(page).to have_css("video[aria-label='Clip preview']") do |video|
+    video.evaluate_script("!this.paused && this.currentTime >= #{seconds} && this.currentTime < #{seconds + 1}")
+  end
+end
+
+Then("the feed preview should show {string} without publishing") do |question|
+  expect(page).to have_css("dialog[open] .clip-card__question", text: question)
+  expect(Market.where(question:)).not_to exist
+  expect(page).to have_css("dialog[open] fieldset[disabled]")
+  find("dialog[open] button[aria-label='Close preview']").click
+  expect(page).to have_no_css("dialog[open]")
 end
 
 When("I drop a local video onto the composer") do
@@ -19,8 +122,8 @@ end
 Then("the local composer video should be ready") do
   expect(page).to have_css(".studio-composer__stage.is-loaded")
   expect(find("video[aria-label='Clip preview']")["src"]).to start_with("blob:")
-  expect(page).to have_field("Clip URL", with: "")
-  expect(page).to have_css("[data-studio-composer-target='fileName']", text: ".mp4")
+  expect(find("input[name='market[video_url]']", visible: :all).value).to eq("")
+  expect(page).to have_button("Change video")
 end
 
 When("I seal outcome {int} as the answer") do |number|
@@ -53,7 +156,7 @@ end
 
 When("I scrub the composer clip to {float} seconds") do |seconds|
   expect(page).to have_css(".studio-composer__stage.is-loaded")
-  find("input[aria-label='Scrub clip timeline']").execute_script(<<~JS, seconds)
+  find("input[aria-label='Select prediction cutoff']").execute_script(<<~JS, seconds)
     this.value = arguments[0]
     this.dispatchEvent(new Event('input', { bubbles: true }))
   JS
@@ -133,7 +236,8 @@ Then("the fullscreen composer should keep its player controls available") do
     expect(page).to have_css(".studio-stage__viewport button[aria-label='Unmute clip']")
     expect(page).to have_css(".studio-stage__viewport button[aria-label='Exit fullscreen']")
     expect(page).to have_css("input[aria-label='Scrub clip timeline']")
-    expect(page).to have_button("Test freeze")
+    expect(page).to have_css("input[aria-label='Select clip start']")
+    expect(page).to have_css("input[aria-label='Select prediction cutoff']")
   end
 end
 

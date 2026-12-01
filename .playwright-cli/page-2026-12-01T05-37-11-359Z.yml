@@ -1,0 +1,283 @@
+- generic [active] [ref=f1e1]:
+  - generic:
+    - link "Skip to content" [ref=f1e2] [cursor=pointer]:
+      - /url: "#main"
+    - navigation "Main" [ref=f1e3]:
+      - link "Tolchu home" [ref=f1e4] [cursor=pointer]:
+        - /url: /
+        - generic [aria-hidden] [ref=f1e5]: T
+        - generic [aria-hidden] [ref=f1e9]: lchu
+      - link "Watch" [ref=f1e10] [cursor=pointer]:
+        - /url: /
+      - link "Studio" [ref=f1e15] [cursor=pointer]:
+        - /url: /studio/markets
+      - generic [ref=f1e20]:
+        - 'link "Open Wallet, available balance: 1,004 credits" [ref=f1e21] [cursor=pointer]':
+          - /url: /wallet
+          - generic [ref=f1e25]: "Open Wallet, available balance:"
+          - generic [ref=f1e26]: 1,004
+          - generic [ref=f1e27]: credits
+        - button "Open account menu" [ref=f1e28] [cursor=pointer]:
+          - generic [ref=f1e32]: Account
+  - main [ref=f1e33]:
+    - generic [ref=f1e34]:
+      - generic [ref=f1e35]:
+        - heading "Creator studio" [level=1] [ref=f1e36]
+        - link "New market" [ref=f1e37] [cursor=pointer]:
+          - /url: /studio/markets/new
+      - region "Creator earnings" [ref=f1e38]:
+        - heading "Creator earnings" [level=2] [ref=f1e39]
+        - paragraph [ref=f1e40]:
+          - strong [ref=f1e41]:
+            - text: "4"
+            - generic [ref=f1e42]: credits
+        - paragraph [ref=f1e43]: Rewards already credited to your wallet.
+        - generic [ref=f1e44]:
+          - generic [ref=f1e45]:
+            - term [ref=f1e46]: Needs result
+            - definition [ref=f1e47]: "0"
+          - generic [ref=f1e48]:
+            - term [ref=f1e49]: Live
+            - definition [ref=f1e50]: "0"
+          - generic [ref=f1e51]:
+            - term [ref=f1e52]: Settled
+            - definition [ref=f1e53]: "5"
+          - generic [ref=f1e54]:
+            - term [ref=f1e55]: Total markets
+            - definition [ref=f1e56]: "5"
+      - region "Your markets" [ref=f1e57]:
+        - generic [ref=f1e58]:
+          - heading "Your markets" [level=2] [ref=f1e59]
+          - navigation "Filter markets by phase" [ref=f1e60]:
+            - link "All" [ref=f1e61] [cursor=pointer]:
+              - /url: /studio/markets#markets-heading
+            - link "Needs action" [ref=f1e62] [cursor=pointer]:
+              - /url: /studio/markets?phase=action#markets-heading
+            - link "Live" [ref=f1e63] [cursor=pointer]:
+              - /url: /studio/markets?phase=live#markets-heading
+            - link "Settled" [ref=f1e64] [cursor=pointer]:
+              - /url: /studio/markets?phase=settled#markets-heading
+        - generic [ref=f1e65]:
+          - article [ref=f1e66]:
+            - generic [ref=f1e67]:
+              - heading [level=2] [ref=f1e68]:
+                - link "Clean round or knocked rail?" [ref=f1e69] [cursor=pointer]:
+                  - /url: /markets/7
+              - generic [ref=f1e70]: Settled
+            - generic [ref=f1e71]:
+              - generic [ref=f1e72]:
+                - strong [ref=f1e73]: 100 credits
+                - text: in pool
+              - generic [ref=f1e74]: 3 predictions
+              - generic [ref=f1e75]: Result is in
+              - button "Preview clip" [ref=f1e76] [cursor=pointer]
+            - list [ref=f1e81]:
+              - listitem [ref=f1e82]:
+                - generic [ref=f1e83]:
+                  - generic [ref=f1e84]:
+                    - generic [ref=f1e85]: Clears it clean
+                    - generic [ref=f1e86]: (winner)
+                  - generic [ref=f1e90]:
+                    - generic [ref=f1e91]: 60 credits
+                    - generic [ref=f1e92]: 60%
+              - listitem [ref=f1e93]:
+                - generic [ref=f1e94]:
+                  - generic [ref=f1e95]: Knocks a rail
+                  - generic [ref=f1e97]:
+                    - generic [ref=f1e98]: 30 credits
+                    - generic [ref=f1e99]: 30%
+              - listitem [ref=f1e100]:
+                - generic [ref=f1e101]:
+                  - generic [ref=f1e102]: Refuses the jump
+                  - generic [ref=f1e104]:
+                    - generic [ref=f1e105]: 10 credits
+                    - generic [ref=f1e106]: 10%
+            - generic [ref=f1e107]:
+              - generic [ref=f1e108]:
+                - term [ref=f1e109]: Result
+                - definition [ref=f1e110]: Clears it clean
+              - generic [ref=f1e111]:
+                - term [ref=f1e112]: House fee
+                - definition [ref=f1e113]: 4 credits
+              - generic [ref=f1e114]:
+                - term [ref=f1e115]: Your reward
+                - definition [ref=f1e116]: 1 credit
+              - generic [ref=f1e117]:
+                - term [ref=f1e118]: Contest score
+                - definition [ref=f1e119]: 60%
+          - article [ref=f1e120]:
+            - generic [ref=f1e121]:
+              - heading [level=2] [ref=f1e122]:
+                - link "Feet first or head first?" [ref=f1e123] [cursor=pointer]:
+                  - /url: /markets/6
+              - generic [ref=f1e124]: Settled
+            - generic [ref=f1e125]:
+              - generic [ref=f1e126]:
+                - strong [ref=f1e127]: 145 credits
+                - text: in pool
+              - generic [ref=f1e128]: 4 predictions
+              - generic [ref=f1e129]: Result is in
+              - button "Preview clip" [ref=f1e130] [cursor=pointer]
+            - list [ref=f1e135]:
+              - listitem [ref=f1e136]:
+                - generic [ref=f1e137]:
+                  - generic [ref=f1e138]:
+                    - generic [ref=f1e139]: Feet first
+                    - generic [ref=f1e140]: (winner)
+                  - generic [ref=f1e144]:
+                    - generic [ref=f1e145]: 75 credits
+                    - generic [ref=f1e146]: 52%
+              - listitem [ref=f1e147]:
+                - generic [ref=f1e148]:
+                  - generic [ref=f1e149]: Head first
+                  - generic [ref=f1e151]:
+                    - generic [ref=f1e152]: 40 credits
+                    - generic [ref=f1e153]: 28%
+              - listitem [ref=f1e154]:
+                - generic [ref=f1e155]:
+                  - generic [ref=f1e156]: Chickens out
+                  - generic [ref=f1e158]:
+                    - generic [ref=f1e159]: 30 credits
+                    - generic [ref=f1e160]: 21%
+            - generic [ref=f1e161]:
+              - generic [ref=f1e162]:
+                - term [ref=f1e163]: Result
+                - definition [ref=f1e164]: Feet first
+              - generic [ref=f1e165]:
+                - term [ref=f1e166]: House fee
+                - definition [ref=f1e167]: 5 credits
+              - generic [ref=f1e168]:
+                - term [ref=f1e169]: Your reward
+                - definition [ref=f1e170]: 2 credits
+              - generic [ref=f1e171]:
+                - term [ref=f1e172]: Contest score
+                - definition [ref=f1e173]: 72%
+          - article [ref=f1e174]:
+            - generic [ref=f1e175]:
+              - heading [level=2] [ref=f1e176]:
+                - 'link "Keepy-uppy: what happens to the ball?" [ref=f1e177] [cursor=pointer]':
+                  - /url: /markets/4
+              - generic [ref=f1e178]: Settled
+            - generic [ref=f1e179]:
+              - generic [ref=f1e180]:
+                - strong [ref=f1e181]: 50 credits
+                - text: in pool
+              - generic [ref=f1e182]: 2 predictions
+              - generic [ref=f1e183]: Result is in
+              - button "Preview clip" [ref=f1e184] [cursor=pointer]
+            - list [ref=f1e189]:
+              - listitem [ref=f1e190]:
+                - generic [ref=f1e191]:
+                  - generic [ref=f1e192]:
+                    - generic [ref=f1e193]: Balances it on his head
+                    - generic [ref=f1e194]: (winner)
+                  - generic [ref=f1e198]:
+                    - generic [ref=f1e199]: 0 credits
+                    - generic [ref=f1e200]: 0%
+              - listitem [ref=f1e201]:
+                - generic [ref=f1e202]:
+                  - generic [ref=f1e203]: Drops it
+                  - generic [ref=f1e205]:
+                    - generic [ref=f1e206]: 30 credits
+                    - generic [ref=f1e207]: 60%
+              - listitem [ref=f1e208]:
+                - generic [ref=f1e209]:
+                  - generic [ref=f1e210]: Keeps juggling
+                  - generic [ref=f1e212]:
+                    - generic [ref=f1e213]: 20 credits
+                    - generic [ref=f1e214]: 40%
+            - generic [ref=f1e215]:
+              - generic [ref=f1e216]:
+                - term [ref=f1e217]: Result
+                - definition [ref=f1e218]: Balances it on his head (no contest, refunded)
+              - generic [ref=f1e219]:
+                - term [ref=f1e220]: House fee
+                - definition [ref=f1e221]: 0 credits
+              - generic [ref=f1e222]:
+                - term [ref=f1e223]: Your reward
+                - definition [ref=f1e224]: 0 credits
+              - generic [ref=f1e225]:
+                - term [ref=f1e226]: Contest score
+                - definition [ref=f1e227]: 60%
+          - article [ref=f1e228]:
+            - generic [ref=f1e229]:
+              - heading [level=2] [ref=f1e230]:
+                - link "Does he land the board flip?" [ref=f1e231] [cursor=pointer]:
+                  - /url: /markets/3
+              - generic [ref=f1e232]: Settled
+            - generic [ref=f1e233]:
+              - generic [ref=f1e234]:
+                - strong [ref=f1e235]: 65 credits
+                - text: in pool
+              - generic [ref=f1e236]: 2 predictions
+              - generic [ref=f1e237]: Result is in
+              - button "Preview clip" [ref=f1e238] [cursor=pointer]
+            - list [ref=f1e243]:
+              - listitem [ref=f1e244]:
+                - generic [ref=f1e245]:
+                  - generic [ref=f1e246]:
+                    - generic [ref=f1e247]: Lands it
+                    - generic [ref=f1e248]: (winner)
+                  - generic [ref=f1e252]:
+                    - generic [ref=f1e253]: 45 credits
+                    - generic [ref=f1e254]: 69%
+              - listitem [ref=f1e255]:
+                - generic [ref=f1e256]:
+                  - generic [ref=f1e257]: Bails
+                  - generic [ref=f1e259]:
+                    - generic [ref=f1e260]: 20 credits
+                    - generic [ref=f1e261]: 31%
+            - generic [ref=f1e262]:
+              - generic [ref=f1e263]:
+                - term [ref=f1e264]: Result
+                - definition [ref=f1e265]: Lands it
+              - generic [ref=f1e266]:
+                - term [ref=f1e267]: House fee
+                - definition [ref=f1e268]: 3 credits
+              - generic [ref=f1e269]:
+                - term [ref=f1e270]: Your reward
+                - definition [ref=f1e271]: 0 credits
+              - generic [ref=f1e272]:
+                - term [ref=f1e273]: Contest score
+                - definition [ref=f1e274]: 62%
+          - article [ref=f1e275]:
+            - generic [ref=f1e276]:
+              - heading [level=2] [ref=f1e277]:
+                - link "Will he stick the standing backflip?" [ref=f1e278] [cursor=pointer]:
+                  - /url: /markets/2
+              - generic [ref=f1e279]: Settled
+            - generic [ref=f1e280]:
+              - generic [ref=f1e281]:
+                - strong [ref=f1e282]: 100 credits
+                - text: in pool
+              - generic [ref=f1e283]: 3 predictions
+              - generic [ref=f1e284]: Result is in
+              - button "Preview clip" [ref=f1e285] [cursor=pointer]
+            - list [ref=f1e290]:
+              - listitem [ref=f1e291]:
+                - generic [ref=f1e292]:
+                  - generic [ref=f1e293]:
+                    - generic [ref=f1e294]: Sticks the landing
+                    - generic [ref=f1e295]: (winner)
+                  - generic [ref=f1e299]:
+                    - generic [ref=f1e300]: 35 credits
+                    - generic [ref=f1e301]: 35%
+              - listitem [ref=f1e302]:
+                - generic [ref=f1e303]:
+                  - generic [ref=f1e304]: Eats dirt
+                  - generic [ref=f1e306]:
+                    - generic [ref=f1e307]: 65 credits
+                    - generic [ref=f1e308]: 65%
+            - generic [ref=f1e309]:
+              - generic [ref=f1e310]:
+                - term [ref=f1e311]: Result
+                - definition [ref=f1e312]: Sticks the landing
+              - generic [ref=f1e313]:
+                - term [ref=f1e314]: House fee
+                - definition [ref=f1e315]: 4 credits
+              - generic [ref=f1e316]:
+                - term [ref=f1e317]: Your reward
+                - definition [ref=f1e318]: 1 credit
+              - generic [ref=f1e319]:
+                - term [ref=f1e320]: Contest score
+                - definition [ref=f1e321]: 70%

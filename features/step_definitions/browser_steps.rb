@@ -164,7 +164,9 @@ Then("the app navigation should show labeled icon tabs at the bottom") do
   bounds = nav.evaluate_script("this.getBoundingClientRect().toJSON()")
   expect(bounds["bottom"]).to be_within(1).of(page.evaluate_script("window.innerHeight - 12"))
   expect(bounds["width"]).to be_within(1).of(page.evaluate_script("window.innerWidth - 24"))
-  expect(nav.all("a.app-nav__item").map(&:text)).to eq([ "Watch", "Wallet", "Studio" ])
+  expect(nav.all("a.app-nav__item").map(&:text)).to eq([ "Watch", "Wallet", "Create", "Studio" ])
+  create = nav.find_link("Create").evaluate_script("this.getBoundingClientRect().toJSON()")
+  expect(create["left"] + create["width"] / 2).to be_within(1).of(page.evaluate_script("window.innerWidth / 2"))
   nav.all("a.app-nav__item").each do |link|
     expect(link).to have_css("svg")
     expect(link.evaluate_script("this.getBoundingClientRect().height")).to be >= 44
