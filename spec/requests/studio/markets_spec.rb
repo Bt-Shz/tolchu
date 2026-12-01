@@ -60,7 +60,9 @@ RSpec.describe "Studio markets" do
 
         get studio_markets_path
 
-        expect(response.body).to include("Your reward", "5 credits", "Contest score", "Cancelled. Every stake was refunded.")
+        expect(response.body).to include("Your reward", "Contest score", "Cancelled. Every stake was refunded.")
+        document = Nokogiri::HTML5(response.body)
+        expect(document.at_css("#studio_market_#{resolved.id} .settlement div:nth-child(3) dd").text).to eq("5 credits")
       end
 
       it "lists markets that need a result first, then live ones, then settled ones" do
@@ -77,7 +79,18 @@ RSpec.describe "Studio markets" do
 
       it "invites a first market when the creator has none" do
         get studio_markets_path
-        expect(response.body).to include("Create your first market")
+
+        document = Nokogiri::HTML5(response.body)
+        expect(document.css("a[href='#{new_studio_market_path}']").map(&:text)).to eq([ "New market" ])
+      end
+
+      it "offers a new market from the header when the creator has markets" do
+        create(:market, creator:)
+
+        get studio_markets_path
+
+        document = Nokogiri::HTML5(response.body)
+        expect(document.css("a[href='#{new_studio_market_path}']").map(&:text)).to eq([ "New market" ])
       end
     end
 
@@ -88,10 +101,16 @@ RSpec.describe "Studio markets" do
         expect(response.body).to include("Publish market", "Outcome 1", "Outcome 4", "Betting window")
       end
 
-      it "says what happens when the freeze point is left at 0" do
+      it "uses the clip timeline to choose the freeze point" do
         get new_studio_market_path
 
-        expect(response.body).to include("Leave it at 0 and the clip stops at its halfway point.")
+        expect(response.body).not_to include("Scrub to the frame where viewers should predict.")
+        document = Nokogiri::HTML(response.body)
+        expect(document.at_css("input[name='market[freeze_at]']")["type"]).to eq("hidden")
+        expect(document.at_css("input[type='range'][aria-label='Scrub clip timeline']")).to be_present
+        expect(document.at_css(".studio-stage__viewport button[aria-label='Enter fullscreen']")).to be_present
+        expect(document.at_css("[data-studio-composer-target~='freezeReadout']")).to be_nil
+        expect(document.css("input[type='radio'][name='market[sealed_answer]']").size).to eq(4)
       end
     end
 
@@ -128,9 +147,20 @@ RSpec.describe "Studio markets" do
 
         expect { post studio_markets_path, params: }.not_to change(Market, :count)
         expect(response).to have_http_status(:unprocessable_entity)
-        expect(response.body).to include("Clip URL must be an http(s) link to a video file",
+        expect(response.body).to include("Clip URL must be an HTTPS link or a root-relative path to a video file",
                                           "Outcomes must have between 2 and 4 options (you have 1)")
         expect(response.body.scan("market[outcomes_attributes]").size).to be >= 4
+      end
+
+      it "preserves the third outcome and its sealed answer after validation fails" do
+        params = market_params.deep_merge(market: { video_url: "not a link", outcomes_attributes: { "2" => { label: "Bails before takeoff" } }, sealed_answer: "2" })
+
+        expect { post studio_markets_path, params: }.not_to change(Market, :count)
+
+        expect(response).to have_http_status(:unprocessable_entity)
+        document = Nokogiri::HTML(response.body)
+        expect(document.at_css("input[name='market[outcomes_attributes][2][label]']")["value"]).to eq("Bails before takeoff")
+        expect(document.at_css("input[name='market[sealed_answer]'][value='2']")["checked"]).to be_present
       end
     end
 
