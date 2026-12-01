@@ -11,8 +11,6 @@ class WalletsController < ApplicationController
                     .limit(ACTIVITY_LIMIT + 1).offset((@activity_page - 1) * ACTIVITY_LIMIT).to_a
     @more_entries = @entries.size > ACTIVITY_LIMIT
     @entries = @entries.first(ACTIVITY_LIMIT)
-    @movements = ledger.where(bet_id: @entries.filter_map(&:bet_id)).includes(:market)
-                       .order(created_at: :asc, id: :asc).group_by(&:bet_id)
     @bet_counts = @user.bets.group(:status).count
     @prediction_net = @user.bets.where(status: %i[won lost]).sum("payout - stake")
   end

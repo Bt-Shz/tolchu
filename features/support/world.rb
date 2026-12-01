@@ -79,15 +79,6 @@ module TolchuWorld
     fill_in "Stake", with: stake
     click_button "Place bet"
   end
-
-  def expect_activity(description, amount)
-    row = find(".ledger__movement, .ledger__entry:not(:has(details))", text: description, visible: :all, match: :first)
-    if row[:class].split.include?("ledger__movement")
-      details = row.find(:xpath, "ancestor::details", visible: :all)
-      details.find("summary").click unless details[:open]
-    end
-    expect(row).to have_css(".ledger__amount", exact_text: "#{helpers.signed_credits(amount)} credits")
-  end
 end
 
 World(TolchuWorld)

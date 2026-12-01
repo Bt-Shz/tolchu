@@ -8,7 +8,7 @@
     <div class="wallet-hero__top">
       <div>
         <p class="muted">Available balance</p>
-        <p class="wallet-hero__balance"><span data-wallet-hero-amount><%= @user.balance.to_fs(:delimited) %></span> <span class="wallet-hero__unit">credits</span></p>
+        <p class="wallet-hero__balance"><span data-wallet-hero-amount><%= @user.balance.to_fs(:delimited) %></span> <span class="wallet-hero__unit"><%= ui_icon(:credits) %><span class="visually-hidden">credits</span></span></p>
       </div>
       <button type="button" class="wallet-topup" aria-label="Add Tolchu Points" title="Add Tolchu Points">+ <%= ui_icon(:credits) %></button>
     </div>
@@ -28,7 +28,7 @@
     <% if @entries.any? %>
       <ol class="ledger" role="list" aria-label="Predictions and credits, latest activity first">
         <% @entries.each do |entry| %>
-          <%= render "activity", entry: entry, movements: @movements.fetch(entry.bet_id, []) %>
+          <%= render "activity", entry: entry %>
         <% end %>
       </ol>
     <% else %>

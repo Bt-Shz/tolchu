@@ -38,13 +38,15 @@ RSpec.describe "Wallet receipt history" do
     expect(document.css(".ledger__status").text).to include("Pending", "Won")
     winner_row = document.at_css("#bet_#{winner.id}")
     expect(winner_row.css(".ledger__title").size).to eq(1)
-    expect(winner_row.css(".ledger__movement").size).to eq(2)
+    expect(winner_row.css("details, summary")).to be_empty
     expect(winner_row.at_css(".ledger__net").text).to include("+9")
     expect(winner_row.at_css(".ledger__return").text).to include("19 credits")
     expect(document.css(".ledger").text).not_to include(foreign.market.question)
     expect(document.at_css("table.ledger")).to be_nil
-    expect(document.css(".ledger__details summary time[datetime]").size).to eq(2)
-    expect(document.css(".ledger__details[open]")).to be_empty
+    expect(document.css(".ledger__footer time[datetime]").size).to eq(2)
+    expect(winner_row.at_css(".ledger__footer").text).to include("Balance after activity", "#{entries.first.balance_after.to_fs(:delimited)} credits")
+    expect(winner_row.css(".credit-amount svg[aria-hidden='true']").size).to eq(4)
+    expect(winner_row.at_css(".ledger__title .ledger__status").text).to eq("Won")
     first_stats = document.at_css(".wallet-stats").text
     expect(first_stats).to include("Pending3", "Won1", "Lost0", "Net+9")
     expect(document.at_css('a[href*="activity_page=2"]')).to be_present
@@ -59,7 +61,7 @@ RSpec.describe "Wallet receipt history" do
     expect(document.at_css('nav[aria-label="Activity history pages"]').text).to include("Newer activity")
   end
 
-  it "keeps stake edits and refunds inside one receipt across pagination" do
+  it "summarizes edits and refunds once without changing the underlying ledger" do
     stub_const("WalletsController::ACTIVITY_LIMIT", 1)
     market = create(:market)
     bet = place_bet(user: fan, market:, outcome: "Lands it", stake: 10)
@@ -70,8 +72,8 @@ RSpec.describe "Wallet receipt history" do
     get wallet_path
 
     expect(document.css(".ledger__entry").map { |row| row["id"] }).to eq([ "bet_#{bet.id}" ])
-    expect(document.css(".ledger__movement").size).to eq(4)
-    expect(document.css(".ledger__movement .ledger__amount").text).to include("−10 credits", "+10 credits", "−20 credits", "+20 credits")
+    expect(document.css("details, .ledger__movement")).to be_empty
+    expect(fan.ledger_entries.where(bet:).order(:id).pluck(:amount)).to eq([ -10, 10, -20, 20 ])
     expect(document.at_css(".ledger__call").text).to include("Bails", "20 credits staked")
     expect(document.at_css(".ledger__status").text).to eq("Refunded")
     expect(document.at_css(".ledger__net").text).to include("0 credits")
