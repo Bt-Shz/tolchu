@@ -6,19 +6,26 @@ module Studio
 
     def index
       Markets::SettleSealed.call(scope: Current.user.created_markets)
+      now = Time.current
       @page = Integer(params[:page].to_s, exception: false)
       @page = 1 unless @page&.between?(1, 100_000)
+
+      scope = Current.user.created_markets
+      @studio_counts = studio_phase_counts(scope, now:)
+      @phase_filter = %w[action live settled cancelled].include?(params[:phase]) ? params[:phase] : "all"
+
       phase_order = Market.sanitize_sql_array([
-        "CASE WHEN status = 'locked' OR (status = 'open' AND locks_at <= ?) THEN 0 WHEN status = 'open' THEN 1 WHEN status = 'resolved' THEN 2 ELSE 3 END", Time.current
+        "CASE WHEN status = 'locked' OR (status = 'open' AND locks_at <= ?) THEN 0 WHEN status = 'open' THEN 1 WHEN status = 'resolved' THEN 2 ELSE 3 END", now
       ])
-      @markets = Current.user.created_markets.includes(:outcomes, :winning_outcome)
-                        .order(Arel.sql(phase_order), created_at: :desc, id: :desc)
-                        .limit(PAGE_SIZE + 1).offset((@page - 1) * PAGE_SIZE).to_a
+      @markets = filtered_studio_scope(scope, now:).includes(:outcomes, :winning_outcome)
+                   .order(Arel.sql(phase_order), created_at: :desc, id: :desc)
+                   .limit(PAGE_SIZE + 1).offset((@page - 1) * PAGE_SIZE).to_a
       @more_markets = @markets.size > PAGE_SIZE
       @markets = @markets.first(PAGE_SIZE)
-      rewards = Current.user.ledger_entries.creator_reward.where(market_id: Current.user.created_markets.select(:id))
+
+      rewards = Current.user.ledger_entries.creator_reward.where(market_id: scope.select(:id))
       @total_creator_rewards = rewards.sum(:amount)
-      @creator_rewards = rewards.where(market_id: @markets.map(&:id)).group(:market_id).sum(:amount)
+      @creator_rewards = @markets.any? ? rewards.where(market_id: @markets.map(&:id)).group(:market_id).sum(:amount) : {}
     end
 
     def new
@@ -77,6 +84,28 @@ module Studio
           redirect_to studio_markets_path, notice: notice.respond_to?(:call) ? notice.call : notice, status: :see_other
         else
           redirect_to studio_markets_path, alert: result.error, status: :see_other
+        end
+      end
+
+      def studio_phase_counts(scope, now:)
+        counts = scope.pick(
+          Arel.sql("COUNT(*)"),
+          Arel.sql(Market.sanitize_sql_array([ "COUNT(*) FILTER (WHERE status = 'locked' OR (status = 'open' AND locks_at <= ?))", now ])),
+          Arel.sql(Market.sanitize_sql_array([ "COUNT(*) FILTER (WHERE status = 'open' AND locks_at > ?)", now ])),
+          Arel.sql("COUNT(*) FILTER (WHERE status = 'resolved')"),
+          Arel.sql("COUNT(*) FILTER (WHERE status = 'cancelled')")
+        )
+        total, needs_result, live, settled, cancelled = Array(counts).map(&:to_i)
+        { total:, needs_result:, live:, settled:, cancelled: }
+      end
+
+      def filtered_studio_scope(scope, now:)
+        case @phase_filter
+        when "action" then scope.awaiting_result(now)
+        when "live" then scope.accepting_bets(now)
+        when "settled" then scope.resolved
+        when "cancelled" then scope.cancelled
+        else scope
         end
       end
   end
