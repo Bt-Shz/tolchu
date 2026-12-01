@@ -5,7 +5,7 @@ const HOLD_DELAY_MS = 250
 const FAST_RAMP_AFTER_MS = 1500
 const FLICK_DISTANCE_PX = 24
 const FLICK_MIN_SPEED = 0.2
-const HAPTICS = { raise: 8, lower: [ 5, 25, 5 ], modeRaise: 10, modeLower: [ 6, 40, 6 ], fire: 20 }
+const HAPTICS = { raise: 8, lower: [ 5, 25, 5 ], fire: 20 }
 
 export default class extends Controller {
   static targets = [ "section", "input", "button", "submit", "stakeLabel", "modeLabel", "modeButton" ]
@@ -71,11 +71,15 @@ export default class extends Controller {
     return [ this.buttonTarget, this.submitTarget, ...this.modeButtonTargets ]
   }
 
-  setMode({ params: { mode } }) {
+  adjustStake({ params: { mode } }) {
     if (this.blocked) return
     this.mode = mode
-    buzz(mode > 0 ? HAPTICS.modeRaise : HAPTICS.modeLower)
+    this.step()
     this.render()
+  }
+
+  invalid(event) {
+    this.showHint(event.target.validationMessage)
   }
 
   startRamp() {
@@ -118,8 +122,13 @@ export default class extends Controller {
 
     const dx = point.x - gesture.start.x
     const dy = point.y - gesture.start.y
-    if (Math.hypot(dx, dy) > FLICK_DISTANCE_PX) {
+    const distance = Math.hypot(dx, dy)
+    const travel = Math.min(distance, 28)
+    gesture.x = distance ? dx / distance * travel : 0
+    gesture.y = distance ? dy / distance * travel : 0
+    if (distance > FLICK_DISTANCE_PX) {
       this.stopRamp()
+      gesture.dragged = true
       gesture.direction = this.nearestDirection(dx, dy)
     } else {
       gesture.direction = null
@@ -139,7 +148,7 @@ export default class extends Controller {
       this.trackSpeed(gesture, { x: event.clientX, y: event.clientY, t: event.timeStamp })
       if (gesture.peakSpeed >= FLICK_MIN_SPEED) return this.fire(gesture.direction)
       this.showHint("Flick to bet")
-    } else if (!wasRamping) {
+    } else if (!wasRamping && !gesture.dragged) {
       this.step()
     }
     this.render()
@@ -253,6 +262,10 @@ export default class extends Controller {
     this.element.classList.toggle("is-lowering", this.mode < 0)
 
     const aimed = this.gesture?.direction
+    this.element.classList.toggle("is-dragging", Boolean(this.gesture))
+    this.element.style.setProperty("--slide-x", `${this.gesture?.x || 0}px`)
+    this.element.style.setProperty("--slide-y", `${this.gesture?.y || 0}px`)
+    this.element.classList.toggle("is-aiming", Boolean(aimed))
     this.sectionTargets.forEach((section) => {
       const radio = section.querySelector("input[type=radio]")
       const estimate = this.inputTarget.validity.valid ? this.estimate(radio.value, stake) : null

@@ -53,6 +53,7 @@ Demo accounts (password for all: `password123`):
 ## Features in this iteration
 
 - Accounts: sign up (1,000 starting credits), sign in/out, protected pages
+- App UI: shared expandable mobile navigation and desktop sidebar, keyboard-safe Account dismissal, integrated playback controls, and directional prediction pads with immediate stake adjustments.
 - Countdown recovery: returning from a background tab preserves unfinished stakes, selected outcomes, and open prediction editors while refreshing the pool and server deadline.
 - Live market updates: committed pool and lifecycle changes send public invalidations over Cable; each viewer fetches their own controls and wallet, with reconnect recovery and a retry after failed refreshes. Prediction placements and changes share a per-user rate limit with per-card feedback.
 - Clip feed: one card per screen, live markets closing soonest first, then markets awaiting a result, then recent

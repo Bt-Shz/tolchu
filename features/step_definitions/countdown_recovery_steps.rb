@@ -239,7 +239,7 @@ When("I resume the countdown tab") do
 end
 
 When("I leave the feed through Turbo navigation") do
-  find("button[aria-label='Open menu']").click
+  step "I open the account menu"
   click_link "How it works"
   expect(page).to have_current_path(how_it_works_path)
 end

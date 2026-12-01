@@ -64,7 +64,7 @@ Then("the market {string} should show my {word} bet of {credits} credits on {str
   within(card_for(question)) do
     pill = find(".bet-pill--#{status}")
     expect(pill).to have_css(".bet-pill__pick", exact_text: outcome)
-    expect(pill.find(".bet-pill__stake").text(:all).squish).to include("#{helpers.number_with_delimiter(stake)} credits")
+    expect(pill.find(".bet-pill__stake").text(:all).delete("◎").squish).to eq("#{helpers.number_with_delimiter(stake)} credits")
   end
 end
 

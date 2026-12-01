@@ -15,6 +15,10 @@ end
 
 World(PadRecoveryWorld)
 
+When("I press {string} {int} times on {string}") do |label, count, question|
+  count.times { recovery_pad(question).find("button[aria-label=#{label.to_json}]").click }
+end
+
 When("I open the recovery feed") do
   visit root_path
   expect(page).to have_css("form.bet-pad.is-enhanced")

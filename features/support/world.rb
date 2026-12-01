@@ -60,6 +60,10 @@ module TolchuWorld
     ApplicationController.helpers
   end
 
+  def open_app_navigation
+    find(".app-menu-handle").click if page.has_css?(".app-menu-handle[aria-expanded='false']", wait: 0)
+  end
+
   def submit_sign_up(username:, email:, password:, confirmation:)
     fill_in "Username", with: username
     fill_in "Email", with: email
