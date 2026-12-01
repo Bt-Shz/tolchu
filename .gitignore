@@ -23,6 +23,10 @@
 
 /public/assets
 
+# Uploaded files stay outside source control.
+/storage/*
+!/storage/.keep
+
 # Ignore key files for decrypting credentials and more.
 /config/*.key
 

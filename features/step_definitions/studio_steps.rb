@@ -2,6 +2,27 @@ When("I fill in the market form with:") do |table|
   table.rows_hash.each { |field, value| fill_in field, with: value }
 end
 
+When("I choose a local composer video") do
+  attach_file "market_clip", Rails.root.join("spec/fixtures/files/clip.mp4"), make_visible: true
+end
+
+When("I drop a local video onto the composer") do
+  data = Base64.strict_encode64(File.binread(Rails.root.join("spec/fixtures/files/clip.mp4")))
+  execute_script(<<~JS, data)
+    const bytes = Uint8Array.from(atob(arguments[0]), c => c.charCodeAt(0));
+    const transfer = new DataTransfer();
+    transfer.items.add(new File([bytes], "dropped.mp4", { type: "video/mp4" }));
+    document.querySelector(".studio-composer__stage").dispatchEvent(new DragEvent("drop", { bubbles: true, dataTransfer: transfer }));
+  JS
+end
+
+Then("the local composer video should be ready") do
+  expect(page).to have_css(".studio-composer__stage.is-loaded")
+  expect(find("video[aria-label='Clip preview']")["src"]).to start_with("blob:")
+  expect(page).to have_field("Clip URL", with: "")
+  expect(page).to have_css("[data-studio-composer-target='fileName']", text: ".mp4")
+end
+
 When("I seal outcome {int} as the answer") do |number|
   choose "sealed_answer_#{number - 1}"
 end

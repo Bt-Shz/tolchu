@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
 const PREVIEW_DEBOUNCE_MS = 300
-const DEFAULT_STAGE_MESSAGE = "Paste a clip URL to preview and scrub to your freeze point."
+const DEFAULT_STAGE_MESSAGE = "Drop a video here or choose from your device. MP4, WebM or MOV, up to 100 MB."
 const PREVIEW_ERROR_MESSAGE = "Preview unavailable from this link. You can still publish if the file plays in browsers."
 
 export default class extends Controller {
@@ -10,7 +10,8 @@ export default class extends Controller {
     "videoUrl", "freezeAt", "outcomeInput", "outcomeRow", "answerRadio", "addOutcomeButton",
     "stage", "video", "stageMessage", "scrubber", "timeLabel",
     "player", "playButton", "muteButton", "fullscreenButton",
-    "testFreezeButton", "announcement", "previewNote"
+    "testFreezeButton", "announcement", "previewNote",
+    "fileInput", "clipSignedId", "fileDetails", "fileName"
   ]
 
   connect() {
@@ -18,6 +19,7 @@ export default class extends Controller {
     this.submitting = false
     this.testingFreeze = false
     this.loadedUrl = null
+    this.localPreviewUrl = null
     this.urlDebounceTimer = null
     this.frameHandle = null
     this.freezeTestRun = 0
@@ -39,7 +41,7 @@ export default class extends Controller {
     document.addEventListener("fullscreenchange", this.handleFullscreenChange)
     document.addEventListener("webkitfullscreenchange", this.handleFullscreenChange)
 
-    if (this.hasVideoUrlTarget && this.videoUrlTarget.value.trim()) {
+    if (this.hasVideoUrlTarget && (this.videoUrlTarget.value.trim() || this.clipSignedIdTarget.value || this.fileInputTarget.files.length)) {
       this.loadPreview()
     }
   }
@@ -142,6 +144,9 @@ export default class extends Controller {
   }
 
   queuePreview() {
+    this.fileInputTarget.value = ""
+    this.clipSignedIdTarget.value = ""
+    this.releaseLocalPreview()
     clearTimeout(this.urlDebounceTimer)
     this.urlDebounceTimer = setTimeout(() => this.loadPreview(), PREVIEW_DEBOUNCE_MS)
   }
@@ -149,8 +154,12 @@ export default class extends Controller {
   loadPreview() {
     if (!this.hasVideoUrlTarget || !this.hasVideoTarget) return
 
-    const url = this.videoUrlTarget.value.trim()
-    if (!this.isPreviewableUrl(url)) {
+    const file = this.fileInputTarget.files[0]
+    if (file && !this.localPreviewUrl) this.localPreviewUrl = URL.createObjectURL(file)
+    const url = this.localPreviewUrl || this.videoUrlTarget.value.trim() || (this.clipSignedIdTarget.value && this.clipSignedIdTarget.dataset.url)
+    this.fileDetailsTarget.hidden = !file && !this.clipSignedIdTarget.value
+    if (file) this.fileNameTarget.textContent = file.name
+    if (!file && !this.isPreviewableUrl(url)) {
       this.resetPreview()
       return
     }
@@ -168,6 +177,56 @@ export default class extends Controller {
     video.preload = "metadata"
     video.src = url
     video.load()
+  }
+
+  chooseFile() {
+    this.fileInputTarget.click()
+  }
+
+  selectFile() {
+    const file = this.fileInputTarget.files[0]
+    if (!file) return
+    if (file.size > 100 * 1024 * 1024 || !/\.(mp4|webm|mov)$/i.test(file.name)) {
+      this.fileInputTarget.value = ""
+      this.releaseLocalPreview()
+      this.loadPreview()
+      this.showPreviewNote("Choose an MP4, WebM or MOV video of 100 MB or smaller.")
+      return
+    }
+    clearTimeout(this.urlDebounceTimer)
+    this.releaseLocalPreview()
+    this.clipSignedIdTarget.value = ""
+    this.videoUrlTarget.value = ""
+    this.freezeAtTarget.value = "0"
+    this.markDirty()
+    this.loadPreview()
+  }
+
+  dragOver(event) {
+    if (!Array.from(event.dataTransfer.types).includes("Files")) return
+    event.preventDefault()
+    event.dataTransfer.dropEffect = "copy"
+    this.stageTarget.classList.add("is-dragging")
+  }
+
+  dragLeave(event) {
+    if (!this.stageTarget.contains(event.relatedTarget)) this.stageTarget.classList.remove("is-dragging")
+  }
+
+  dropFile(event) {
+    event.preventDefault()
+    this.stageTarget.classList.remove("is-dragging")
+    if (event.dataTransfer.files.length !== 1) {
+      this.showPreviewNote("Choose one video at a time.")
+      return
+    }
+    this.fileInputTarget.files = event.dataTransfer.files
+    this.selectFile()
+  }
+
+  releaseLocalPreview() {
+    if (this.localPreviewUrl) URL.revokeObjectURL(this.localPreviewUrl)
+    this.localPreviewUrl = null
   }
 
   onVideoLoadedMetadata() {
@@ -457,6 +516,7 @@ export default class extends Controller {
 
   teardownVideo() {
     this.loadedUrl = null
+    this.releaseLocalPreview()
     this.cancelFreezeTest()
     if (!this.hasVideoTarget) return
 

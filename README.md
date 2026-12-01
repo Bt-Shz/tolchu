@@ -50,6 +50,7 @@ Demo accounts (password for all: `password123`):
 6. **Post your own market** from **Studio → New market** with a direct HTTPS MP4 or WebM link. Scrub the player
    or pause to select the freeze frame (halfway by default). **Test freeze** replays from the start to the displayed frame. Start with two outcomes, use **+ Add outcome** for up to four, and select the circle beside the ending that actually happens.
    Playback, sound and fullscreen controls sit on the preview; fullscreen keeps the timeline and freeze test available.
+   You can also drop a video onto the preview or tap it to open your device’s video picker. Uploads accept MP4, WebM and MOV files up to 100 MB and stay selected after form validation errors. Local uploads live in `storage/` through Active Storage; hosted deployments need a persistent storage service.
    The answer is sealed for automatic settlement after betting closes. Older markets without a sealed answer
    (like *"Does #67 finish at the rim?"*) are settled by hand from Studio. Studio also shows your creator earnings.
    The editor groups the clip and freeze preview, prediction choices and sealed answer, then publishing settings. Studio pairs each market with its pool split and available actions; phase filters help find markets needing a result.

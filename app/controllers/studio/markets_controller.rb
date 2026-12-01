@@ -36,7 +36,7 @@ module Studio
     def create
       @market = Current.user.created_markets.build(market_params)
       @market.sealed_answer_label = sealed_answer_label
-      if @market.save
+      if attach_uploaded_clip && @market.save
         redirect_to studio_markets_path, notice: "Your market is live! Betting closes #{helpers.time_ago_in_words(@market.locks_at)} from now."
       else
         build_blank_outcomes
@@ -61,6 +61,28 @@ module Studio
     end
 
     private
+      def attach_uploaded_clip
+        upload = params.dig(:market, :clip)
+        signed_id = params.dig(:market, :clip_signed_id)
+        return true if upload.blank? && signed_id.blank?
+
+        if upload.present?
+          unless upload.is_a?(ActionDispatch::Http::UploadedFile) && upload.size <= Market::MAX_CLIP_SIZE
+            @market.errors.add(:clip, "must be a video file of 100 MB or smaller")
+            return false
+          end
+          blob = ActiveStorage::Blob.create_and_upload!(io: upload, filename: upload.original_filename, content_type: upload.content_type)
+        else
+          blob = ActiveStorage::Blob.find_signed!(signed_id)
+        end
+        @market.clip.attach(blob)
+        @market.video_url = rails_blob_path(blob, only_path: true)
+        true
+      rescue ActiveSupport::MessageVerifier::InvalidSignature, ActiveRecord::RecordNotFound
+        @market.errors.add(:clip, "could not be found. Choose the video again")
+        false
+      end
+
       def set_market
         @market = Current.user.created_markets.find(params[:id])
       end

@@ -4,6 +4,25 @@ Feature: Compose a prediction beside the clip
     Given I am signed in as "StuntLab"
     When I go to the new market page
 
+  Scenario: Choose a local video and publish it
+    When I choose a local composer video
+    Then the local composer video should be ready
+    When I scrub the composer clip to 1.2 seconds
+    And I fill in the market form with:
+      | Question  | Will the uploaded clip land? |
+      | Outcome 1 | Yes                         |
+      | Outcome 2 | No                          |
+    And I seal outcome 1 as the answer
+    And I press "Publish market"
+    Then I should see "Your market is live!"
+    And my studio should list "Will the uploaded clip land?" as "Live"
+
+  Scenario: Drop a video onto the preview
+    When I drop a local video onto the composer
+    Then the local composer video should be ready
+    When I scrub the composer clip to 1.2 seconds
+    Then the composer should use a paused freeze frame at 1.2 seconds
+
   Scenario: Add only the outcome fields needed and seal an answer inline
     Then the composer should show 2 outcome fields
     When I fill in the market form with:

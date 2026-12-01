@@ -3,6 +3,8 @@ require "uri"
 class Market < ApplicationRecord
   MIN_OUTCOMES = 2
   MAX_OUTCOMES = 4
+  MAX_CLIP_SIZE = 100.megabytes
+  CLIP_CONTENT_TYPES = %w[video/mp4 video/webm video/quicktime].freeze
   BETTING_WINDOWS = {
     "1 minute" => 1,
     "5 minutes" => 5,
@@ -17,6 +19,7 @@ class Market < ApplicationRecord
   belongs_to :winning_outcome, class_name: "Outcome", optional: true
   has_many :outcomes, -> { order(:position, :id) }, dependent: :destroy, inverse_of: :market
   has_many :bets, dependent: :restrict_with_error
+  has_one_attached :clip
   has_one :sealed_winner, -> { where(sealed_winner: true) }, class_name: "Outcome", inverse_of: :market
 
   enum :status, { open: "open", locked: "locked", resolved: "resolved", cancelled: "cancelled" },
@@ -31,6 +34,7 @@ class Market < ApplicationRecord
   validates :description, length: { maximum: 500 }
   validates :video_url, presence: true, length: { maximum: 500 }
   validate :video_url_must_be_supported
+  validate :uploaded_clip_must_be_supported
   validate :video_url_must_be_unused, if: -> { video_url.present? && (new_record? || will_save_change_to_video_url?) }
   validates :freeze_at, numericality: { greater_than_or_equal_to: 0, less_than: 600 }
   validates :locks_at, presence: true
@@ -88,6 +92,13 @@ class Market < ApplicationRecord
   end
 
   private
+    def uploaded_clip_must_be_supported
+      return unless clip.attached?
+
+      errors.add(:clip, "must be an MP4, WebM or MOV video") unless CLIP_CONTENT_TYPES.include?(clip.blob.content_type)
+      errors.add(:clip, "must be 100 MB or smaller") if clip.blob.byte_size > MAX_CLIP_SIZE
+    end
+
     def video_url_must_be_unused
       return if errors[:video_url].any?
 

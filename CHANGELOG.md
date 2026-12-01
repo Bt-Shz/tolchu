@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Choose videos from your device or drop them onto the Studio preview; publish uploaded clips through Rails file storage while retaining URL-based clips.
 - Make “Test freeze” capture the displayed frame, wait for rewinding before testing, ignore stale playback callbacks and return to the exact selected time; pausing the preview now saves that frame.
 - Place the creator’s “asks” attribution above the question in feed players.
 - Toggle Studio preview playback by clicking or tapping the video, with keyboard support and no separate play button.

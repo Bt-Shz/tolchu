@@ -7,7 +7,7 @@
     <p class="studio-composer-header__lead muted">Stop the clip before the reveal. Let viewers call what happens next.</p>
   </header>
 
-  <%= form_with model: @market, url: studio_markets_path, class: "stack-form studio-composer",
+  <%= form_with model: @market, url: studio_markets_path, class: "stack-form studio-composer", html: { multipart: true },
         data: {
           controller: "studio-composer",
           action: "input->studio-composer#markDirty change->studio-composer#markDirty submit->studio-composer#handleSubmit"
@@ -25,7 +25,7 @@
                   placeholder: "https://example.com/clip.mp4…",
                   inputmode: "url",
                   maxlength: 500,
-                  required: true,
+                  value: (@market.clip.attached? ? "" : @market.video_url),
                   spellcheck: false,
                   autocomplete: "off",
                   aria: { describedby: "clip-url-hint" },
@@ -33,15 +33,21 @@
                     studio_composer_target: "videoUrl",
                     action: "input->studio-composer#queuePreview"
                   } %>
-            <p class="hint" id="clip-url-hint">Direct MP4 or WebM link, ideally under 20 seconds. Each clip URL can only be published once.</p>
+            <p class="hint" id="clip-url-hint">Paste a direct video link, or choose a file below. Ideally under 20 seconds.</p>
           </div>
+
+          <%= form.file_field :clip, accept: "video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov", hidden: true,
+                data: { studio_composer_target: "fileInput", action: "change->studio-composer#selectFile" } %>
+          <%= hidden_field_tag "market[clip_signed_id]", (@market.clip.blob.signed_id if @market.clip.attached?),
+                data: { studio_composer_target: "clipSignedId", url: (@market.video_url if @market.clip.attached?) } %>
 
           <%= form.hidden_field :freeze_at, data: { studio_composer_target: "freezeAt" } %>
 
           <p class="hint studio-composer__preview-note" data-studio-composer-target="previewNote" aria-live="polite" hidden></p>
         </section>
 
-        <aside class="studio-composer__stage" aria-label="Clip preview and freeze point" data-studio-composer-target="stage">
+        <aside class="studio-composer__stage" aria-label="Clip preview and freeze point" data-studio-composer-target="stage"
+               data-action="dragover->studio-composer#dragOver dragleave->studio-composer#dragLeave drop->studio-composer#dropFile">
           <div class="studio-stage" data-studio-composer-target="player">
             <div class="studio-stage__viewport">
               <video class="studio-stage__video"
@@ -51,10 +57,10 @@
                      preload="metadata"
                      data-studio-composer-target="video"
                      data-action="loadedmetadata->studio-composer#onVideoLoadedMetadata loadeddata->studio-composer#onVideoLoadedData timeupdate->studio-composer#onVideoTimeUpdate play->studio-composer#renderPlayback pause->studio-composer#renderPlayback ended->studio-composer#onVideoEnded error->studio-composer#onVideoError"></video>
-              <div class="studio-stage__empty">
+              <button type="button" class="studio-stage__empty" aria-label="Choose a video" data-action="studio-composer#chooseFile">
                 <%= ui_icon(:studio, width: 28, height: 28, class: "studio-stage__empty-icon") %>
-                <p class="studio-stage__empty-text" data-studio-composer-target="stageMessage" aria-live="polite">Paste a clip URL to preview and scrub to your freeze point.</p>
-              </div>
+                <span class="studio-stage__empty-text" data-studio-composer-target="stageMessage" aria-live="polite">Drop a video here or choose from your device. MP4, WebM or MOV, up to 100 MB.</span>
+              </button>
               <button type="button" class="studio-stage__video-toggle"
                       aria-label="Play clip"
                       data-studio-composer-target="playButton"
@@ -95,6 +101,10 @@
 
               <p class="visually-hidden" data-studio-composer-target="announcement" aria-live="polite"></p>
             </div>
+          </div>
+          <div class="studio-stage__file" data-studio-composer-target="fileDetails" hidden>
+            <span data-studio-composer-target="fileName"><%= @market.clip.filename if @market.clip.attached? %></span>
+            <button type="button" class="studio-composer__add" data-action="studio-composer#chooseFile">Change video</button>
           </div>
         </aside>
 
