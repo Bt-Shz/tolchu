@@ -30,11 +30,13 @@ RSpec.describe "Creator earnings" do
 
     document = Nokogiri::HTML5(response.body)
     expect(document.at_css("#creator-earnings-total").text).to eq("10 credits")
+    expect(document.at_css("#creator-earnings-total .credit-amount svg[aria-hidden='true']")).to be_present
+    expect(document.at_css("#creator-earnings-total .visually-hidden").text).to eq("credits")
     [ first, second ].each do |market|
       reward = document.at_css("#studio_market_#{market.id} .settlement div:nth-child(3) dd")
       expect(reward.text).to eq("5 credits")
     end
-    expect(response.body).not_to include("999 credits")
+    expect(document.text).not_to include("999 credits")
   end
 
   it "does not include another creator's rewards or market details" do

@@ -9,10 +9,9 @@ Feature: Pay predictions on a sealed clip result
     And I fill in the market form with:
       | Question                     | Will the sealed trick land?      |
       | Clip URL                     | https://cdn.example.com/flip.mp4 |
-      | Freeze the clip at (seconds) | 4.5                              |
       | Outcome 1                    | Lands                            |
       | Outcome 2                    | Bails                            |
-    And I select "Outcome 1" from "What actually happens?"
+    And I seal outcome 1 as the answer
     And I select "1 minute" from "Betting window"
     And I press "Publish market"
     Given "alice" has predicted "Lands" with 100 credits on "Will the sealed trick land?"
