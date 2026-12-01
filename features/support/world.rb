@@ -83,6 +83,11 @@ module TolchuWorld
     fill_in "Stake", with: stake
     click_button "Place bet"
   end
+
+  def expect_activity(description, amount)
+    row = find("table.ledger tbody tr", text: description, match: :first)
+    expect(row).to have_css("td", exact_text: helpers.signed_credits(amount))
+  end
 end
 
 World(TolchuWorld)
