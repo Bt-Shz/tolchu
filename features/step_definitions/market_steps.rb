@@ -36,6 +36,21 @@ Given("{string} has been cancelled") do |question|
   raise result.error if result.failure?
 end
 
+Given("{string} uses the exact same clip URL as {string}") do |question, original|
+  # Model historical duplicates from before publication enforced unique URLs.
+  market_named(question).update_columns(video_url: market_named(original).video_url)
+end
+
+When("I go to the feed focused on {string}") do |question|
+  visit root_path(focus: market_named(question).id)
+end
+
+Then("the clip used by {string} should appear exactly once in the feed") do |question|
+  url = market_named(question).video_url
+  videos = all("article.clip-card video", visible: :all)
+  expect(videos.count { |video| video[:src] == url }).to eq(1)
+end
+
 Then("the market {string} should be marked {string}") do |question, phase|
   css_phase = { "Live" => "open", "Locked" => "locked", "Settled" => "resolved" }.fetch(phase)
   expect(card_for(question)[:class].split).to include("clip-card--#{css_phase}")
@@ -55,6 +70,10 @@ end
 
 Then("the market {string} should say {string}") do |question, text|
   within(card_for(question)) { expect(page).to have_content(text) }
+end
+
+Then("the market {string} should show my payout multiplier as {string}") do |question, multiple|
+  expect(card_for(question)).to have_css(".bet-pill__odds", exact_text: multiple)
 end
 
 Then("the market {string} should have {credits} credits in the pool from {int} prediction(s)") do |question, amount, count|

@@ -14,7 +14,7 @@ RSpec.describe Market do
     it { is_expected.to validate_presence_of(:video_url) }
     it { is_expected.to validate_numericality_of(:freeze_at).is_greater_than_or_equal_to(0).is_less_than(600) }
 
-    it "accepts http(s) links and root-relative paths for the clip" do
+    it "accepts HTTPS links and root-relative paths for the clip" do
       expect(build(:market, video_url: "https://cdn.example.com/a.mp4")).to be_valid
       expect(build(:market, video_url: "/clips/a.mp4")).to be_valid
     end
@@ -23,7 +23,7 @@ RSpec.describe Market do
       %w[javascript:alert(1) ftp://example.com/a.mp4 not-a-url].each do |url|
         market = build(:market, video_url: url)
         expect(market).not_to be_valid
-        expect(market.errors.full_messages).to include("Clip URL must be an http(s) link to a video file")
+        expect(market.errors.full_messages).to include("Clip URL must be an HTTPS link or a root-relative path to a video file")
       end
     end
 

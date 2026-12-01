@@ -3,13 +3,22 @@ module CountdownRecoveryHelpers
     visit root_path
     card = card_for(question)
     expect(card).to have_css(".bet-pad--live.is-enhanced")
+    # These scenarios isolate countdown retry counts; actual Cable recovery has its own browser stories.
+    card.execute_script('this.dataset.controller = this.dataset.controller.replace("live-market", "")')
     execute_script(<<~JS, card["data-countdown-refresh-url-value"], failures, unavailable, delay, stalled)
       window.tolchuSamePage = true;
       const state = window.countdownRecovery = {
-        requests: 0, submissions: 0, aborts: 0,
+        requests: 0, submissions: 0, aborts: 0, reopened: false,
         failures: arguments[1], unavailable: arguments[2], delay: arguments[3], stalled: arguments[4]
       };
       const cardPath = new URL(arguments[0], location.href).pathname;
+      const cardId = document.querySelector(`article[data-countdown-refresh-url-value="${arguments[0]}"]`).id;
+      let closed = false;
+      new MutationObserver(() => {
+        const card = document.getElementById(cardId);
+        if (card?.classList.contains("is-locked")) closed = true;
+        if (closed && card?.querySelector(".bet-pad--live button:enabled")) state.reopened = true;
+      }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "disabled"] });
       const originalFetch = window.fetch.bind(window);
       document.addEventListener("submit", (event) => {
         if (event.target.matches("form.bet-pad--live")) state.submissions += 1;
@@ -34,7 +43,10 @@ module CountdownRecoveryHelpers
         }
         if (state.unavailable) return new Response("Unavailable", { status: 503 });
         const response = await originalFetch(input, options);
-        if (state.delay) await new Promise((resolve) => setTimeout(resolve, state.delay));
+        if (state.delay) {
+          if ((await response.clone().text()).includes('data-countdown-live-value="true"')) state.delayedOpen = true;
+          await new Promise((resolve) => setTimeout(resolve, state.delay));
+        }
         return response;
       };
     JS
@@ -52,6 +64,61 @@ end
 
 World(CountdownRecoveryHelpers)
 
+Given("I have a prediction on {string}") do |question|
+  predict!(user: current_user, market: market_named(question), outcome: "Yes", stake: 10)
+end
+
+When("I draft stake {string} on {string} for {string}") do |stake, outcome, question|
+  card = card_for(question)
+  card.find("li.bet-pad__section", text: outcome).find("input[type=radio]", visible: :all).send_keys(:space)
+  execute_script(<<~JS, card, stake)
+    const input = arguments[0].querySelector('input[name="stake"]');
+    input.value = arguments[1];
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    arguments[0].querySelector("button.bet-pad__button").focus();
+    window.countdownDraftCard = arguments[0];
+  JS
+end
+
+When("another fan adds {int} credits on {string} for {string}") do |stake, outcome, question|
+  predict!(user: find_or_create_user("other_countdown_fan"), market: market_named(question), outcome:, stake:)
+end
+
+Then("the countdown should have completed an open recovery") do
+  # Wait for Turbo's stream render, rather than passing on the original draft before the reply.
+  expect(settled do
+    evaluate_script("document.getElementById('wallet-balance') !== window.countdownOriginalWallet")
+  end).to be(true)
+end
+
+When("I background and resume the countdown tab {int} times") do |count|
+  count.times do
+    steps "When I background the countdown tab\nAnd I resume the countdown tab\nThen the countdown should have completed an open recovery"
+  end
+end
+
+When("my countdown session ends in another tab") do
+  current_user.sessions.destroy_all
+end
+
+Then("the countdown card for {string} should offer sign in") do |question|
+  expect(card_for(question)).to have_link("Sign in to predict")
+  expect(card_for(question)).to have_no_css("form.bet-pad--live")
+end
+
+Then("my draft stake {string} on {string} for {string} should retain keyboard focus") do |stake, outcome, question|
+  card = card_for(question)
+  expect(card.find('input[name="stake"]', visible: :all).value).to eq(stake)
+  expect(card.find("li.bet-pad__section", text: outcome).find("input[type=radio]", visible: :all)).to be_checked
+  expect(card.find("form.bet-pad--live")).to be_visible
+  expect(evaluate_script("document.activeElement === window.countdownDraftCard.querySelector('button.bet-pad__button')")).to be(true)
+  expect(evaluate_script("window.countdownDraftCard.isConnected")).to be(true)
+end
+
+Then("the recovered pool for {string} should contain {int} credits") do |question, amount|
+  expect(card_for(question)).to have_css(".clip-card__pool strong", exact_text: "#{amount} credits")
+end
+
 When("I watch the countdown for {string}") do |question|
   watch_countdown(question)
 end
@@ -59,6 +126,31 @@ end
 When("I watch {string} with slow card refresh replies") do |question|
   watch_countdown(question, delay: 2200)
 end
+
+When("I watch {string} with a delayed open recovery") do |question|
+  watch_countdown(question, delay: 4200)
+end
+
+Then("countdown recovery should never have reopened the closed pad") do
+  expect(evaluate_script("window.countdownRecovery.delayedOpen")).to be(true)
+  expect(evaluate_script("window.countdownRecovery.reopened")).to be(false)
+end
+
+When("the countdown for {string} will lock in {int} seconds") do |question, seconds|
+  market = market_named(question)
+  market.update_columns(locks_at: seconds.seconds.from_now)
+  reconnect_countdown(question,
+    "data-countdown-locks-at-value": market.locks_at.iso8601(3),
+    "data-countdown-server-now-value": Time.current.iso8601(3))
+  expect(card_for(question)).to have_css("button.bet-pad__button:enabled")
+end
+
+When("the countdown viewport is {int} pixels wide and {int} pixels tall") do |width, height|
+  page.driver.browser.execute_cdp("Emulation.setDeviceMetricsOverride", width:, height:, deviceScaleFactor: 1, mobile: false)
+  expect(evaluate_script("[window.innerWidth, window.innerHeight]")).to eq([ width, height ])
+end
+
+After("@countdown_viewport") { page.driver.browser.execute_cdp("Emulation.clearDeviceMetricsOverride") }
 
 When("I watch {string} with its first card refresh failing") do |question|
   watch_countdown(question, failures: 1)
@@ -128,6 +220,7 @@ end
 
 When("I background the countdown tab") do
   execute_script(<<~JS)
+    window.countdownOriginalWallet = document.getElementById("wallet-balance");
     Object.defineProperty(document, "hidden", { configurable: true, get: () => true });
     document.dispatchEvent(new Event("visibilitychange"));
   JS
@@ -146,7 +239,7 @@ When("I resume the countdown tab") do
 end
 
 When("I leave the feed through Turbo navigation") do
-  find("button[aria-label='Open menu']").click
+  find("button[aria-label='Open account menu']").click
   click_link "How it works"
   expect(page).to have_current_path(how_it_works_path)
 end

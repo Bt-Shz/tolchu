@@ -2,5 +2,8 @@
 require_relative "../config/boot"
 require "bundler/audit/cli"
 
-ARGV.concat %w[ --config config/bundler-audit.yml ] if ARGV.empty? || ARGV.include?("check")
+if ARGV.empty? || ARGV.include?("check")
+  ARGV.concat %w[ --config config/bundler-audit.yml ]
+  ARGV << "--update" unless ARGV.any? { |argument| %w[ --update --no-update --skip-update ].include?(argument) }
+end
 Bundler::Audit::CLI.start

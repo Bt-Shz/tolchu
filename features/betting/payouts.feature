@@ -71,6 +71,7 @@ Feature: Parimutuel payouts
     And the market "Will the free throw go in?" should say "×1.90"
     And my balance should be 1,090 credits
 
+  @javascript
   Scenario: Seeing a losing prediction on the clip
     Given I am signed in as "carol"
     And I have predicted "Brick" with 100 credits on "Will the free throw go in?"
@@ -79,3 +80,4 @@ Feature: Parimutuel payouts
     And I go to the feed
     Then the market "Will the free throw go in?" should show my lost bet of 100 credits on "Brick"
     And the market "Will the free throw go in?" should say "−100"
+    And the market "Will the free throw go in?" should show my payout multiplier as "×0.00"
