@@ -478,47 +478,81 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); outline
 .settlement dt { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
 .settlement dd { margin: 0; font-weight: 800; }
 
-.wallet-hero {
-  padding: 1.5rem; border-radius: var(--radius);
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-}
+.wallet-page { max-width: 960px; padding-top: clamp(1.5rem, 5vh, 4rem); }
+.wallet-hero { padding-bottom: 0.5rem; }
 .wallet-hero p { margin: 0; }
+.wallet-hero__heading { margin-bottom: 2.5rem; }
+.wallet-hero__heading h1 { margin: 0; font-size: 1.5rem; font-weight: 650; }
 .wallet-topup {
-  display: block; margin: 0.6rem 0 0 auto; padding: 0.3rem 0.85rem; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+  flex: none; min-width: 48px; min-height: 48px; padding: 0.65rem; border-radius: 999px;
   border: 1px solid var(--border); background: var(--surface); color: var(--muted);
-  font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+  font: inherit; font-weight: 600; cursor: pointer;
 }
-.wallet-topup:hover { color: var(--text); border-color: var(--accent); }
-.wallet-hero__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
-.wallet-hero__top form { margin: 0; }
-.wallet-hero__balance { font-size: 2.4rem; font-weight: 900; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.wallet-hero__unit { font-size: 1rem; font-weight: 700; color: var(--muted); letter-spacing: 0; }
-.wallet-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; margin: 1rem 0 0; }
-.wallet-stats div { padding: 0.5rem 0.6rem; border-radius: var(--radius-sm); background: var(--surface); }
-.wallet-stats dt { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
-.wallet-stats dd { margin: 0; font-weight: 800; font-size: 1.1rem; }
-.bet-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
-.bet-row {
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  padding: 0.8rem 1rem; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--border);
-}
-.bet-row p { margin: 0; font-size: 0.88rem; }
-.bet-row__question { color: var(--text); font-weight: 700; }
-.bet-row__status { font-weight: 800; white-space: nowrap; font-size: 0.9rem; }
-.bet-row--won .bet-row__status { color: var(--win); }
-.bet-row--lost .bet-row__status { color: var(--loss); }
-.bet-row--pending .bet-row__status { color: var(--pending); }
-.bet-row--refunded .bet-row__status { color: var(--muted); }
+.wallet-topup svg { width: 18px; height: 18px; }
+.wallet-topup:hover { color: var(--text); border-color: var(--muted); }
+.wallet-hero__top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.wallet-hero__top > div { min-width: 0; }
+.wallet-hero__balance { font-size: clamp(2.5rem, 5vw, 3.75rem); font-weight: 700; line-height: 1.25; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.wallet-hero__unit { display: inline-block; font-size: 1rem; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.wallet-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+.wallet-stats dt { color: var(--muted); font-size: 0.88rem; }
+.wallet-stats dd { margin: 0.25rem 0 0; font-weight: 600; font-size: 1.35rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.wallet-page .page-section { margin-top: 3rem; }
+.wallet-page h2 { margin-bottom: 0.75rem; font-size: 1.25rem; font-weight: 650; }
+.ledger__description { color: var(--text); }
 .data-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
 .data-table th, .data-table td { text-align: left; padding: 0.55rem 0.5rem; border-bottom: 1px solid var(--border); }
 .data-table th { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
 .data-table tr.is-winner td { color: var(--win); font-weight: 700; }
 .amount--up { color: var(--win); font-weight: 700; }
 .amount--down { color: var(--loss); font-weight: 700; }
+.ledger { list-style: none; padding: 0; margin: 0; }
+.ledger__entry { padding: 1.75rem 0; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+.ledger__heading { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; }
+.wallet-page .ledger__title { margin: 0; font-size: 1.05rem; font-weight: 600; line-height: 1.4; text-wrap: pretty; }
+.ledger__title svg { display: inline-block; width: 20px; height: 20px; margin-right: 0.6rem; vertical-align: middle; color: var(--muted); }
+.ledger__status { flex: none; display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.82rem; font-weight: 600; }
+.ledger__status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.ledger__entry--won .ledger__status { color: var(--win); }
+.ledger__entry--lost .ledger__status { color: var(--loss); }
+.ledger__entry--pending .ledger__status { color: var(--pending); }
+.ledger__entry--refunded .ledger__status { color: var(--muted); }
+.ledger__receipt { display: grid; grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr) minmax(100px, auto); gap: 1rem; align-items: center; margin: 1.25rem 0 0.75rem; padding: 1rem 1.25rem; border-radius: var(--radius-sm); background: var(--surface-2); }
+.ledger__call, .ledger__return, .ledger__net { display: grid; gap: 0.25rem; min-width: 0; }
+.ledger__label, .ledger__note { color: var(--muted); font-size: 0.78rem; }
+.ledger__call strong, .ledger__return strong { font-size: 1rem; font-weight: 600; }
+.ledger__connector { color: var(--faint); text-align: center; font-size: 1.25rem; }
+.ledger__net { text-align: right; font-variant-numeric: tabular-nums; }
+.ledger__net strong { font-size: 1.6rem; line-height: 1.25; font-weight: 650; }
+.ledger__unit { font-size: 0.78rem; font-weight: 500; color: var(--muted); }
+.ledger__details summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; min-height: 44px; cursor: pointer; color: var(--muted); font-size: 0.78rem; list-style: none; touch-action: manipulation; }
+.ledger__details summary::-webkit-details-marker { display: none; }
+.ledger__details summary::before { content: "+"; font-size: 1.1rem; width: 16px; }
+.ledger__details[open] summary::before { content: "−"; }
+.ledger__details summary:hover { color: var(--text); }
+.ledger__details summary time { margin-left: auto; }
+.ledger__movements { list-style: none; margin: 0; padding: 0 0 0 1.25rem; border-left: 1px solid var(--border); }
+.ledger__movement { display: flex; justify-content: space-between; gap: 1rem; padding: 0.75rem 0; font-size: 0.85rem; }
+.ledger__movement > div { min-width: 0; }
+.ledger__movement time { display: block; color: var(--muted); font-size: 0.75rem; margin-top: 0.25rem; }
+.ledger__totals { display: grid; gap: 0.25rem; text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.ledger__amount { font-size: 1rem; font-weight: 600; line-height: 1.3; }
+.ledger__balance { color: var(--muted); font-size: 0.78rem; }
+.ledger__standalone-meta { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.5rem; color: var(--muted); font-size: 0.78rem; }
+.wallet-page nav { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
 @media (max-width: 520px) {
-  .wallet-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ledger th:nth-child(1), .ledger td:nth-child(1) { display: none; }
+  .wallet-hero__heading { margin-bottom: 2rem; }
+  .wallet-stats { gap: 0.75rem; }
+  .wallet-page .page-section { margin-top: 2.5rem; }
+  .ledger__heading { gap: 1rem; }
+  .wallet-page .ledger__title { font-size: 0.95rem; }
+  .ledger__receipt { grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1fr); gap: 0.75rem; padding: 1rem; }
+  .ledger__net { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem; border-top: 1px solid var(--border); padding-top: 0.75rem; margin-top: 0.25rem; }
+  .ledger__call strong, .ledger__return strong { font-size: 0.9rem; }
+  .ledger__movement { flex-wrap: wrap; }
+  .ledger__totals { text-align: left; }
+  .ledger__balance { font-size: 0.72rem; }
 }
 
 .prose h1 { font-size: 2rem; letter-spacing: -0.02em; }

@@ -29,8 +29,10 @@ RSpec.describe "Wallet" do
 
       get wallet_path
 
-      expect(response.body).to include(%(<p class="wallet-hero__balance">1,050 <span class="wallet-hero__unit">credits</span>))
-      expect(response.body).to include("Won +90", "Pending")
+      expect(Nokogiri::HTML5(response.body).at_css(".wallet-hero__balance").text).to eq("1,050 credits")
+      document = Nokogiri::HTML5(response.body)
+      expect(document.css(".ledger__status").map(&:text)).to include("Won", "Pending")
+      expect(document.css(".ledger__net").text).to include("+90")
       expect(response.body).to include("Welcome bonus", "Prediction on “Will the free throw go in?”", "Won “Will the free throw go in?”")
       expect(response.body).to include("−100", "+190", "+1,000")
     end
@@ -45,7 +47,10 @@ RSpec.describe "Wallet" do
 
       get wallet_path
 
-      expect(response.body).to include("Lost −30", "Refunded", "Refund for “Will he land the kickflip?”")
+      document = Nokogiri::HTML5(response.body)
+      expect(document.css(".ledger__status").map(&:text)).to include("Lost", "Refunded")
+      expect(document.css(".ledger__net").text).to include("−30")
+      expect(response.body).to include("Refund for “Will he land the kickflip?”")
     end
 
     it "nudges new users toward the feed" do

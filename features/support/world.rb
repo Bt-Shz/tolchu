@@ -81,8 +81,12 @@ module TolchuWorld
   end
 
   def expect_activity(description, amount)
-    row = find("table.ledger tbody tr", text: description, match: :first)
-    expect(row).to have_css("td", exact_text: helpers.signed_credits(amount))
+    row = find(".ledger__movement, .ledger__entry:not(:has(details))", text: description, visible: :all, match: :first)
+    if row[:class].split.include?("ledger__movement")
+      details = row.find(:xpath, "ancestor::details", visible: :all)
+      details.find("summary").click unless details[:open]
+    end
+    expect(row).to have_css(".ledger__amount", exact_text: "#{helpers.signed_credits(amount)} credits")
   end
 end
 

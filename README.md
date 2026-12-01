@@ -69,7 +69,9 @@ Demo accounts (password for all: `password123`):
   scaled by the pool's *contest score*
 - Creator studio: post a market with a sealed answer, lock betting early, declare results for older markets,
   cancel and refund
-- Wallet: balance, pending/won/lost/refunded predictions, and an append-only ledger of every credit movement
+- Wallet: one receipt per prediction, showing the call, stake, returned credits and net result, with expandable credit movements. Bonuses and creator rewards remain individual activity items.
+  Activity pages contain 50
+  prediction receipts or standalone credits; summary statistics cover all history.
 - How-it-works explainer for first-time bettors
 
 ## Running locally
