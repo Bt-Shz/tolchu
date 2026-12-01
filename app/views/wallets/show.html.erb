@@ -8,7 +8,7 @@
     <div class="wallet-hero__top">
       <div>
         <p class="muted">Available balance</p>
-        <p class="wallet-hero__balance"><span data-wallet-hero-amount><%= @user.balance.to_fs(:delimited) %></span> <span class="wallet-hero__unit"><%= ui_icon(:credits) %><span class="visually-hidden">credits</span></span></p>
+        <p class="wallet-hero__balance"><span data-wallet-hero-amount><%= wallet_snapshot.fetch(:amount).to_fs(:delimited) %></span> <span class="wallet-hero__unit"><%= ui_icon(:credits) %><span class="visually-hidden">credits</span></span></p>
       </div>
       <button type="button" class="wallet-topup" aria-label="Add Tolchu Points" title="Add Tolchu Points">+ <%= ui_icon(:credits) %></button>
     </div>

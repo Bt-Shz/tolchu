@@ -1,10 +1,11 @@
 require "rails_helper"
 
-RSpec.describe "Wallet receipt history" do
+RSpec.describe "Wallet and Studio history pages" do
   let(:fan) { create(:user) }
 
   before do
     stub_const("WalletsController::ACTIVITY_LIMIT", 2)
+    stub_const("Studio::MarketsController::PAGE_SIZE", 2)
     sign_in_as fan
   end
 
@@ -120,4 +121,43 @@ RSpec.describe "Wallet receipt history" do
     expect(response.body).to include("No activity on this page.", "Newer activity")
   end
 
+  it "orders Studio phases before limiting and keeps earnings across all pages" do
+    locked = create(:market, :locked, creator: fan)
+    expired = create(:market, :expired, creator: fan)
+    open_market = create(:market, creator: fan)
+    resolved = create(:market, :locked, creator: fan)
+    Markets::Resolve.call(market: resolved, winning_outcome_id: resolved.outcomes.first.id)
+    fan.wallet.credit!(7, kind: :creator_reward, market: resolved)
+    foreign = create(:market, :locked)
+    create(:user).wallet.credit!(900, kind: :creator_reward, market: foreign)
+
+    count = loaded_records("Market") { get studio_markets_path }
+
+    expect(count).to be <= 3
+    expect(document.css("article.studio-card").map { |card| card["id"] }).to eq([ expired, locked ].map { |market| "studio_market_#{market.id}" })
+    expect(document.at_css("#creator-earnings-total").text).to eq("7 credits")
+    expect(document.at_css("#studio_market_#{foreign.id}")).to be_nil
+
+    get studio_markets_path(page: 2)
+
+    expect(document.css("article.studio-card").map { |card| card["id"] }).to eq([ open_market, resolved ].map { |market| "studio_market_#{market.id}" })
+    expect(document.at_css("#creator-earnings-total").text).to eq("7 credits")
+    expect(document.at_css("#studio_market_#{resolved.id}").text).to include("Your reward7 credits")
+    expect(document.at_css('nav[aria-label="Studio market pages"]').text).to include("Previous markets")
+    expect(document.at_css('nav[aria-label="Studio market pages"]').text).not_to include("More markets")
+  end
+
+  it "handles invalid Studio pages and keeps later empty pages navigable" do
+    market = create(:market, creator: fan)
+    [ "-1", "0", "1.5", "oops", "9" * 100, [ "2" ] ].each do |invalid|
+      get studio_markets_path, params: { page: invalid }
+
+      expect(response).to have_http_status(:ok)
+      expect(document.at_css("#studio_market_#{market.id}")).to be_present
+    end
+
+    get studio_markets_path(page: 99)
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include("No markets on this page", "Previous markets")
+  end
 end

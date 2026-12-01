@@ -13,11 +13,15 @@ RSpec.describe "Wallet" do
 
     before { sign_in_as fan }
 
-    it "uses the pull-up menu instead of a nav bar, and offers a top-up pill" do
+    it "shares the labeled app navigation and keeps the wallet balance unique" do
       get wallet_path
 
-      expect(response.body).not_to include(%(class="topbar"))
-      expect(response.body).to include("account-sheet__handle", %(href="/">Feed</a>), %(aria-label="Add Tolchu Points"))
+      document = Nokogiri::HTML5(response.body)
+      expect(document.css(".app-nav a.app-nav__item").map { |link| link.text.strip }).to eq([ "Watch", "Wallet", "Studio" ])
+      expect(document.at_css('.app-nav a[aria-current="page"]')["href"]).to eq(wallet_path)
+      expect(document.css("#wallet-balance").size).to eq(1)
+      expect(document.at_css('.app-account[aria-haspopup="dialog"]')).to be_present
+      expect(document.at_css(".account-sheet__handle")).to be_nil
     end
 
     it "shows the balance and a single receipt per prediction with icon-labeled amounts" do
