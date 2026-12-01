@@ -8,5 +8,5 @@ end
 
 When("I open the account menu") do
   open_app_navigation
-  click_button "Open account menu"
+  find('button[aria-label="Open account menu"]').click
 end
