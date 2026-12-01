@@ -2,7 +2,7 @@ module CountdownRecoveryHelpers
   def watch_countdown(question, failures: 0, unavailable: false, delay: 0, stalled: false)
     visit root_path
     card = card_for(question)
-    expect(card).to have_css(".bet-pad--live.is-enhanced")
+    expect(card).to have_css(".bet-pad--live.is-enhanced", visible: :all)
     # These scenarios isolate countdown retry counts; actual Cable recovery has its own browser stories.
     card.execute_script('this.dataset.controller = this.dataset.controller.replace("live-market", "")')
     execute_script(<<~JS, card["data-countdown-refresh-url-value"], failures, unavailable, delay, stalled)
@@ -239,7 +239,7 @@ When("I resume the countdown tab") do
 end
 
 When("I leave the feed through Turbo navigation") do
-  find("button[aria-label='Open account menu']").click
+  step "I open the account menu"
   click_link "How it works"
   expect(page).to have_current_path(how_it_works_path)
 end
