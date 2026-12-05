@@ -13,6 +13,8 @@ Feature: Compose a prediction beside the clip
       | Question  | Will the uploaded clip land? |
       | Outcome 1 | Yes                         |
       | Outcome 2 | No                          |
+      | Minutes   | 0                           |
+      | Seconds   | 30                          |
     And I seal outcome 1 as the answer
     And I press "Publish market"
     Then I should see "Your market is live!"
@@ -129,6 +131,27 @@ Feature: Compose a prediction beside the clip
     And I seal outcome 1 as the answer
     And I press "Publish market"
     Then I should see "Your market is live!"
+
+  Scenario: Publish highlight respects the ten-minute betting window limit
+    When I choose a local composer video
+    Then the local composer video should be ready
+    When I fill in the market form with:
+      | Question  | Will the clip land? |
+      | Outcome 1 | Yes                 |
+      | Outcome 2 | No                  |
+      | Minutes   | 10                  |
+      | Seconds   | 1                   |
+    And I seal outcome 1 as the answer
+    Then the publish button should be muted
+    And the betting time should show an inline error without a browser popup
+    When I fill in the market form with:
+      | Minutes | 15 |
+      | Seconds | 0  |
+    Then the betting time should show an inline error without a browser popup
+    When I fill in the market form with:
+      | Minutes | 10 |
+    Then the publish button should be highlighted
+    And the betting time error should be cleared
 
   Scenario: Denied camera permission leaves uploads available
     Given camera permission is denied

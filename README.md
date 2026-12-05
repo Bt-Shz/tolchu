@@ -52,7 +52,7 @@ Demo accounts (password for all: `password123`):
    You can also drop a video onto the preview or tap it to open your device’s video picker. Uploads accept MP4, WebM and MOV files up to 100 MB and stay selected after form validation errors. Local uploads live in `storage/` through Active Storage; hosted deployments need a persistent storage service.
    The answer is sealed for automatic settlement after betting closes. Older markets without a sealed answer
    (like *"Does #67 finish at the rim?"*) are settled by hand from Studio. Studio also shows your creator earnings.
-   Desktop places the video beside prediction and publishing options; mobile stacks them. Betting windows and optional context stay editable. With `ANTHROPIC_API_KEY` set on the server, **Draft with AI** sends sampled clip frames to Anthropic and suggests the question, outcomes, sealed answer and cutoff. Without a key, manual editing remains available. Studio pairs each market with its pool split and available actions; phase filters help find markets needing a result.
+   Desktop places the video beside prediction and publishing options; mobile stacks them. Enter the betting window in minutes and seconds, from 1 second up to 10 minutes. Optional context stays editable. With `ANTHROPIC_API_KEY` set on the server, **Draft with AI** sends sampled clip frames to Anthropic and suggests the question, outcomes, sealed answer and cutoff. Without a key, manual editing remains available. Studio pairs each market with its pool split and available actions; phase filters help find markets needing a result.
 
 ## Features in this iteration
 

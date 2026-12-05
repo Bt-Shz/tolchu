@@ -158,13 +158,14 @@
         </section>
 
         <section class="studio-composer__section" aria-label="Betting settings">
-          <fieldset class="field studio-composer__duration-field">
+          <fieldset class="field studio-composer__duration-field" data-studio-composer-target="durationField">
             <legend>Betting window</legend>
-            <% hours, minutes = @market.betting_window_minutes.to_i.divmod(60) %>
+            <% minutes, seconds = (@market.betting_window_seconds || @market.betting_window_minutes.to_i * 60).divmod(60) %>
             <div class="studio-composer__duration">
-              <label><%= number_field_tag "market[betting_hours]", hours, min: 0, max: 72, step: 1, required: true, inputmode: "numeric", data: { studio_composer_target: "durationHours" } %><span>Hours</span></label>
-              <label><%= number_field_tag "market[betting_minutes]", minutes, min: 0, max: 59, step: 1, required: true, inputmode: "numeric", data: { studio_composer_target: "durationMinutes" } %><span>Minutes</span></label>
+              <label><%= number_field_tag "market[betting_minutes]", minutes, min: 0, max: 10, step: 1, required: true, inputmode: "numeric", aria: { describedby: "betting-duration-hint" }, data: { studio_composer_target: "durationMinutes", action: "invalid->studio-composer#showDurationError" } %><span>Minutes</span></label>
+              <label><%= number_field_tag "market[betting_seconds]", seconds, min: 0, max: 59, step: 1, required: true, inputmode: "numeric", aria: { describedby: "betting-duration-hint" }, data: { studio_composer_target: "durationSeconds", action: "invalid->studio-composer#showDurationError" } %><span>Seconds</span></label>
             </div>
+            <p class="hint" id="betting-duration-hint" aria-live="polite"><span data-studio-composer-target="durationWarning" aria-hidden="true" hidden>⚠ </span><span data-studio-composer-target="durationHint">Up to 10 minutes.</span></p>
           </fieldset>
 
           <div class="field">
