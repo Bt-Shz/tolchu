@@ -14,7 +14,8 @@ export default class extends Controller {
     "fileInput", "clipSignedId",
     "timeline", "frames", "cutoffLabel", "feedPreview", "feedPreviewCard", "previewButton",
     "draftButton", "aiStatus", "startsAt", "startHandle", "endHandle", "startLabel",
-    "recordButton", "recordStatus", "recorderDialog", "recordingVideo", "recordingTimer", "publishButton", "durationHours", "durationMinutes"
+    "recordButton", "recordStatus", "recorderDialog", "recordingVideo", "recordingTimer", "publishButton", "durationMinutes", "durationSeconds",
+    "durationField", "durationHint", "durationWarning"
   ]
   static values = { previewUrl: String, draftUrl: String, reviewUrl: String }
 
@@ -82,16 +83,39 @@ export default class extends Controller {
 
   updatePublishState() {
     if (!this.hasPublishButtonTarget) return
+    this.validateDuration()
     const labels = this.outcomeInputTargets.map((input) => input.value.trim()).filter(Boolean)
     const selected = this.answerRadioTargets.findIndex((radio) => radio.checked && !radio.disabled)
     const fieldsValid = Array.from(this.element.elements).every((field) => !field.willValidate || field.validity.valid)
-    const duration = Number(this.durationHoursTarget.value) * 60 + Number(this.durationMinutesTarget.value)
+    const duration = Number(this.durationMinutesTarget.value) * 60 + Number(this.durationSecondsTarget.value)
     const ready = this.stageTarget.classList.contains("is-loaded") && fieldsValid &&
       this.questionTarget.value.trim().length > 0 && labels.length >= 2 &&
       new Set(labels.map((label) => label.toLowerCase())).size === labels.length &&
       selected >= 0 && this.outcomeInputTargets[selected].value.trim() &&
-      this.startTime() < this.parsedFreezeAt() && duration >= 1 && duration <= 4320
+      this.startTime() < this.parsedFreezeAt() && duration >= 1 && duration <= 600
     this.publishButtonTarget.classList.toggle("is-ready", Boolean(ready))
+  }
+
+  validateDuration() {
+    const inputs = [this.durationMinutesTarget, this.durationSecondsTarget]
+    inputs.forEach((input) => input.setCustomValidity(""))
+    const duration = Number(inputs[0].value) * 60 + Number(inputs[1].value)
+    const componentsValid = inputs.every((input) => input.validity.valid)
+    if (componentsValid && (duration < 1 || duration > 600)) {
+      inputs.forEach((input) => input.setCustomValidity("Choose a time from 0:01 to 10:00."))
+    }
+    const invalid = inputs.some((input) => !input.validity.valid)
+    inputs.forEach((input) => input.setAttribute("aria-invalid", String(!input.validity.valid)))
+    this.durationFieldTarget.classList.toggle("is-invalid", invalid)
+    this.durationWarningTarget.hidden = !invalid
+    this.durationHintTarget.textContent = invalid ? "Choose a time from 0:01 to 10:00." : "Up to 10 minutes."
+  }
+
+  showDurationError(event) {
+    event.preventDefault()
+    this.validateDuration()
+    const firstInvalid = [this.durationMinutesTarget, this.durationSecondsTarget].find((input) => !input.validity.valid)
+    firstInvalid?.focus()
   }
 
   handleSubmit() {

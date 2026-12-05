@@ -57,11 +57,15 @@ RSpec.describe Market do
       expect(market.errors.full_messages).to include("Betting deadline must be in the future")
     end
 
-    it "accepts custom betting windows between one minute and 72 hours" do
+    it "accepts custom betting windows up to ten minutes" do
       expect(build(:market, betting_window_minutes: 7)).to be_valid
-      expect(build(:market, betting_window_minutes: 4_320)).to be_valid
+      expect(build(:market, betting_window_minutes: 10)).to be_valid
       expect(build(:market, betting_window_minutes: 0)).not_to be_valid
-      expect(build(:market, betting_window_minutes: 4_321)).not_to be_valid
+      expect(build(:market, betting_window_minutes: 11)).not_to be_valid
+      expect(build(:market, betting_window_seconds: 1)).to be_valid
+      expect(build(:market, betting_window_seconds: 600)).to be_valid
+      expect(build(:market, betting_window_seconds: 0)).not_to be_valid
+      expect(build(:market, betting_window_seconds: 601)).not_to be_valid
     end
 
     it "only accepts known statuses" do
@@ -75,16 +79,16 @@ RSpec.describe Market do
     it "turns the betting window into a lock time" do
       freeze_time do
         market = creator.created_markets.create!(
-          question: "Will it land?", video_url: "https://cdn.example.com/a.mp4", betting_window_minutes: 60,
+          question: "Will it land?", video_url: "https://cdn.example.com/a.mp4", betting_window_minutes: 10,
           outcomes_attributes: [ { label: "Yes" }, { label: "No" } ]
         )
-        expect(market.locks_at).to eq(1.hour.from_now)
+        expect(market.locks_at).to eq(10.minutes.from_now)
       end
     end
 
     it "ignores blank outcome fields and numbers the rest in order" do
       market = creator.created_markets.create!(
-        question: "Will it land?", video_url: "https://cdn.example.com/a.mp4", betting_window_minutes: 15,
+        question: "Will it land?", video_url: "https://cdn.example.com/a.mp4", betting_window_minutes: 10,
         outcomes_attributes: [ { label: "Yes" }, { label: "" }, { label: "No" }, { label: " " } ]
       )
       expect(market.outcomes.map { |o| [ o.label, o.position ] }).to eq([ [ "Yes", 0 ], [ "No", 1 ] ])

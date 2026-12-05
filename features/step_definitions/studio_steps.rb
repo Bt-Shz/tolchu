@@ -38,6 +38,26 @@ Then("the publish button should be highlighted") do
   expect(page).to have_css(".studio-composer__publish.is-ready")
 end
 
+Then("the betting time should show an inline error without a browser popup") do
+  expect(page).to have_css(".studio-composer__duration-field.is-invalid input[aria-invalid='true']")
+  expect(page).to have_css("#betting-duration-hint", text: "Choose a time from 0:01 to 10:00.")
+  cancelled = page.evaluate_script(<<~JS)
+    (() => {
+      const input = document.querySelector(".studio-composer__duration input[aria-invalid='true']")
+      const event = new Event("invalid", { cancelable: true })
+      input.dispatchEvent(event)
+      return event.defaultPrevented && document.activeElement === input
+    })()
+  JS
+  expect(cancelled).to be(true)
+end
+
+Then("the betting time error should be cleared") do
+  expect(page).to have_no_css(".studio-composer__duration-field.is-invalid")
+  expect(page).to have_no_css(".studio-composer__duration input[aria-invalid='true']")
+  expect(page).to have_css("#betting-duration-hint", text: "Up to 10 minutes.")
+end
+
 Given("AI assistance fails") do
   Markets::Draft.define_singleton_method(:call) { |**| raise Markets::Draft::Unavailable }
 end

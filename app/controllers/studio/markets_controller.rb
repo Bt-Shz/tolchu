@@ -29,7 +29,7 @@ module Studio
     end
 
     def new
-      @market = Current.user.created_markets.build(betting_window_minutes: 15, freeze_at: 0)
+      @market = Current.user.created_markets.build(betting_window_seconds: 600, freeze_at: 0)
       build_blank_outcomes
     end
 
@@ -60,9 +60,10 @@ module Studio
     def preview
       market = Current.user.created_markets.build(market_params.except(:video_url))
       return head :unprocessable_entity unless market.outcomes.size.between?(Market::MIN_OUTCOMES, Market::MAX_OUTCOMES)
-      return head :unprocessable_entity unless Market::BETTING_WINDOW_RANGE.cover?(market.betting_window_minutes)
+      seconds = market.betting_window_seconds || market.betting_window_minutes.to_i * 60
+      return head :unprocessable_entity unless Market::BETTING_WINDOW_SECONDS_RANGE.cover?(seconds)
 
-      market.locks_at = market.betting_window_minutes.minutes.from_now
+      market.locks_at = seconds.seconds.from_now
       market.outcomes.each.with_index(1) { |outcome, index| outcome.id = -index }
       render partial: "studio/markets/preview", locals: { market: }
     end
@@ -120,12 +121,13 @@ module Studio
       end
 
       def market_params
-        attributes = params.expect(market: [ :question, :description, :video_url, :starts_at, :freeze_at, :betting_window_minutes, :betting_hours, :betting_minutes,
+        attributes = params.expect(market: [ :question, :description, :video_url, :starts_at, :freeze_at, :betting_window_minutes, :betting_minutes, :betting_seconds,
                                 outcomes_attributes: [ [ :label ] ] ])
-        if attributes.key?(:betting_hours) || attributes.key?(:betting_minutes)
-          hours = Integer(attributes.delete(:betting_hours), exception: false)
+        if attributes.key?(:betting_minutes) || attributes.key?(:betting_seconds)
           minutes = Integer(attributes.delete(:betting_minutes), exception: false)
-          attributes[:betting_window_minutes] = hours&.between?(0, 72) && minutes&.between?(0, 59) ? hours * 60 + minutes : 0
+          seconds = Integer(attributes.delete(:betting_seconds), exception: false)
+          attributes.delete(:betting_window_minutes)
+          attributes[:betting_window_seconds] = minutes&.between?(0, 10) && seconds&.between?(0, 59) ? minutes * 60 + seconds : 0
         end
         attributes
       end

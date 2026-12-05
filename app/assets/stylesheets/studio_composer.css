@@ -84,6 +84,10 @@
 .studio-composer .studio-composer__duration input[type="number"]:focus-visible {
   outline: none; border-bottom-color: var(--accent); box-shadow: 0 1px 0 var(--accent);
 }
+.studio-composer .studio-composer__duration input[type="number"][aria-invalid="true"] {
+  color: var(--loss); border-bottom-color: var(--loss); box-shadow: 0 1px 0 var(--loss);
+}
+.studio-composer__duration-field.is-invalid > .hint { color: var(--loss); }
 .studio-composer__duration input::-webkit-inner-spin-button,
 .studio-composer__duration input::-webkit-outer-spin-button { appearance: none; margin: 0; }
 

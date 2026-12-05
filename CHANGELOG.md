@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Highlight invalid betting times directly in the creation form with red fields and an inline hint instead of a browser validation popup.
+- Enter new-market betting windows in minutes and seconds, from 1 second up to 10 minutes.
 - Expand the desktop clip editor to the available viewport, space recording controls clear of the video, and align compact mobile actions; use quieter recording controls and lavender secondary actions.
 - Enter a custom betting window in hours and minutes, from 1 minute to 72 hours, instead of choosing a preset; simplify the creation form’s section dividers.
 - Keep Studio’s local styling and publishing controls while adding a two-column clip editor, minimal inline question/outcomes, camera recording, separate start/cutoff handles and seeking, feed preview and optional AI drafting/review; compact the desktop rail, center Create in mobile navigation and use a wallet balance icon.

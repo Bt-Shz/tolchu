@@ -5,7 +5,8 @@ class Market < ApplicationRecord
   MAX_OUTCOMES = 4
   MAX_CLIP_SIZE = 100.megabytes
   CLIP_CONTENT_TYPES = %w[video/mp4 video/webm video/quicktime].freeze
-  BETTING_WINDOW_RANGE = (1..4_320).freeze
+  BETTING_WINDOW_RANGE = (1..10).freeze
+  BETTING_WINDOW_SECONDS_RANGE = (1..600).freeze
 
   belongs_to :creator, class_name: "User", inverse_of: :created_markets
   belongs_to :winning_outcome, class_name: "Outcome", optional: true
@@ -20,6 +21,7 @@ class Market < ApplicationRecord
   accepts_nested_attributes_for :outcomes, reject_if: ->(attributes) { attributes["label"].blank? }
 
   attribute :betting_window_minutes, :integer
+  attribute :betting_window_seconds, :integer
   attribute :sealed_answer_label, :string
 
   validates :question, presence: true, length: { maximum: 140 }
@@ -32,7 +34,9 @@ class Market < ApplicationRecord
   validates :starts_at, numericality: { greater_than_or_equal_to: 0, less_than: 600 }
   validate :clip_start_must_precede_freeze
   validates :locks_at, presence: true
-  validates :betting_window_minutes, inclusion: { in: BETTING_WINDOW_RANGE, message: "must be between 1 minute and 72 hours" },
+  validates :betting_window_minutes, inclusion: { in: BETTING_WINDOW_RANGE, message: "must be between 1 and 10 minutes" },
+                                     allow_nil: true
+  validates :betting_window_seconds, inclusion: { in: BETTING_WINDOW_SECONDS_RANGE, message: "must be between 1 second and 10 minutes" },
                                      allow_nil: true
   validate :locks_at_must_be_in_the_future, on: :create
   validate :outcome_count_within_limits
@@ -142,6 +146,7 @@ class Market < ApplicationRecord
 
     def apply_betting_window
       self.locks_at = Time.current + betting_window_minutes.minutes if betting_window_minutes.present?
+      self.locks_at = Time.current + betting_window_seconds.seconds if betting_window_seconds.present?
     end
 
     def assign_outcome_positions
